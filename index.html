@@ -62,7 +62,8 @@
 
   /* Cocktails */
   section.cocktail-section{max-width:980px}
-  .cocktails{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+  .cocktails{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px}
+  @media (max-width:900px){.cocktails{grid-template-columns:1fr 1fr}}
   @media (max-width:640px){.cocktails{grid-template-columns:1fr}}
   .art{width:170px;height:auto;display:block;margin:0 auto 18px}
   .ccard{background:#fffdf8;border:1px solid var(--line);padding:34px 28px 30px;text-align:center;position:relative}
@@ -355,6 +356,29 @@
       <p>A mid-century classic usually traced to Cuba, made to the spec from <em>Raising the Bar</em>. Aged rum, fresh lime and honey are shaken bright and cold, then topped with sparkling wine. Think of it as a daiquiri sent first class.</p>
       <ul class="notes"><li>golden rum</li><li>wildflower honey</li><li>lime zest</li><li>toasty fizz</li></ul>
       <div class="ingredients">Aged rum · Lime · Honey · Sparkling wine</div>
+    </article>
+    <article class="ccard">
+      <svg viewBox="0 0 200 240" class="art" aria-hidden="true">
+  <defs><clipPath id="bq"><path d="M74 52 L80 206 Q100 212 120 206 L126 52 Z"/></clipPath></defs>
+  <circle cx="100" cy="128" r="86" fill="#f1e6d2"/>
+  <g clip-path="url(#bq)">
+    <rect x="60" y="176" width="80" height="40" fill="#f6ead0"/>
+    <rect x="60" y="150" width="80" height="26" fill="#d9902f"/>
+    <rect x="60" y="112" width="80" height="38" fill="#3b2316"/>
+    <rect x="60" y="84" width="80" height="28" fill="#c9a27a"/>
+    <rect x="60" y="62" width="80" height="22" fill="#fbf6ec"/>
+    <g fill="#8a5a2b"><circle cx="90" cy="67" r="1.2"/><circle cx="100" cy="65" r="1"/><circle cx="108" cy="69" r="1.3"/><circle cx="96" cy="72" r="1"/><circle cx="114" cy="66" r="1"/><circle cx="86" cy="74" r="1"/></g>
+  </g>
+  <path d="M72 50 L78 207 Q100 214 122 207 L128 50" fill="none" stroke="#a9874a" stroke-width="2"/>
+  <line x1="72" y1="50" x2="128" y2="50" stroke="#a9874a" stroke-width="2"/>
+  <path d="M112 58 q14 -14 30 -8 q-10 4 -16 14 q-6 -6 -14 -6z" fill="#f2c94c" stroke="#c99a1e" stroke-width="1"/>
+  <g transform="translate(146 196) rotate(-30)"><rect x="-22" y="-3" width="44" height="6" rx="3" fill="#8a4b22"/><rect x="-22" y="4" width="44" height="6" rx="3" fill="#7a3f1a"/></g>
+</svg>
+      <div class="when">From the bar · anytime</div>
+      <h3>Barraquito</h3>
+      <p>A Tenerife favourite and a souvenir of the Canary Islands. It's built in layers in a tall glass: sweet condensed milk, a pour of vanilla-citrus Licor 43, hot espresso and frothed milk, finished with lemon peel and a dusting of cinnamon. Admire the stripes, then stir before drinking.</p>
+      <ul class="notes"><li>caramel sweetness</li><li>vanilla</li><li>strong espresso</li><li>lemon &amp; cinnamon</li></ul>
+      <div class="ingredients">Condensed milk · Licor 43 · Espresso · Milk · Lemon peel · Cinnamon</div>
     </article>
   </div>
 </section>
