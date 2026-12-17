@@ -31,7 +31,7 @@ Consequences:
 
 ## Menu (draft)
 1. **Welcome**: Festive Cranberry Spritz, with pepperkaker and Stilton as snacks (Alex needs a dairy-free option)
-2. **Starter** (confirmed): gin and beetroot-cured gravlax (RecipeTin Eats, made last year). Earlier note: Beetroot-cured gravlax, sweet mustard & dill sauce (oil-based → dairy-free), pickled cucumber, rye crispbread. Cures 48–72h → make-ahead. Nod to Norway. Classic with off-dry/high-acid Riesling.
+2. **Starter** (confirmed): gin and beetroot-cured gravlax (RecipeTin Eats, made last year), served with K-Salat Danish remoulade. Earlier note: Beetroot-cured gravlax, sweet mustard & dill sauce (oil-based → dairy-free), pickled cucumber, rye crispbread. Cures 48–72h → make-ahead. Nod to Norway. Classic with off-dry/high-acid Riesling.
    - Alternatives: crab with apple, fennel & lime; seared scallops with apple & celeriac (needs dairy-free purée).
 3. **Main**: Beef Wellington / Nut roast · roast potatoes · honey-glazed carrots · sweet potatoes in garlic oil + garden rosemary · shiitake with tarragon, lemon & soy (house favourite) · Brussels sprouts (sourced from a lovely Irish lass; how they're cooked and whether they're dairy-free is TBC) · gravy ×2
 4. **Cheese**: Tom's Scottish cheeses (Rainton Tomme, Old Smokey, Isle of Mull Cheddar) + Black Bomber (ours), oatcakes, chutney
