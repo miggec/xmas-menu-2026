@@ -28,6 +28,10 @@
   @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.45}}
   @media (prefers-reduced-motion:reduce){.garland .light{animation:none}}
   @media (max-width:640px){header.hero{padding-left:54px;padding-right:54px;padding-top:130px}.hero h1{font-size:44px}.hero p{font-size:19px}}
+  .lang-switch{position:absolute;top:16px;right:16px;z-index:6;display:flex;gap:2px;padding:3px;border-radius:30px;background:rgba(20,40,32,.72);border:1px solid rgba(216,196,154,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  .lang-switch button{background:none;border:0;border-radius:30px;padding:6px 13px;font-family:Jost,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d8c49a;cursor:pointer}
+  .lang-switch button[aria-pressed="true"]{background:#d8c49a;color:var(--green)}
+  @media (max-width:640px){.lang-switch{top:auto;bottom:14px;right:50%;transform:translateX(50%)}}
   .hero .eyebrow{font-family:Jost,sans-serif;letter-spacing:.35em;text-transform:uppercase;font-size:12px;color:#d8c49a}
   .hero h1{font-weight:400;font-size:clamp(48px,9vw,96px);line-height:1;margin:18px 0 10px;letter-spacing:.01em}
   .hero h1 em{color:#d8c49a}
@@ -47,6 +51,7 @@
   nav{position:sticky;top:0;z-index:10;background:rgba(246,241,231,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:clamp(16px,5vw,48px);padding:14px 12px}
   nav a{font-family:Jost,sans-serif;font-size:12px;letter-spacing:.25em;text-transform:uppercase;text-decoration:none;color:var(--muted);transition:color .2s}
   nav a:hover,nav a.active{color:var(--red)}
+  @media (max-width:640px){nav{gap:12px;padding:14px 8px}nav a{font-size:11px;letter-spacing:.12em;white-space:nowrap}}
 
   section{max-width:720px;margin:0 auto;padding:96px 24px 32px}
   .section-head{text-align:center;margin-bottom:56px}
@@ -153,6 +158,10 @@
 <body>
 
 <header class="hero">
+  <div class="lang-switch" role="group" aria-label="Language · Språk">
+    <button type="button" data-lang="en" lang="en">English</button>
+    <button type="button" data-lang="no" lang="nb">Norsk</button>
+  </div>
   <canvas class="garland" id="garlandCanvas" aria-hidden="true"></canvas>
   <svg class="garland" id="garlandLights" aria-hidden="true"></svg>
   <div class="eyebrow">Šejla &amp; Miguel request the pleasure</div>
@@ -452,6 +461,7 @@
   God jul &amp; Merry Christmas
 </footer>
 
+<script src="i18n-no.js"></script>
 <script>
 (function(){
   const hero=document.querySelector('header.hero');
@@ -780,35 +790,73 @@ const WINES = [
   why:"Its plush, slightly raisined fruit loves cheese and the honey-glazed carrots. It's an easy red to keep pouring as the afternoon goes on."},
 ];
 const wl=document.getElementById('wineList');
+let curF="Sparkling";
+/* ---------- Language: English / Norsk ---------- */
+const NO=window.I18N_NO||{ui:{},labels:{},wines:{}};
+const LANG_KEY='xmas-lang';
+let LANG='en';
+function detectLang(){
+  // 1. An explicit ?lang=no / ?lang=en link wins (and is remembered)
+  const q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();
+  if(q){const l=/^(no|nb|nn|nor|norsk)$/.test(q)?'no':'en';try{localStorage.setItem(LANG_KEY,l)}catch(e){}return l}
+  // 2. A choice made earlier with the switch on this device
+  try{const s=localStorage.getItem(LANG_KEY);if(s==='en'||s==='no')return s}catch(e){}
+  // 3. The browser's preferred languages, in the user's own order:
+  //    whichever of Norwegian (nb/nn/no) or English comes first wins
+  const prefs=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
+  for(const l of prefs){const b=String(l).toLowerCase().split('-')[0];if(b==='nb'||b==='nn'||b==='no')return'no';if(b==='en')return'en'}
+  // 4. Neither listed: a Norwegian time zone is a good hint
+  try{if(/^(Europe\/Oslo|Arctic\/Longyearbyen)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone))return'no'}catch(e){}
+  return'en';
+}
+const norm=h=>h.replace(/\s+/g,' ').trim();
+const I18N_SEL='header .eyebrow, header h1, header > p, .dog-kicker, .dog-main, .dog-sub, nav a, .section-head .eyebrow, .section-head h2, .course .label, .dish h3, .dish p, .dish .by, .or, .pairing, .key, .feature-badge, .feature-text h3, .when, .lede, .feature-text > p, .ccard h3, .ccard > p, .notes li, .ingredients, .wine-intro, .filters button, .tradition p, footer';
+const i18nEls=[...document.querySelectorAll(I18N_SEL)].filter(e=>!e.closest('#wineList'));
+i18nEls.forEach(e=>e._en=norm(e.innerHTML));
+const EN_TITLE=document.title;
+const T=k=>LANG==='no'&&NO.labels[k]?NO.labels[k]:k;
+const loc=w=>LANG==='no'?Object.assign({},w,NO.wines[`${w.producer}|${w.name}|${w.v}`]||{}):w;
+function setLang(l,save){
+  LANG=l;
+  document.documentElement.lang=l==='no'?'nb':'en';
+  i18nEls.forEach(e=>{const h=l==='no'?(NO.ui[e._en]??e._en):e._en;if(norm(e.innerHTML)!==h)e.innerHTML=h});
+  document.title=l==='no'?(NO.labels.title||EN_TITLE):EN_TITLE;
+  document.querySelectorAll('.lang-switch button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+  if(save){try{localStorage.setItem(LANG_KEY,l)}catch(e){}
+    const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.set('lang',l);history.replaceState(null,'',u)}}
+  renderWines(curF);
+}
+document.querySelectorAll('.lang-switch button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang,true));
 function renderWines(f){
   const groups=["Sparkling","White","Red"].filter(g=>g===f);
-  wl.innerHTML=groups.map(g=>WINES.filter(w=>w.type===g).map(w=>`
+  curF=f;
+  wl.innerHTML=groups.map(g=>WINES.filter(w=>w.type===g).map(loc).map(w=>`
   <article class="wine">
     <div class="wine-top">
       <div>
         <div class="producer">${w.producer}</div>
         <h3>${w.v?`<span class="vintage">${w.v}</span> `:""}${w.name}</h3>
         <div class="origin">${w.origin}</div>
-        ${w.from?`<div class="from">Courtesy of ${w.from}</div>`:""}
+        ${w.from?`<div class="from">${T("Courtesy of")} ${w.from}</div>`:""}
         ${w.pairing?`<span class="badge">${w.pairing}</span>`:""}
       </div>
       <div class="course-tag"><span class="chev">+</span></div>
     </div>
     <div class="wine-body">
     <dl class="facts">
-      <div><dt>Grape</dt><dd>${w.grape}</dd></div>
-      <div><dt>Style</dt><dd>${w.style}</dd></div>
-      ${w.age?`<div><dt>Age</dt><dd>${w.age}</dd></div>`:""}
-      <div><dt>Serve</dt><dd>${w.serve}</dd></div>
+      <div><dt>${T("Grape")}</dt><dd>${w.grape}</dd></div>
+      <div><dt>${T("Style")}</dt><dd>${w.style}</dd></div>
+      ${w.age?`<div><dt>${T("Age")}</dt><dd>${w.age}</dd></div>`:""}
+      <div><dt>${T("Serve")}</dt><dd>${w.serve}</dd></div>
     </dl>
-      <h4>The story</h4><p>${w.story}</p>
-      <h4>What to look for</h4><ul class="notes">${w.notes.map(n=>`<li>${n}</li>`).join("")}</ul>
-      <h4>At the table</h4><p>${w.why}</p>
+      <h4>${T("The story")}</h4><p>${w.story}</p>
+      <h4>${T("What to look for")}</h4><ul class="notes">${w.notes.map(n=>`<li>${n}</li>`).join("")}</ul>
+      <h4>${T("At the table")}</h4><p>${w.why}</p>
     </div>
   </article>`).join("")).join("");
   wl.querySelectorAll('.wine-top').forEach(t=>t.addEventListener('click',()=>t.parentElement.classList.toggle('open')));
 }
-renderWines("Sparkling");
+setLang(detectLang(),false);
 document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));renderWines(b.dataset.f)});
 
   const links=[...document.querySelectorAll('nav a')];

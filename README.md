@@ -9,3 +9,13 @@ Christmas Day 2026 at Šejla & Miguel's.
 | `PLAN.md` | Master plan: who's bringing what, dietary needs, open questions |
 
 Open either HTML file in a browser. Neither needs a build step.
+
+## Languages
+
+The guest menu is in English and Norwegian (Bokmål). Translations live in `i18n-no.js`, keyed by the English text, so anything without a Norwegian entry simply stays in English. The page picks a language in this order:
+
+1. a `?lang=no` or `?lang=en` link, which is then remembered;
+2. the choice made earlier with the English / Norsk switch at the top of the page, on that device;
+3. the browser's language list, in the user's own order (whichever of Norwegian or English comes first);
+4. a Norwegian time zone (Europe/Oslo) if neither language is listed;
+5. otherwise English.
