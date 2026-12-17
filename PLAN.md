@@ -1,6 +1,6 @@
 # Christmas Day 2026 — Master Plan
 
-Hosts: **Sejla & Miguel**. Sit-down meal, not overly formal; good cocktails, good wine.
+Hosts: **Šejla & Miguel**. Sit-down meal, not overly formal; good cocktails, good wine.
 Guests: Tom & Nic, Alex & Rosie (+ dogs — "no entry without a dog").
 Total: **6 adults** (+ dogs).
 
@@ -9,7 +9,7 @@ Total: **6 adults** (+ dogs).
 |---|---|---|
 | Alex | Vegetarian, **no dairy** | Eats fish |
 | Rosie | Vegetarian | Eats fish |
-| Tom, Nic, Sejla, Miguel | Omnivore | |
+| Tom, Nic, Šejla, Miguel | Omnivore | |
 | Everyone | ? | Waiting on "anything you loathe / allergies" replies |
 
 Consequences:
@@ -19,7 +19,7 @@ Consequences:
 - Honey-glazed carrots: glaze with olive oil or dairy-free butter, not butter.
 - Starter sauce dairy-free (proposed one is naturally).
 - Shiitake: cook in oil (or dairy-free butter) so Alex can have them; finish with tarragon, lemon and soy off the heat.
-- Riskrem: regular + vegan (planned). Cheese course: Alex needs an alternative (fruit / dairy-free cheese?).
+- Riskrem: regular + vegan (planned). Cheese course: Alex needs an alternative (dairy-free cheese? no grapes: dogs!).
 - Migueltini contains egg white — fine for veggies.
 
 ## Who brings what
@@ -27,7 +27,7 @@ Consequences:
 |---|---|---|
 | Tom & Nic | Beef Wellington; Scottish cheeses | Confirmed. (Also lamb racks for Xmas Eve) |
 | Alex & Rosie | Nut roast | "??" — needs confirming, dairy-free |
-| Sejla & Miguel | Starter, roast potatoes, honey carrots, turnips, gravy, dessert(s), welcome drink, cocktails, wine | Hosting |
+| Šejla & Miguel | Starter, roast potatoes, honey carrots, turnips, gravy, dessert(s), welcome drink, cocktails, wine | Hosting |
 
 ## Menu (draft)
 1. **Welcome**: Festive Cranberry Spritz, with pepperkaker and Stilton as snacks (Alex needs a dairy-free option)

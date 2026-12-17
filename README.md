@@ -1,6 +1,6 @@
 # xmas-menu-2026
 
-Christmas Day 2026 at Sejla & Miguel's.
+Christmas Day 2026 at Šejla & Miguel's.
 
 | File | What it is |
 |---|---|
