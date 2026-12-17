@@ -130,6 +130,7 @@
   .badge{display:inline-block;margin-top:10px;font-family:Jost,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:var(--red);color:#fff;padding:3px 10px;border-radius:2px}
   .wine-body ul.notes{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
   .wine-body ul.notes li{font-family:Jost,sans-serif;font-size:12px;border:1px solid var(--line);border-radius:20px;padding:2px 10px;color:var(--ink)}
+  .wine .from{font-family:Jost,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold,#a9874a);margin-top:6px}
   .wine-body .src{font-family:Jost,sans-serif;font-size:11px;color:var(--muted);margin-top:14px}
 
   /* Tradition */
@@ -245,7 +246,7 @@
       <p class="cheeses">Rainton Tomme · Old Smokey · Isle of Mull Cheddar · Black Bomber</p>
       <p>with oatcakes &amp; chutney</p>
       <div class="by">Scottish cheeses courtesy of Tom</div>
-      <a class="pairing" href="#wine">Paired with aged Alsace Riesling: Dopff au Moulin Schoenenbourg 1996 &amp; 2004 →</a>
+      <a class="pairing" href="#wine">Paired with aged Alsace Riesling: Dopff au Moulin Schoenenbourg 1996 &amp; 2004, and Tom's biodynamic Catalan red →</a>
     </div>
   </div>
 
@@ -716,6 +717,11 @@ const WINES = [
   notes:["honeyed apricot","clementine","dried mushroom","savoury, creamy depth"],
   why:"Taste it next to the Éphémère. It's Dorset chalk against Champagne chalk, and English sparkling wine can hold its own."},
 
+ {type:"Sparkling", v:"2024", producer:"Domaine Albert de Conti", name:"Pétillant Naturel", origin:"Bergerac · South West France", grape:"Sauvignon Blanc, Sémillon", style:"Pét-nat, dry, lightly sparkling", serve:"6–8 °C; open slowly over the sink, it may be lively", age:"2 years", pairing:"Suggested: on arrival, with the nibbles", from:"Tom",
+  story:"The de Conti family of Château Tour des Gendres are the organic pioneers of Bergerac, just upriver from Bordeaux. Pét-nat, short for pétillant naturel, is the oldest way of making sparkling wine. The wine is bottled before its first fermentation has finished, so the last of the sugar turns into gentle bubbles under the crown cap. It isn't disgorged, so expect a little haze. That's the yeast, and it's meant to be there.",
+  notes:["green apple","grapefruit","elderflower","lemon curd","soft, frothy bubbles"],
+  why:"Bright, zesty and low in alcohol, it's a lovely way to start the day. It cuts through salty nibbles and holds its own against the Stilton."},
+
  {type:"White", v:"2021", producer:"Weinhofmeisterei Mathias Hirtzberger", name:"Riesling Federspiel Zier", origin:"Wachau · Niederösterreich · Austria", grape:"Riesling", style:"Dry, mid-weight", serve:"8–10 °C", age:"5 years", pairing:"Served with the gravlax",
   story:"The Wachau is a short, steep stretch of the Danube with dry-stone terraces cut into ancient primary rock. Its growers classify their wines by ripeness. Steinfeder is the lightest. Federspiel, named after the feathered lure falconers use to call their birds back, sits in the middle at 11.5–12.5% alcohol. Smaragd is the richest. Mathias Hirtzberger farms in Wösendorf, a medieval village at the heart of the valley, under the Vinea Wachau's strict Codex.",
   notes:["green apple","white peach","citrus","wet stone"],
@@ -753,10 +759,10 @@ const WINES = [
   story:"An unusual story: two giants of German Riesling, Bernd Philippi of the Pfalz and Bernhard Breuer of the Rheingau, bought this small quinta between Régua and Pinhão in 2000. 'Ardosa' means slate in Portuguese, after the steep schist slopes. Old vines of Touriga Nacional, Touriga Franca, Tinta Roriz and Tinta Barroca make a Douro red with a mineral edge.",
   notes:["blackberry","fig","cocoa","leather","graphite"],
   why:"At 18 years old it has softened into something savoury and velvety. It's lovely with the Wellington and the harder Scottish cheeses."},
- {type:"Red", v:"2018", producer:"Viña Maquis", name:"Lien", origin:"Colchagua Valley · Rapel · Chile", grape:"Cabernet Franc-led blend", style:"Medium–full", serve:"16–18 °C; decant 1 hour", age:"8 years",
-  story:"The Hurtado family's Lien ('bond' in French) is a blend that changes every year, depending on which parcels shine. The cool 2018 vintage put Cabernet Franc in charge, about 60% by one account, with Carménère and Cabernet Sauvignon. It's a Bordeaux-style blend with a Chilean accent.",
-  notes:["blackcurrant","red pepper","graphite","dark chocolate","fresh herbs"],
-  why:"Cabernet Franc's herbal lift and fine tannins work with the roast roots, the sweet potatoes and the beef."},
+ {type:"Red", v:"", producer:"Catalan Red", name:"Carignan–Grenache", origin:"Catalonia · Spain", grape:"Carignan, Grenache", style:"Medium–full, biodynamic", serve:"15–16 °C, a touch cool", age:"", pairing:"With the cheese & evening nibbles", from:"Tom",
+  story:"Catalonia's hills are home to some of the oldest Carignan (Samsó) and Grenache (Garnatxa) vines in Spain, often gnarled bush vines on poor soils. Biodynamic farming follows the rhythms of the land and the calendar, with no synthetic sprays. Here the two grapes play off each other: Carignan brings acidity and a savoury, rustic edge, and Grenache brings warmth and ripe fruit.",
+  notes:["blackberry","black cherry","cracked pepper","spice","savoury, earthy finish"],
+  why:"Tom bought it for the cheeseboard. Its peppery dark fruit suits Old Smokey and the Black Bomber, and it's just the thing for picking at leftovers in the evening."},
  {type:"Red", v:"2019", producer:"Tommasi", name:"Ripasso Valpolicella Classico Superiore", origin:"Valpolicella · Veneto · Italy", grape:"Corvina blend", style:"Medium–full, rich", serve:"16–17 °C", age:"7 years",
   story:"Ripasso means 'passed over again'. In spring the young Valpolicella is refermented on the dried-grape skins left from making Amarone, which gives it more body, a raisined richness and a touch of spice. That's why it's often called 'baby Amarone'. The Tommasi family have made wine in Valpolicella for more than a century.",
   notes:["cherry compote","raisin","cinnamon","cocoa","soft tannins"],
@@ -770,8 +776,9 @@ function renderWines(f){
     <div class="wine-top">
       <div>
         <div class="producer">${w.producer}</div>
-        <h3><span class="vintage">${w.v}</span> ${w.name}</h3>
+        <h3>${w.v?`<span class="vintage">${w.v}</span> `:""}${w.name}</h3>
         <div class="origin">${w.origin}</div>
+        ${w.from?`<div class="from">Courtesy of ${w.from}</div>`:""}
         ${w.pairing?`<span class="badge">${w.pairing}</span>`:""}
       </div>
       <div class="course-tag"><span class="chev">+</span></div>
@@ -779,7 +786,7 @@ function renderWines(f){
     <dl class="facts">
       <div><dt>Grape</dt><dd>${w.grape}</dd></div>
       <div><dt>Style</dt><dd>${w.style}</dd></div>
-      <div><dt>Age</dt><dd>${w.age}</dd></div>
+      ${w.age?`<div><dt>Age</dt><dd>${w.age}</dd></div>`:""}
       <div><dt>Serve</dt><dd>${w.serve}</dd></div>
     </dl>
     <div class="wine-body">

@@ -59,7 +59,7 @@ Cocktails: Festive Cranberry Spritz (arrival), Air Mail (Raising the Bar spec), 
 - [ ] Confirm starter choice
 - [x] Desserts: riskrem only (regular + vegan), no others for now
 - [x] Nibbles: pepperkaker & Stilton + assorted nibbles
-- [x] Wine list received (13 wines). Gravlax → Hirtzberger Federspiel Zier + Smaragd Kollmitz 2021. Main course (beef and nut roast) → Corte Pavone Brunello 2018 + Riserva 2015 and Carvalhosa Campo Ardosa 2008. Cheese → Dopff Schoenenbourg 1996 + 2004.
+- [x] Wine list received (13 wines; Lien removed; Tom adds an Albert de Conti pét-nat and a Catalan Carignan–Grenache → 14). Gravlax → Hirtzberger Federspiel Zier + Smaragd Kollmitz 2021. Main course (beef and nut roast) → Corte Pavone Brunello 2018 + Riserva 2015 and Carvalhosa Campo Ardosa 2008. Cheese → Dopff Schoenenbourg 1996 + 2004, plus Tom's Catalan red (also for evening nibbles). Pét-nat suggested for arrival.
 - [x] Sit down 3pm; morning dog walk ~11:30
 - [ ] Loathes/allergies replies from guests
 - [x] Nut roast confirmed
