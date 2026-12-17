@@ -53,7 +53,7 @@ Cocktails: Festive Cranberry Spritz (arrival), Air Mail (Raising the Bar spec), 
 - To-do list is private (just Miguel). Shopping covers our part only. Both are in prep.html.
 
 ## Prep notes
-- **Cranberry ice cubes** for the spritz: 1–3 cranberries per cube (optionally a rosemary needle). For clear cubes, use boiled-and-cooled water and fill in two stages: half-fill, freeze, add berries, top up. Make by **22 Dec**. Six guests × two rounds, with half-filled wine glasses, comes to about **60–80 cubes** (3–4 standard trays, or bag them as they freeze). Extra cranberries: ~150g on top of the 450g for the syrup.
+- **Cranberry ice cubes** for the spritz: 1–3 cranberries per cube (optionally a rosemary needle). For clear cubes, use boiled-and-cooled water and fill in two stages: half-fill, freeze, add berries, top up. Cranberries arrive **Mon 21 Dec**: make the syrup and start the cubes that day, done by **23 Dec**. Six guests × two rounds, with half-filled wine glasses, comes to about **60–80 cubes** (3–4 standard trays, or bag them as they freeze). Extra cranberries: ~150g on top of the 450g for the syrup.
 
 ## Open questions
 - [ ] Confirm starter choice
