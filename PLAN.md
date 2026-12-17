@@ -27,13 +27,13 @@ Consequences:
 |---|---|---|
 | Tom & Nic | Beef Wellington; Scottish cheeses | Confirmed. (Also lamb racks for Xmas Eve) |
 | Alex & Rosie | Nut roast | "??" — needs confirming, dairy-free |
-| Šejla & Miguel | Starter, roast potatoes, honey carrots, turnips, gravy, dessert(s), welcome drink, cocktails, wine | Hosting |
+| Šejla & Miguel | Starter, roast potatoes, honey carrots, gravy, dessert(s), welcome drink, cocktails, wine | Hosting |
 
 ## Menu (draft)
 1. **Welcome**: Festive Cranberry Spritz, with pepperkaker and Stilton as snacks (Alex needs a dairy-free option)
 2. **Starter** (confirmed): gin and beetroot-cured gravlax (RecipeTin Eats, made last year). Earlier note: Beetroot-cured gravlax, sweet mustard & dill sauce (oil-based → dairy-free), pickled cucumber, rye crispbread. Cures 48–72h → make-ahead. Nod to Norway. Classic with off-dry/high-acid Riesling.
    - Alternatives: crab with apple, fennel & lime; seared scallops with apple & celeriac (needs dairy-free purée).
-3. **Main**: Beef Wellington / Nut roast · roast potatoes · honey-glazed carrots · roast turnips · sweet potatoes in garlic oil + garden rosemary · shiitake with tarragon, lemon & soy (house favourite) · gravy ×2
+3. **Main**: Beef Wellington / Nut roast · roast potatoes · honey-glazed carrots · sweet potatoes in garlic oil + garden rosemary · shiitake with tarragon, lemon & soy (house favourite) · gravy ×2
 4. **Cheese**: Tom's Scottish cheeses, oatcakes, chutney
 5. **Dessert**: Riskrem (regular + vegan) with red berry sauce + the almond game; + other option(s) TBC
 6. **After**: Espresso Migueltini (the house signature)
