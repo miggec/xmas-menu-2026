@@ -179,7 +179,7 @@
         Proper gravy <span style="color:var(--muted);font-style:italic">(beef, or vegetable)</span>
       </p>
     </div>
-    <a class="pairing tbc" href="#wine">Wine pairing to be revealed →</a>
+    <a class="pairing" href="#wine">Paired with Corte Pavone Brunello di Montalcino &amp; Quinta da Carvalhosa Campo Ardosa →</a>
   </div>
 
   <div class="course">
@@ -188,6 +188,7 @@
       <h3>A Selection of Scottish Cheeses</h3>
       <p>oatcakes, chutney, grapes</p>
       <div class="by">courtesy of Tom</div>
+      <a class="pairing" href="#wine">Paired with aged Alsace Riesling: Dopff au Moulin Schoenenbourg 1996 &amp; 2004 →</a>
     </div>
   </div>
 
@@ -315,11 +316,11 @@ const WINES = [
   story:"Smaragd is the Wachau's top tier, named after the emerald-green lizards that bask on the warm terrace walls. These wines are at least 12.5% alcohol, from the ripest grapes on the best sites. Kollmitz is a single vineyard ('Ried'), and the 2021 vintage gave cool, precise wines with plenty of energy.",
   notes:["ripe stone fruit","apricot","lime zest","spice","saline finish"],
   why:"Pour it after the Federspiel. You'll taste the same grape and grower one step up: more weight and concentration, and just as fresh."},
- {type:"White", v:"2004", producer:"Dopff au Moulin", name:"Riesling Grand Cru Schoenenbourg", origin:"Alsace Grand Cru · France", grape:"Riesling", style:"Dry, mature", serve:"10–12 °C; open 30 min ahead", age:"22 years",
+ {type:"White", v:"2004", producer:"Dopff au Moulin", name:"Riesling Grand Cru Schoenenbourg", origin:"Alsace Grand Cru · France", grape:"Riesling", style:"Dry, mature", serve:"10–12 °C; open 30 min ahead", age:"22 years", pairing:"Served with the cheese",
   story:"The Dopff family have made wine in Riquewihr since 1574, and Julien Dopff was a pioneer of Crémant d'Alsace in the early 1900s. Schoenenbourg rises steeply behind the walled village. Its marl, gypsum and sandstone soils make some of the region's most long-lived Riesling. 2004 was a cool, classic vintage, and two decades in bottle have turned it golden and complex.",
   notes:["honey","beeswax","dried apricot","petrol","toast"],
   why:"Mature Riesling has the depth for richer dishes. Taste it alongside the 1996 to see how eight more years in bottle change the wine."},
- {type:"White", v:"1996", producer:"Dopff au Moulin", name:"Riesling Grand Cru Schoenenbourg", origin:"Alsace Grand Cru · France", grape:"Riesling", style:"Dry, aged", serve:"10–12 °C; ease the old cork out gently", age:"30 years",
+ {type:"White", v:"1996", producer:"Dopff au Moulin", name:"Riesling Grand Cru Schoenenbourg", origin:"Alsace Grand Cru · France", grape:"Riesling", style:"Dry, aged", serve:"10–12 °C; ease the old cork out gently", age:"30 years", pairing:"Served with the cheese",
   story:"The oldest bottle on the table, from the same family and grand cru as the 2004. 1996 was known in Alsace for its unusually high acidity, the backbone that lets a Riesling last for decades. Thirty years on, it's a rare chance to taste what this vineyard becomes with real age.",
   notes:["candied citrus","saffron","marmalade","kerosene","still-bright acidity"],
   why:"Its fresh acidity and honeyed depth suit the Scottish cheeses. The 2004 and 1996 together make a 'vertical', two vintages from one vineyard."},
@@ -332,15 +333,15 @@ const WINES = [
   story:"The Chaussy family farm Mas de Boislauzon on the northern edge of the Châteauneuf appellation. Grenache leads the blend, grown among the region's famous galets roulés, rounded river stones that store the day's heat. 2022 was hot and dry, and the wines are generous and sun-soaked.",
   notes:["kirsch","black raspberry","garrigue herbs","pepper","warm spice"],
   why:"Its warmth and spice go with roast roots and gravy. Rosemary and garlic on the sweet potatoes echo the garrigue herbs."},
- {type:"Red", v:"2018", producer:"Tenuta Corte Pavone", name:"Brunello di Montalcino", origin:"Montalcino · Tuscany · Italy", grape:"Sangiovese", style:"Medium–full", serve:"16–18 °C; decant 1 hour", age:"8 years",
+ {type:"Red", v:"2018", producer:"Tenuta Corte Pavone", name:"Brunello di Montalcino", origin:"Montalcino · Tuscany · Italy", grape:"Sangiovese", style:"Medium–full", serve:"16–18 °C; decant 1 hour", age:"8 years", pairing:"Served with the main",
   story:"Corte Pavone belongs to the Loacker family, originally from South Tyrol, who farm organically and biodynamically. Brunello must be 100% Sangiovese, aged at least two years in oak and released no earlier than the fifth year after harvest. 2018 was a cooler, more classic vintage, and its wines are fragrant, elegant and approachable earlier.",
   notes:["red cherry","dried rose","leather","tobacco","savoury herbs"],
   why:"Sangiovese's acidity and fine tannins cut through puff pastry, beef fillet and mushroom duxelles."},
- {type:"Red", v:"2015", producer:"Tenuta Corte Pavone", name:"Brunello di Montalcino Riserva, Vigna Poggio Molino al Vento", origin:"Montalcino · Tuscany · Italy", grape:"Sangiovese", style:"Full-bodied, single vineyard", serve:"17–18 °C; decant 1–2 hours", age:"11 years",
+ {type:"Red", v:"2015", producer:"Tenuta Corte Pavone", name:"Brunello di Montalcino Riserva, Vigna Poggio Molino al Vento", origin:"Montalcino · Tuscany · Italy", grape:"Sangiovese", style:"Full-bodied, single vineyard", serve:"17–18 °C; decant 1–2 hours", age:"11 years", pairing:"Served with the main",
   story:"Poggio Molino al Vento, 'windmill hill', is the estate's single vineyard. Only in great years does it become a Riserva, aged longer before release than standard Brunello. 2015 was a warm, generous and much-celebrated vintage in Montalcino, and eleven years on this wine is coming into its prime.",
   notes:["dark cherry","plum","balsamic","forest floor","umami"],
   why:"The finest red here: deep, savoury and built for a beef fillet. Decant it early and enjoy how it opens through the meal."},
- {type:"Red", v:"2008", producer:"Quinta da Carvalhosa", name:"Campo Ardosa", origin:"Douro · Portugal", grape:"Touriga Nacional-led blend", style:"Full-bodied, mature", serve:"17–18 °C; decant for sediment", age:"18 years",
+ {type:"Red", v:"2008", producer:"Quinta da Carvalhosa", name:"Campo Ardosa", origin:"Douro · Portugal", grape:"Touriga Nacional-led blend", style:"Full-bodied, mature", serve:"17–18 °C; decant for sediment", age:"18 years", pairing:"Served with the main",
   story:"An unusual story: two giants of German Riesling, Bernd Philippi of the Pfalz and Bernhard Breuer of the Rheingau, bought this small quinta between Régua and Pinhão in 2000. 'Ardosa' means slate in Portuguese, after the steep schist slopes. Old vines of Touriga Nacional, Touriga Franca, Tinta Roriz and Tinta Barroca make a Douro red with a mineral edge.",
   notes:["blackberry","fig","cocoa","leather","graphite"],
   why:"At 18 years old it has softened into something savoury and velvety. It's lovely with the Wellington and the harder Scottish cheeses."},

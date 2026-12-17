@@ -51,7 +51,7 @@ Consequences:
 - [ ] Confirm starter choice
 - [ ] Other dessert option(s)?
 - [ ] Nibbles/canapés with the spritz?
-- [x] Wine list received (13 wines). Gravlax → Hirtzberger Federspiel Zier + Smaragd Kollmitz 2021. Other pairings TBC.
+- [x] Wine list received (13 wines). Gravlax → Hirtzberger Federspiel Zier + Smaragd Kollmitz 2021. Main course (beef and nut roast) → Corte Pavone Brunello 2018 + Riserva 2015 and Carvalhosa Campo Ardosa 2008. Cheese → Dopff Schoenenbourg 1996 + 2004.
 - [ ] Meal time (arrival, sit-down)
 - [ ] Loathes/allergies replies from guests
 - [ ] Nut roast confirmed + dairy-free?
