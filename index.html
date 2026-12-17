@@ -436,6 +436,14 @@
   const NS="http://www.w3.org/2000/svg";
   const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   const noise=r=>{const v=[];for(let i=0;i<1024;i++)v.push(r());return x=>{const i=Math.floor(x),f=x-i,u=f*f*(3-2*f),a=v[(i%1024+1024)%1024],b=v[((i+1)%1024+1024)%1024];return a+(b-a)*u}};
+  const PRESETS={
+    a:{name:'Noble fir', species:{fir:.62,spruce:.25,pine:.13}, berrySize:1.45, berryEvery:105, berryCount:[5,10], holly:.5, coneEvery:300, needle:1},
+    b:{name:'Scots pine', species:{fir:.3,spruce:.12,pine:.58}, berrySize:1.5, berryEvery:115, berryCount:[5,9], holly:.35, coneEvery:200, needle:1},
+    c:{name:'Highland mix', species:{fir:.45,spruce:.3,pine:.25}, berrySize:1.7, berryEvery:85, berryCount:[6,12], holly:.6, coneEvery:240, needle:1.15},
+    d:{name:'Blue spruce & berries', species:{fir:.3,spruce:.55,pine:.15}, berrySize:1.6, berryEvery:75, berryCount:[7,13], holly:.25, coneEvery:330, needle:.9}
+  };
+  const qp=new URLSearchParams(location.search).get('garland');
+  const OPT=PRESETS[qp]||PRESETS[window.GARLAND_PRESET||'a'];
   let lastW=0,lastH=0;
   function draw(){
     const W=hero.clientWidth,H=hero.clientHeight;
@@ -466,7 +474,7 @@
     const thick=sv=>{const e=Math.min(1,sv/(T*2.5),(total-sv)/(T*2.5));return T*(0.55+0.85*n1(sv/170))*(0.35+0.65*e)};
     // ---------- foliage ----------
     const species=[ // hue, sat, light, weight
-      {k:'fir',h:146,s:42,l:19,w:.46},{k:'spruce',h:168,s:22,l:27,w:.2},{k:'pine',h:112,s:32,l:25,w:.18},{k:'cedar',h:128,s:38,l:23,w:.16}];
+      {k:'fir',h:148,s:40,l:18,w:OPT.species.fir},{k:'spruce',h:170,s:20,l:26,w:OPT.species.spruce},{k:'pine',h:108,s:30,l:24,w:OPT.species.pine}];
     const pick=()=>{let r=R();for(const sp of species){if((r-=sp.w)<0)return sp}return species[0]};
     const hsl=(h,s,l)=>`hsl(${h} ${s}% ${Math.max(4,Math.min(60,l))}%)`;
     const LX=-.55,LY=-.83; // light from upper left
@@ -478,46 +486,44 @@
       const paths=[new Path2D(),new Path2D(),new Path2D(),new Path2D()]; // dark, mid, light, tip
       const stem=new Path2D();stem.moveTo(x0,y0);stem.quadraticCurveTo(cx,cy,x1,y1);
       ctx.strokeStyle=hsl(25,30,14+shade*.4);ctx.lineWidth=Math.max(.7,L/T*2.2*(depth?0.6:1));ctx.stroke(stem);
-      const sc=T/90;
-      const spacing=(sp.k==='spruce'?1.9:sp.k==='pine'?3.2:1.6)*Q*(0.85+R()*.3);
+      const sc=T/90*OPT.needle;
+      const spacing=(sp.k==='pine'?2.6:sp.k==='spruce'?1.15:1.0)*Q*(0.85+R()*.3);
       const len=L+droop*0.5;
-      for(let d=len*0.04;d<len;d+=spacing){
+      for(let d=len*0.03;d<len;d+=spacing){
         const t=d/len,u=1-t, px=u*u*x0+2*u*t*cx+t*t*x1, py=u*u*y0+2*u*t*cy+t*t*y1;
         const tx=2*u*(cx-x0)+2*t*(x1-cx), ty=2*u*(cy-y0)+2*t*(y1-cy), ta=Math.atan2(ty,tx);
-        const taper=(1-0.55*t)*(t<0.12?t/0.12:1);
-        if(sp.k==='fir'||sp.k==='cedar'){
-          for(const side of [-1,1]){
-            const ang=ta+side*(sp.k==='cedar'?0.55:1.05+R()*0.35);
-            const nl=sc*(sp.k==='cedar'?5.5:10.5)*taper*(0.7+R()*0.6)*(depth?0.85:1);
-            const ex=px+Math.cos(ang)*nl, ey=py+Math.sin(ang)*nl+nl*0.15;
-            const lit=Math.cos(ang)*LX+Math.sin(ang)*LY;
-            const bi=t>0.86?3:lit>0.35?2:lit<-0.4?0:1;
-            paths[bi].moveTo(px,py);paths[bi].quadraticCurveTo(px+Math.cos(ang)*nl*0.6,py+Math.sin(ang)*nl*0.6,ex,ey);
-          }
-        } else if(sp.k==='spruce'){
-          for(let j=0;j<3;j++){
-            const ang=ta+(R()<.5?-1:1)*(0.5+R()*1.6);
-            const nl=sc*7*taper*(0.7+R()*0.6);
-            const lit=Math.cos(ang)*LX+Math.sin(ang)*LY, bi=t>0.88?3:lit>0.3?2:lit<-0.4?0:1;
-            paths[bi].moveTo(px,py);paths[bi].lineTo(px+Math.cos(ang)*nl,py+Math.sin(ang)*nl);
-          }
-        } else if(sp.k==='pine' && t>0.35){
-          const n=t>0.85?9:3;
+        const taper=(1-0.45*t)*(t<0.1?0.5+t*5:1);
+        if(sp.k==='fir'||sp.k==='spruce'){
+          // bottlebrush: needles all round the twig, seen at random depths so their lengths vary
+          const n=sp.k==='fir'?2:3;
           for(let j=0;j<n;j++){
-            const ang=ta+(R()-.5)*(t>0.85?1.5:2.6);
-            const nl=sc*(18+R()*12)*(t>0.85?1:0.75);
-            const ex=px+Math.cos(ang)*nl, ey=py+Math.sin(ang)*nl+nl*0.25;
-            const bi=t>0.85&&R()<.4?3:R()<.35?2:R()<.3?0:1;
+            const side=R()<.5?-1:1, spread=0.25+R()*1.35, depth3=0.35+0.65*Math.abs(Math.sin(R()*Math.PI));
+            const ang=ta+side*spread;
+            const nl=sc*(sp.k==='fir'?8.5:6.5)*taper*depth3*(0.75+R()*0.5)*(depth?0.85:1);
+            const ex=px+Math.cos(ang)*nl, ey=py+Math.sin(ang)*nl+nl*0.12;
+            const lit=Math.cos(ang)*LX+Math.sin(ang)*LY;
+            const bi=t>0.9&&R()<.7?3:lit>0.3?2:(lit<-0.35||depth3<0.5)?0:1;
+            paths[bi].moveTo(px,py);paths[bi].lineTo(ex,ey);
+          }
+        } else if(sp.k==='pine' && t>0.12){
+          // long soft needles in bundles, fanning forward, a full tuft at the tip
+          const tip=t>0.86, n=tip?7:3;
+          for(let j=0;j<n;j++){
+            const ang=ta+(R()-.5)*(tip?1.6:2.2);
+            const nl=sc*(17+R()*13)*(tip?1:0.8)*(0.6+0.4*Math.abs(Math.sin(R()*3)));
+            const ex=px+Math.cos(ang)*nl, ey=py+Math.sin(ang)*nl+nl*0.22;
+            const lit=Math.cos(ang)*LX+Math.sin(ang)*LY;
+            const bi=tip&&R()<.4?3:lit>0.25?2:lit<-0.4?0:1;
             paths[bi].moveTo(px,py);paths[bi].quadraticCurveTo(px+Math.cos(ang)*nl*.6,py+Math.sin(ang)*nl*.6,ex,ey);
           }
         }
       }
-      const lw=(sp.k==='cedar'?2.4:sp.k==='pine'?0.8:1.25)*Math.max(.75,Math.min(1.25,T/80));
-      const cols=[hsl(h,sat,l-7),hsl(h,sat,l),hsl(h-3,sat+2,l+7),hsl(h-8,sat+5,l+11)];
+      const lw=(sp.k==='pine'?0.7:0.95)*Math.max(.8,Math.min(1.2,T/80));
+      const cols=[hsl(h,sat-4,l-7),hsl(h,sat,l),hsl(h-3,sat+2,l+7),hsl(h-8,sat+4,l+11)];
       paths.forEach((pp,i)=>{ctx.strokeStyle=cols[i];ctx.lineWidth=lw;ctx.stroke(pp)});
       // side shoots on bigger branches
-      if(!depth && L>T*0.45 && sp.k!=='pine'){
-        const nb=2+Math.floor(R()*3);
+      if(!depth && L>T*0.4){
+        const nb=sp.k==='pine'?1+Math.floor(R()*2):2+Math.floor(R()*3);
         for(let i=0;i<nb;i++){
           const t=0.25+R()*0.55,u=1-t, px=u*u*x0+2*u*t*cx+t*t*x1, py=u*u*y0+2*u*t*cy+t*t*y1;
           const tx=2*u*(cx-x0)+2*t*(x1-cx), ty=2*u*(cy-y0)+2*t*(y1-cy), ta=Math.atan2(ty,tx)+(R()<.5?-1:1)*(0.5+R()*0.4);
@@ -566,9 +572,9 @@
       ctx.restore();
     }
     function berries(x,y,sz){
-      const n=3+Math.floor(R()*6);
+      const n=OPT.berryCount[0]+Math.floor(R()*(OPT.berryCount[1]-OPT.berryCount[0]+1));
       for(let i=0;i<n;i++){
-        const bx=x+gauss()*7*sz, by=y+gauss()*6*sz, r=(3.2+R()*2.4)*sz;
+        const bs=sz*OPT.berrySize, bx=x+gauss()*7*bs, by=y+gauss()*6*bs, r=(3.2+R()*2.4)*bs;
         ctx.strokeStyle='#3a2a14';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(x,y-4*sz);ctx.lineTo(bx,by);ctx.stroke();
         const g=ctx.createRadialGradient(bx-r*.35,by-r*.4,r*.1,bx,by,r);
         g.addColorStop(0,'#ff6a64');g.addColorStop(.45,'#c3121d');g.addColorStop(1,'#4f050a');
@@ -576,8 +582,8 @@
         ctx.fillStyle='rgba(255,255,255,.75)';ctx.beginPath();ctx.arc(bx-r*.35,by-r*.38,r*.2,0,Math.PI*2);ctx.fill();
       }
     }
-    for(let sv=T*1.5+R()*120;sv<total-T;sv+=190+R()*260){const [x,y,th]=decoAt(sv,0.15);cone(x,y+th*0.15,(T/90)*(0.6+R()*0.75),(R()-.5)*0.9)}
-    for(let sv=60+R()*80;sv<total-T;sv+=120+R()*190){const [x,y]=decoAt(sv,0.22),sz=(T/90)*(0.65+R()*0.6);if(R()<.55)holly(x,y,sz,R()*Math.PI*2);berries(x,y,sz)}
+    for(let sv=T*1.5+R()*120;sv<total-T;sv+=OPT.coneEvery*(0.6+R()*0.9)){const [x,y,th]=decoAt(sv,0.15);cone(x,y+th*0.15,(T/90)*(0.6+R()*0.75),(R()-.5)*0.9)}
+    for(let sv=60+R()*80;sv<total-T;sv+=OPT.berryEvery*(0.6+R()*0.9)){const [x,y]=decoAt(sv,0.22),sz=(T/90)*(0.65+R()*0.6);if(R()<OPT.holly)holly(x,y,sz,R()*Math.PI*2);berries(x,y,sz)}
     layer(0.32,5,0.26); // a sparse front layer drapes over some of the decorations
 
     // ---------- velvet bow at the centre hook ----------
