@@ -103,7 +103,7 @@
   .star-frame .label{color:var(--gold)}
 
   /* Wine */
-  .wine{border-top:1px solid var(--line);padding:32px 0}
+  .wine{border-top:1px solid var(--line);padding:20px 0}
   .wine:last-child{border-bottom:1px solid var(--line)}
   .wine-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;cursor:pointer}
   .wine h3{font-weight:500;font-size:26px;line-height:1.2}
@@ -400,10 +400,9 @@
     <h2>Wine List</h2>
     <div class="rule">✦</div>
   </div>
-  <p class="wine-intro">Bottles from our cellar for the day. Pairings are marked. Everything else is open to whoever wants to explore. Tap a wine to read its story.</p>
+  <p class="wine-intro">Bottles for the day, from our cellar and Tom's. Pairings are marked; everything else is open to whoever fancies it. Tap a wine to read its story.</p>
   <div class="filters" role="tablist">
-    <button class="on" data-f="all">All</button>
-    <button data-f="Sparkling">Sparkling</button>
+    <button class="on" data-f="Sparkling">Sparkling</button>
     <button data-f="White">White</button>
     <button data-f="Red">Red</button>
   </div>
@@ -779,8 +778,8 @@ const WINES = [
 ];
 const wl=document.getElementById('wineList');
 function renderWines(f){
-  const groups=["Sparkling","White","Red"].filter(g=>f==="all"||g===f);
-  wl.innerHTML=groups.map(g=>`<div class="wine-group-title">${g}</div>`+WINES.filter(w=>w.type===g).map(w=>`
+  const groups=["Sparkling","White","Red"].filter(g=>g===f);
+  wl.innerHTML=groups.map(g=>WINES.filter(w=>w.type===g).map(w=>`
   <article class="wine">
     <div class="wine-top">
       <div>
@@ -792,13 +791,13 @@ function renderWines(f){
       </div>
       <div class="course-tag"><span class="chev">+</span></div>
     </div>
+    <div class="wine-body">
     <dl class="facts">
       <div><dt>Grape</dt><dd>${w.grape}</dd></div>
       <div><dt>Style</dt><dd>${w.style}</dd></div>
       ${w.age?`<div><dt>Age</dt><dd>${w.age}</dd></div>`:""}
       <div><dt>Serve</dt><dd>${w.serve}</dd></div>
     </dl>
-    <div class="wine-body">
       <h4>The story</h4><p>${w.story}</p>
       <h4>What to look for</h4><ul class="notes">${w.notes.map(n=>`<li>${n}</li>`).join("")}</ul>
       <h4>At the table</h4><p>${w.why}</p>
@@ -806,7 +805,7 @@ function renderWines(f){
   </article>`).join("")).join("");
   wl.querySelectorAll('.wine-top').forEach(t=>t.addEventListener('click',()=>t.parentElement.classList.toggle('open')));
 }
-renderWines("all");
+renderWines("Sparkling");
 document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));renderWines(b.dataset.f)});
 
   const links=[...document.querySelectorAll('nav a')];
