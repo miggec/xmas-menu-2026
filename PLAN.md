@@ -26,7 +26,7 @@ Consequences:
 | Who | What | Status |
 |---|---|---|
 | Tom & Nic | Beef Wellington; Scottish cheeses | Confirmed. (Also lamb racks for Xmas Eve) |
-| Alex & Rosie | Nut roast | "??" — needs confirming, dairy-free |
+| Alex & Rosie | Nut roast (confirmed); Rosie cooks the Brussels sprouts (method TBC) | Confirmed |
 | Šejla & Miguel | Starter, roast potatoes, honey carrots, gravy, dessert(s), welcome drink, cocktails, wine | Hosting |
 
 ## Menu (draft)
@@ -42,7 +42,7 @@ Cocktails: Festive Cranberry Spritz (arrival), Air Mail (Raising the Bar spec), 
 
 ## Kitchen
 - **One oven.** All sides are roasted on 24 Dec in disposable trays, then reheated and crisped on the 25th while the Wellington rests. Equipment is fine.
-- **Garlic oil** (Miguel's recipe):
+- **Garlic oil** (Miguel's recipe, started 17 Dec):
   - Acid bath: 450 ml warm water + 18 g (1 level tbsp) granular citric acid; stir until dissolved.
   - 50–60 g garlic (2 bulbs), peeled and chopped no bigger than ¼ inch. Add to the acid, stir, cover, leave at least 24 h.
   - Drain in a colander, rinse, pat dry gently.
@@ -57,16 +57,16 @@ Cocktails: Festive Cranberry Spritz (arrival), Air Mail (Raising the Bar spec), 
 
 ## Open questions
 - [ ] Confirm starter choice
-- [ ] Other dessert option(s)?
-- [ ] Nibbles/canapés with the spritz?
+- [x] Desserts: riskrem only (regular + vegan), no others for now
+- [x] Nibbles: pepperkaker & Stilton + assorted nibbles
 - [x] Wine list received (13 wines). Gravlax → Hirtzberger Federspiel Zier + Smaragd Kollmitz 2021. Main course (beef and nut roast) → Corte Pavone Brunello 2018 + Riserva 2015 and Carvalhosa Campo Ardosa 2008. Cheese → Dopff Schoenenbourg 1996 + 2004.
-- [ ] Meal time (arrival, sit-down)
+- [x] Sit down 3pm; morning dog walk ~11:30
 - [ ] Loathes/allergies replies from guests
-- [ ] Nut roast confirmed + dairy-free?
-- [ ] Does the Wellington get assembled/baked at yours? (oven timing!)
-- [ ] Oven count/capacity
-- [ ] Domain + GitHub username for hosting
-- [ ] Christmas Eve menu (lamb racks from Tom) — plan separately?
+- [x] Nut roast confirmed
+- [x] Wellington: parts prepared ahead, assembled and baked here on the day
+- [x] One oven; sides roasted on the 24th, reheated on the day
+- [x] Live at xmas.miguelcortes.co.uk (GitHub Pages)
+- [x] No Christmas Eve menu page
 
 ## Cocktail batch maths (6 guests)
 **Cranberry syrup** (one batch: 450g cranberries, 300g sugar, 250ml water) yields roughly 400–450ml → ~11 spritzes at 37.5ml. One batch is enough for a round + seconds; make 2 if it's the drink of the afternoon.
