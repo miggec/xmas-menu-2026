@@ -25,6 +25,16 @@
   .hero p{font-style:italic;font-size:22px;opacity:.85}
   .sprig{width:72px;height:auto;margin:28px auto 0;display:block;opacity:.9}
 
+  .dog-seal{display:inline-flex;align-items:center;gap:18px;margin-top:34px;padding:16px 30px;background:var(--red);color:#fbeedd;border:1px solid #d8c49a;outline:1px solid rgba(216,196,154,.5);outline-offset:5px;box-shadow:0 12px 30px rgba(0,0,0,.25);transform:rotate(-2deg);animation:wag 3.5s ease-in-out infinite}
+  @keyframes wag{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(1.5deg)}}
+  @media (prefers-reduced-motion:reduce){.dog-seal{animation:none}}
+  .dog-paw{width:30px;height:30px;color:#d8c49a;flex:none}
+  .dog-paw svg{width:100%;height:100%}
+  .dog-paw.left{transform:rotate(-25deg)}.dog-paw.right{transform:rotate(25deg)}
+  .dog-kicker{font-family:Jost,sans-serif;font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:#d8c49a}
+  .dog-main{font-size:clamp(28px,5vw,40px);line-height:1.05;letter-spacing:.04em;font-weight:500}
+  .dog-sub{font-style:italic;font-size:17px;opacity:.85}
+  @media (max-width:480px){.dog-seal{gap:10px;padding:14px 16px}.dog-paw{width:22px;height:22px}.dog-main{font-size:30px;white-space:nowrap}}
   nav{position:sticky;top:0;z-index:10;background:rgba(246,241,231,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:clamp(16px,5vw,48px);padding:14px 12px}
   nav a{font-family:Jost,sans-serif;font-size:12px;letter-spacing:.25em;text-transform:uppercase;text-decoration:none;color:var(--muted);transition:color .2s}
   nav a:hover,nav a.active{color:var(--red)}
@@ -140,6 +150,15 @@
     <circle cx="35" cy="37" r="2.5" fill="#a83238" stroke="none"/>
     <circle cx="45" cy="37" r="2.5" fill="#a83238" stroke="none"/>
   </svg>
+  <div class="dog-seal" role="note">
+    <span class="dog-paw left"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="9" cy="17" rx="3.6" ry="4.6" transform="rotate(-20 9 17)"/><ellipse cx="16" cy="10" rx="3.6" ry="4.8" transform="rotate(-6 16 10)"/><ellipse cx="24" cy="10" rx="3.6" ry="4.8" transform="rotate(6 24 10)"/><ellipse cx="31" cy="17" rx="3.6" ry="4.6" transform="rotate(20 31 17)"/></g></svg></span>
+    <div class="dog-text">
+      <div class="dog-kicker">House Rule No. 1</div>
+      <div class="dog-main">Dogs Mandatory</div>
+      <div class="dog-sub">No entry without a dog</div>
+    </div>
+    <span class="dog-paw right"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="9" cy="17" rx="3.6" ry="4.6" transform="rotate(-20 9 17)"/><ellipse cx="16" cy="10" rx="3.6" ry="4.8" transform="rotate(-6 16 10)"/><ellipse cx="24" cy="10" rx="3.6" ry="4.8" transform="rotate(6 24 10)"/><ellipse cx="31" cy="17" rx="3.6" ry="4.6" transform="rotate(20 31 17)"/></g></svg></span>
+  </div>
 </header>
 
 <nav>
@@ -372,7 +391,7 @@
 
 <footer>
   <span class="paw">🐾</span>
-  Dogs mandatory · God jul &amp; Merry Christmas
+  God jul &amp; Merry Christmas
 </footer>
 
 <script>
