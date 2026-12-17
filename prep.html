@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Christmas Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#f6f1e7;--ink:#1f2a24;--muted:#6b6a5f;--green:#1d3a2f;--gold:#a9874a;--red:#7a1f24;--line:#d9cfbb}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:Jost,system-ui,sans-serif;font-size:15px;line-height:1.45}
+  header{background:var(--green);color:var(--paper);padding:28px 20px 0}
+  .wrap{max-width:760px;margin:0 auto}
+  h1{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:38px}
+  .sub{color:#d8c49a;font-size:12px;letter-spacing:.25em;text-transform:uppercase}
+  .tabs{display:flex;gap:4px;margin-top:20px}
+  .tabs button{flex:1;background:none;border:0;color:#cfd8cf;font:inherit;font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:12px;cursor:pointer;border-bottom:2px solid transparent}
+  .tabs button.on{color:#fff;border-color:#d8c49a}
+  main{padding:20px 16px 80px}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+  .progress{font-size:13px;color:var(--muted)}
+  .bar label{font-size:13px;color:var(--muted);cursor:pointer}
+  .group{background:#fffdf8;border:1px solid var(--line);margin-bottom:14px}
+  .group h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:22px;padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+  .group h2 small{font-family:Jost;font-size:12px;color:var(--muted);font-weight:400}
+  .item{display:flex;gap:12px;align-items:flex-start;padding:10px 16px;border-bottom:1px solid #eee6d6;cursor:pointer}
+  .item:last-child{border-bottom:0}
+  .item input{margin-top:3px;width:18px;height:18px;accent-color:var(--green);flex:none}
+  .item .name{flex:1}
+  .item .qty{color:var(--muted);white-space:nowrap;font-size:14px}
+  .item .for{display:block;font-size:12px;color:var(--gold)}
+  .item .note{display:block;font-size:12px;color:var(--red)}
+  .item.done .name,.item.done .qty{text-decoration:line-through;opacity:.45}
+  .hide-done .item.done{display:none}
+  .day h2 .date{color:var(--gold)}
+  .day.today{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+  .day.today h2::after{content:"TODAY";font-family:Jost;font-size:11px;letter-spacing:.2em;color:var(--red)}
+  .urgent .name{font-weight:500;color:var(--red)}
+  .panel{display:none}.panel.on{display:block}
+  .callout{background:#fff7ea;border-left:3px solid var(--gold);padding:12px 16px;margin-bottom:16px;font-size:14px}
+  .oven{width:100%;border-collapse:collapse;font-size:14px}
+  .oven td{padding:8px 16px;border-bottom:1px solid #eee6d6;vertical-align:top}
+  .oven td:first-child{white-space:nowrap;color:var(--gold);font-weight:500;width:90px}
+  .oven tr.hot td:last-child{color:var(--red)}
+  button.reset{background:none;border:1px solid var(--line);font:inherit;font-size:12px;padding:6px 10px;cursor:pointer;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="sub">Sejla &amp; Miguel · private</div>
+  <h1>Christmas Prep</h1>
+  <div class="tabs">
+    <button data-tab="shop" class="on">Shopping</button>
+    <button data-tab="todo">To-do</button>
+    <button data-tab="day">The Day</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="panel on" id="shop">
+    <div class="bar"><span class="progress" id="shopProg"></span><label><input type="checkbox" class="hideToggle"> Hide ticked</label></div>
+    <div class="callout">Quantities are for <b>6 people</b>, with a bit extra (it's Christmas). Only covers <b>our part</b>: not the Wellington, nut roast or cheese. Items marked <span style="color:var(--gold)">if gravlax</span> depend on the starter being confirmed.</div>
+    <div id="shopList"></div>
+  </section>
+
+  <section class="panel" id="todo">
+    <div class="bar"><span class="progress" id="todoProg"></span><label><input type="checkbox" class="hideToggle"> Hide ticked</label></div>
+    <div id="todoList"></div>
+  </section>
+
+  <section class="panel" id="day">
+    <div class="callout"><b>One oven.</b> Every side is roasted on the 24th, so the oven belongs to the Wellington on the day. Sides go back in to reheat and crisp while it rests. Hob dishes (shiitake, glazing the carrots, gravy) are cooked fresh. Built around a <b>3pm sit-down</b> and a late-morning dog walk.</div>
+    <div class="group"><h2>Oven &amp; hob plan <small>Christmas Day</small></h2>
+      <table class="oven" id="ovenPlan"></table>
+    </div>
+  </section>
+
+  <p style="text-align:center;margin-top:30px"><button class="reset" id="reset">Reset all ticks</button></p>
+</main>
+
+<script>
+const SHOP = [
+  {g:"Fruit & veg", items:[
+    ["Potatoes (Maris Piper / King Edward)","2.5 kg","roast potatoes"],
+    ["Sweet potatoes","1.5 kg","roast sweet potatoes"],
+    ["Carrots","1.2 kg","honey-glazed carrots"],
+    ["Turnips","1 kg","roast turnips"],
+    ["Shiitake mushrooms","500 g","shiitake side"],
+    ["Fresh tarragon","2 packs","shiitake"],
+    ["Lemons","4","shiitake, gravlax, garnish"],
+    ["Garlic","3 bulbs","garlic oil (+ extra for cooking)","Buy NOW: garlic oil needs a week"],
+    ["Onions","3","gravies"],
+    ["Fresh cranberries","600 g","450 g syrup + ~150 g ice cubes"],
+    ["Oranges","2","spritz garnish"],
+    ["Rosemary","from the garden","sweet potatoes, spritz garnish"],
+    ["Raw beetroot","2 medium","if gravlax: cure"],
+    ["Fresh dill","3 packs","if gravlax: cure + sauce"],
+    ["Cucumber","1","if gravlax: quick pickle"],
+    ["Grapes","1 bunch","cheese course"],
+    ["Fresh thyme","1 pack","gravies"],
+  ]},
+  {g:"Fish counter", items:[
+    ["Salmon fillet, skin on, centre cut (sushi grade or previously frozen)","700 g","if gravlax","Order now, collect 22 Dec"],
+  ]},
+  {g:"Dairy & chilled", items:[
+    ["Whole milk","1.5 L","riskrem"],
+    ["Double / whipping cream","500 ml","riskrem"],
+    ["Plant whipping cream (e.g. Oatly whippable)","500 ml","vegan riskrem"],
+    ["Oat drink (barista or full fat)","1 L","vegan riskrem"],
+    ["Dairy-free butter / spread","1 tub","carrot glaze, veg gravy"],
+    ["Eggs","6","Migueltinis (½ white each, 2 rounds)"],
+  ]},
+  {g:"Pantry", items:[
+    ["Pudding rice / short grain rice","400 g","riskrem ×2"],
+    ["Vanilla pods or paste","1 jar","riskrem"],
+    ["Whole blanched almonds","1 small bag","riskrem: THE almond (+ chopped into the riskrem)"],
+    ["Marzipan pig","1–2","almond game prize"],
+    ["Frozen mixed red berries / raspberries","500 g","red berry sauce"],
+    ["Cornflour","1 box","berry sauce, gravies"],
+    ["Caster sugar","1 kg","cranberry syrup 300 g, riskrem, berry sauce, cure"],
+    ["Runny honey","1 jar","carrots, Migueltinis"],
+    ["Soy sauce","1 bottle","shiitake, veg gravy depth"],
+    ["Olive oil / rapeseed oil","1 L","garlic oil, roasting"],
+    ["Acid for garlic oil (per your recipe)","1","garlic oil: citric acid or vinegar"],
+    ["Beef stock (good quality / fresh)","1 L","beef gravy"],
+    ["Vegetable stock","1 L","veg gravy"],
+    ["Marmite / miso","1","veg gravy depth"],
+    ["Coarse sea salt","500 g","if gravlax: cure + roasting"],
+    ["Dijon + sweet Swedish mustard","1 each","if gravlax: sauce"],
+    ["White wine vinegar","1 bottle","if gravlax: sauce + pickle"],
+    ["Rye crispbread / knekkebrød","2 packs","if gravlax"],
+    ["Oatcakes","2 packs","cheese course"],
+    ["Chutney / quince paste","1 jar","cheese course"],
+    ["Dairy-free cheese (or extra fruit) for Alex","1","cheese course"],
+    ["Coffee for the moka pot","1 bag","Migueltinis + morning coffee"],
+  ]},
+  {g:"Drinks", items:[
+    ["Aperol","70 cl","spritz, ~2 rounds"],
+    ["Prosecco","3 bottles","spritz"],
+    ["Bourbon","70 cl","Migueltinis"],
+    ["Frangelico","70 cl","Migueltinis"],
+    ["Coffee liqueur","70 cl","Migueltinis"],
+    ["Aquavit or gin (optional)","small","if gravlax: cure"],
+    ["Soft drinks / sparkling water","a few","drivers, mixers"],
+    ["Bagged ice","2 bags","shaking + chilling bottles"],
+  ]},
+  {g:"Non-food", items:[
+    ["Christmas crackers","box of 6+","table"],
+    ["Muslin cloth","1 pack","straining cranberry syrup (triple layer)"],
+    ["Ice cube trays","3–4","cranberry ice"],
+    ["Clean jar / bottle with lid","1","garlic oil"],
+    ["Napkins / candles","as needed","table"],
+  ]},
+];
+
+const TODO = [
+  {d:"2026-12-17", t:"Thu 17", items:[
+    ["Make the garlic oil (acidify garlic, then steep ~1 week, keep in the fridge)","urgent"],
+    ["Buy garlic + oil + acid today"],
+    ["Order Christmas crackers if buying online"],
+  ]},
+  {d:"2026-12-18", t:"Fri 18", items:[
+    ["Decide starter (gravlax?) and tell me"],
+    ["Order salmon from fishmonger for collection 22 Dec","if gravlax"],
+    ["Confirm with Alex & Rosie: nut roast happening + dairy-free"],
+    ["Ask Tom what he needs for the Wellington (fridge shelf, hob time, baking tray, rolling pin, thermometer?) and whether he'll make the duxelles on the 24th"],
+    ["Tell everyone: arrive in the morning for a dog walk around 11:30, sit down at 3pm"],
+  ]},
+  {d:"2026-12-19", t:"Sat 19", items:[
+    ["Big shop: pantry, drinks, non-food"],
+    ["Send wine list details to Claude for the menu site"],
+    ["Share the menu link with everyone"],
+  ]},
+  {d:"2026-12-20", t:"Sun 20", items:[
+    ["Make cranberry syrup + strain through triple muslin (~30 min), bottle, fridge"],
+    ["Start freezing cranberry ice cubes (half-fill, freeze, add berries, top up)"],
+  ]},
+  {d:"2026-12-21", t:"Mon 21", items:[
+    ["Check fridge space: clear a shelf for Christmas"],
+    ["Keep freezing ice cubes → bag them up"],
+  ]},
+  {d:"2026-12-22", t:"Tue 22", items:[
+    ["Collect salmon; start gravlax cure (48–72 h), weight it, fridge","if gravlax"],
+    ["Fresh veg shop (potatoes, roots, mushrooms, herbs)"],
+    ["Ice cubes: target 60–80 done"],
+  ]},
+  {d:"2026-12-23", t:"Wed 23", items:[
+    ["Turn gravlax (and daily after)","if gravlax"],
+    ["Make red berry sauce (both riskrems)"],
+    ["Make mustard–dill sauce + quick-pickle cucumber","if gravlax"],
+    ["Make beef gravy + veg gravy (reheat on the day)"],
+    ["Chill Riesling, whites + Prosecco as fridge allows"],
+  ]},
+  {d:"2026-12-24", t:"Thu 24 · Christmas Eve", items:[
+    ["Strain garlic oil → ready"],
+    ["Peel + par-boil potatoes, rough up, roast ~80% done; cool, fridge"],
+    ["Roast sweet potatoes (garlic oil, rosemary, s&p) in a disposable tray"],
+    ["Roast turnips in a disposable tray"],
+    ["Par-cook carrots (glaze on the hob on the day)"],
+    ["Cook rice porridge for riskrem: regular + vegan, cool, fridge"],
+    ["Prep shiitake: wipe, slice; pick tarragon"],
+    ["Set the table, crackers on plates"],
+    ["Clear a fridge shelf for the assembled Wellington"],
+    ["(Evening: Tom's lamb racks. Oven free by then?)"],
+  ]},
+  {d:"2026-12-25", t:"Fri 25 · Christmas Day", items:[
+    ["Follow 'The Day' tab: it has every step with clock times"],
+  ]},
+];
+
+const OVEN = [
+  ["09:30","Tom: sear the beef fillet, make the duxelles (hob). Cool both completely."],
+  ["10:30","Tom: assemble the Wellington (prosciutto, duxelles, pastry), egg wash, then into the FRIDGE. It needs at least an hour to firm up, and the dog walk covers that."],
+  ["11:00","Fold both riskrems (whip cream, fold into chilled rice), hide THE almond, then chill."],
+  ["11:30","🐾 Dog walk. Everything that needs to chill is in the fridge."],
+  ["13:15","Back. Cheeses out to come to room temperature. Sides out of the fridge to lose the chill."],
+  ["13:30","Slice gravlax, plate the sauce, pickles and crispbread, then chill. Whites and Prosecco into ice buckets."],
+  ["13:45","Decant the Brunello Riserva 2015 (about 2 hours before the main)."],
+  ["14:00","🍹 Cranberry spritzes. Oven on to 210 °C."],
+  ["14:50","Wellington into the oven (about 35–40 min, golden, 50–52 °C core for medium-rare). Nut roast alongside, following its own timing.","hot"],
+  ["15:00","🍽 Sit down: gravlax with the Wachau Rieslings. No oven or hob work is needed for this course."],
+  ["15:30","Wellington out to REST for 20 minutes. Oven up to 220 °C."],
+  ["15:30","All sides in to reheat and crisp (about 20 min): potatoes on the top shelf, then sweet potatoes, turnips and par-cooked carrots below.","hot"],
+  ["15:40","Hob: reheat both gravies. Glaze the carrots with honey and dairy-free butter."],
+  ["15:45","Hob: shiitake in a hot pan with oil, then off the heat add tarragon, a squeeze of lemon and soy."],
+  ["15:50","Carve the Wellington and serve the main. Pour the Brunello, and the Morgon for the nut roast."],
+  ["~17:00","Cheese course with the Alsace Rieslings (1996 and 2004)."],
+  ["~17:45","Riskrem and the almond game. Espresso Migueltinis (make the espresso while the cheese is out)."],
+];
+
+const KEY="xmas-prep-v1";
+const state=JSON.parse(localStorage.getItem(KEY)||"{}");
+const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+function item(id,name,qty,forTxt,note,cls=""){
+  return `<label class="item ${cls} ${state[id]?"done":""}" data-id="${id}">
+    <input type="checkbox" ${state[id]?"checked":""}>
+    <span class="name">${esc(name)}${forTxt?`<span class="for">${esc(forTxt)}</span>`:""}${note?`<span class="note">${esc(note)}</span>`:""}</span>
+    ${qty?`<span class="qty">${esc(qty)}</span>`:""}</label>`;
+}
+document.getElementById("shopList").innerHTML=SHOP.map((g,gi)=>`<div class="group"><h2>${g.g}<small>${g.items.length} items</small></h2>${g.items.map((it,i)=>item(`s${gi}-${i}`,it[0],it[1],it[2],it[3])).join("")}</div>`).join("");
+const today=new Date().toISOString().slice(0,10);
+document.getElementById("todoList").innerHTML=TODO.map((d,di)=>`<div class="group day ${d.d===today?"today":""}"><h2><span class="date">${d.t}</span></h2>${d.items.map((it,i)=>item(`t${di}-${i}`,it[0],"",it[1]&&it[1]!=="urgent"?it[1]:"","",it[1]==="urgent"?"urgent":"")).join("")}</div>`).join("");
+document.getElementById("ovenPlan").innerHTML=OVEN.map(r=>`<tr class="${r[2]||""}"><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join("");
+
+function prog(){
+  for(const [p,el] of [["s","shopProg"],["t","todoProg"]]){
+    const all=[...document.querySelectorAll(`.item[data-id^="${p}"]`)];
+    document.getElementById(el).textContent=`${all.filter(x=>state[x.dataset.id]).length} of ${all.length} done`;
+  }
+}
+document.addEventListener("change",e=>{
+  const it=e.target.closest(".item");
+  if(it){state[it.dataset.id]=e.target.checked;it.classList.toggle("done",e.target.checked);save();prog();}
+  if(e.target.classList.contains("hideToggle")){state.hide=e.target.checked;applyHide();save();}
+});
+function applyHide(){document.body.classList.toggle("hide-done",!!state.hide);document.querySelectorAll(".hideToggle").forEach(c=>c.checked=!!state.hide)}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id===b.dataset.tab));
+});
+document.getElementById("reset").onclick=()=>{if(confirm("Untick everything?")){for(const k in state)delete state[k];save();location.reload()}};
+applyHide();prog();
+</script>
+</body>
+</html>

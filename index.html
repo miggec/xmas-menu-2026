@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Day · 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f1e7; --ink:#1f2a24; --muted:#6b6a5f; --green:#1d3a2f; --gold:#a9874a; --red:#7a1f24; --line:#d9cfbb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .sans{font-family:Jost,system-ui,sans-serif}
+  a{color:inherit}
+
+  /* Hero */
+  header.hero{background:var(--green);color:var(--paper);text-align:center;padding:14vh 24px 12vh;position:relative;overflow:hidden}
+  .hero .eyebrow{font-family:Jost,sans-serif;letter-spacing:.35em;text-transform:uppercase;font-size:12px;color:#d8c49a}
+  .hero h1{font-weight:400;font-size:clamp(48px,9vw,96px);line-height:1;margin:18px 0 10px;letter-spacing:.01em}
+  .hero h1 em{color:#d8c49a}
+  .hero p{font-style:italic;font-size:22px;opacity:.85}
+  .sprig{width:72px;height:auto;margin:28px auto 0;display:block;opacity:.9}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(246,241,231,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:clamp(16px,5vw,48px);padding:14px 12px}
+  nav a{font-family:Jost,sans-serif;font-size:12px;letter-spacing:.25em;text-transform:uppercase;text-decoration:none;color:var(--muted);transition:color .2s}
+  nav a:hover,nav a.active{color:var(--red)}
+
+  section{max-width:720px;margin:0 auto;padding:96px 24px 32px}
+  .section-head{text-align:center;margin-bottom:56px}
+  .section-head .eyebrow{font-family:Jost,sans-serif;font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold)}
+  .section-head h2{font-weight:400;font-size:clamp(40px,6vw,56px);line-height:1.1;margin-top:8px}
+  .rule{display:flex;align-items:center;gap:14px;justify-content:center;margin:20px auto 0;color:var(--gold)}
+  .rule::before,.rule::after{content:"";height:1px;width:64px;background:var(--line)}
+
+  /* Courses */
+  .course{text-align:center;margin-bottom:64px}
+  .course .label{font-family:Jost,sans-serif;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .dish{margin-bottom:22px}
+  .dish h3{font-weight:500;font-size:28px;line-height:1.2}
+  .dish p{color:var(--muted);font-style:italic}
+  .dish .by{font-family:Jost,sans-serif;font-size:12px;letter-spacing:.12em;color:var(--gold);font-style:normal;margin-top:4px}
+  .tags{display:inline-flex;gap:6px;vertical-align:middle;margin-left:6px}
+  .tag{font-family:Jost,sans-serif;font-size:10px;letter-spacing:.1em;border:1px solid var(--line);border-radius:20px;padding:1px 7px;color:var(--muted);font-style:normal;font-weight:400}
+  .pairing{display:inline-block;margin-top:10px;font-family:Jost,sans-serif;font-size:13px;color:var(--red);text-decoration:none;border-bottom:1px solid transparent}
+  .pairing:hover{border-color:var(--red)}
+  .tbc{opacity:.55}
+  .or{font-style:italic;color:var(--gold);margin:6px 0 14px}
+
+  /* Cocktails */
+  .cocktails{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media (max-width:640px){.cocktails{grid-template-columns:1fr}}
+  .card{background:#fffdf8;border:1px solid var(--line);padding:32px 28px;text-align:center;cursor:pointer;transition:box-shadow .25s,transform .25s}
+  .card:hover{box-shadow:0 10px 30px rgba(31,42,36,.08);transform:translateY(-2px)}
+  .card h3{font-weight:500;font-size:28px}
+  .card .when{font-family:Jost,sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  .card p{color:var(--muted);font-style:italic}
+  .card .more{max-height:0;overflow:hidden;transition:max-height .4s ease;text-align:left}
+  .card.open .more{max-height:500px}
+  .card ul{list-style:none;margin-top:18px;border-top:1px solid var(--line);padding-top:14px;font-family:Jost,sans-serif;font-size:14px;color:var(--ink)}
+  .card li{display:flex;justify-content:space-between;padding:3px 0}
+  .card li span:last-child{color:var(--muted)}
+  .card .hint{font-family:Jost,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:16px}
+
+  /* Wine */
+  .wine{border-top:1px solid var(--line);padding:32px 0}
+  .wine:last-child{border-bottom:1px solid var(--line)}
+  .wine-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;cursor:pointer}
+  .wine h3{font-weight:500;font-size:26px;line-height:1.2}
+  .wine .producer{font-family:Jost,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .wine .course-tag{font-family:Jost,sans-serif;font-size:12px;color:var(--red);white-space:nowrap}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 0;font-family:Jost,sans-serif;font-size:13px}
+  @media (max-width:640px){.facts{grid-template-columns:1fr 1fr}}
+  .facts dt{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .wine-body{max-height:0;overflow:hidden;transition:max-height .45s ease}
+  .wine.open .wine-body{max-height:2000px}
+  .wine-body p{margin-top:16px}
+  .wine-body h4{font-family:Jost,sans-serif;font-weight:500;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-top:18px}
+  .chev{transition:transform .3s;color:var(--gold)}
+  .wine.open .chev{transform:rotate(45deg)}
+
+
+  .wine-intro{text-align:center;font-style:italic;color:var(--muted);margin:-24px auto 28px;max-width:520px}
+  .filters{display:flex;justify-content:center;gap:8px;margin-bottom:32px;flex-wrap:wrap}
+  .filters button{background:none;border:1px solid var(--line);border-radius:30px;padding:6px 16px;font-family:Jost,sans-serif;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+  .filters button.on{background:var(--green);border-color:var(--green);color:var(--paper)}
+  .wine-group-title{font-family:Jost,sans-serif;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);text-align:center;margin:40px 0 4px}
+  .wine .vintage{color:var(--gold)}
+  .wine .origin{font-family:Jost,sans-serif;font-size:13px;color:var(--muted);margin-top:4px}
+  .badge{display:inline-block;margin-top:10px;font-family:Jost,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:var(--red);color:#fff;padding:3px 10px;border-radius:2px}
+  .wine-body ul.notes{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .wine-body ul.notes li{font-family:Jost,sans-serif;font-size:12px;border:1px solid var(--line);border-radius:20px;padding:2px 10px;color:var(--ink)}
+  .wine-body .src{font-family:Jost,sans-serif;font-size:11px;color:var(--muted);margin-top:14px}
+
+  /* Tradition */
+  .tradition{background:var(--green);color:var(--paper);max-width:none;text-align:center;margin-top:64px}
+  .tradition .inner{max-width:620px;margin:0 auto}
+  .tradition .section-head h2{color:var(--paper)}
+  .tradition p{font-size:21px;opacity:.9;margin-bottom:16px}
+  .almond{font-size:42px;display:block;margin-bottom:12px}
+
+  footer{text-align:center;padding:64px 24px;font-family:Jost,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  footer .paw{font-size:18px;letter-spacing:0;display:block;margin-bottom:10px}
+  .key{text-align:center;font-family:Jost,sans-serif;font-size:12px;color:var(--muted);margin-top:-24px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">Sejla &amp; Miguel request the pleasure</div>
+  <h1>Christmas <em>Day</em></h1>
+  <p>Friday, the twenty-fifth of December, 2026</p>
+  <svg class="sprig" viewBox="0 0 80 40" fill="none" stroke="#d8c49a" stroke-width="1.2" aria-hidden="true">
+    <path d="M40 34 C40 20 40 12 40 4"/>
+    <path d="M40 26 C32 24 26 18 24 10 C32 12 38 18 40 26Z"/>
+    <path d="M40 26 C48 24 54 18 56 10 C48 12 42 18 40 26Z"/>
+    <circle cx="40" cy="35" r="2.5" fill="#a83238" stroke="none"/>
+    <circle cx="35" cy="37" r="2.5" fill="#a83238" stroke="none"/>
+    <circle cx="45" cy="37" r="2.5" fill="#a83238" stroke="none"/>
+  </svg>
+</header>
+
+<nav>
+  <a href="#menu">Menu</a>
+  <a href="#cocktails">Cocktails</a>
+  <a href="#wine">Wine</a>
+  <a href="#riskrem">Riskrem</a>
+</nav>
+
+<section id="menu">
+  <div class="section-head">
+    <div class="eyebrow">Le Menu</div>
+    <h2>Christmas Lunch</h2>
+    <div class="rule">✦</div>
+  </div>
+
+  <div class="course">
+    <div class="label">On Arrival</div>
+    <div class="dish">
+      <h3>Cranberry Aperol Spritz</h3>
+      <p>house cranberry syrup, Aperol, Prosecco, rosemary, served over cranberry ice</p>
+    </div>
+  </div>
+
+  <div class="course">
+    <div class="label">To Begin</div>
+    <div class="dish">
+      <h3>Beetroot-Cured Gravlax <span class="tags"><span class="tag">DF</span></span></h3>
+      <p>sweet mustard &amp; dill sauce, pickled cucumber, rye crispbread</p>
+      <a class="pairing" href="#wine">Paired with Wachau Riesling: Hirtzberger, Federspiel &amp; Smaragd 2021 →</a>
+    </div>
+  </div>
+
+  <div class="course">
+    <div class="label">The Main Event</div>
+    <div class="dish">
+      <h3>Beef Wellington</h3>
+      <p>fillet of beef, mushroom duxelles, golden puff pastry</p>
+      <div class="by">by Tom &amp; Nic</div>
+    </div>
+    <div class="or">— or —</div>
+    <div class="dish">
+      <h3>Festive Nut Roast <span class="tags"><span class="tag">V</span><span class="tag">DF</span></span></h3>
+      <p>details to follow</p>
+      <div class="by">by Alex &amp; Rosie</div>
+    </div>
+    <div class="dish" style="margin-top:34px">
+      <p style="font-style:normal;color:var(--ink);font-size:21px">
+        Crisp roast potatoes · Honey-glazed carrots · Roast turnips<br>
+        Sweet potatoes with garlic oil &amp; garden rosemary<br>
+        Shiitake with tarragon, lemon &amp; soy<br>
+        Proper gravy <span style="color:var(--muted);font-style:italic">(beef, or vegetable)</span>
+      </p>
+    </div>
+    <a class="pairing tbc" href="#wine">Wine pairing to be revealed →</a>
+  </div>
+
+  <div class="course">
+    <div class="label">From Scotland</div>
+    <div class="dish">
+      <h3>A Selection of Scottish Cheeses</h3>
+      <p>oatcakes, chutney, grapes</p>
+      <div class="by">courtesy of Tom</div>
+    </div>
+  </div>
+
+  <div class="course">
+    <div class="label">To Finish</div>
+    <div class="dish">
+      <h3>Riskrem <span class="tags"><span class="tag">VG option</span></span></h3>
+      <p>Norwegian rice cream, red berry sauce — and a hidden almond</p>
+      <a class="pairing" href="#riskrem">The almond game →</a>
+    </div>
+    <div class="dish tbc">
+      <h3>Further sweet things</h3>
+      <p>to be announced</p>
+    </div>
+  </div>
+
+  <div class="course">
+    <div class="label">And Finally</div>
+    <div class="dish">
+      <h3>The Espresso Migueltini</h3>
+      <p>moka espresso, bourbon, Frangelico, coffee liqueur</p>
+    </div>
+  </div>
+  <p class="key">V vegetarian · DF dairy-free · VG vegan</p>
+</section>
+
+<section id="cocktails">
+  <div class="section-head">
+    <div class="eyebrow">From the Bar</div>
+    <h2>Miguel's Specials</h2>
+    <div class="rule">✦</div>
+  </div>
+  <div class="cocktails">
+    <div class="card" tabindex="0">
+      <div class="when">Welcome</div>
+      <h3>Cranberry Aperol Spritz</h3>
+      <p>Bittersweet, bright and the colour of Christmas.</p>
+      <div class="more">
+        <ul>
+          <li><span>House cranberry syrup</span><span>37.5 ml</span></li>
+          <li><span>Aperol</span><span>50 ml</span></li>
+          <li><span>Prosecco, to top</span><span>100 ml</span></li>
+          <li><span>Ice with frozen cranberries</span><span>half a glass</span></li>
+          <li><span>Rosemary, cranberries or orange</span><span>garnish</span></li>
+        </ul>
+      </div>
+      <div class="hint">Tap for the recipe</div>
+    </div>
+    <div class="card" tabindex="0">
+      <div class="when">After Dinner</div>
+      <h3>Espresso Migueltini</h3>
+      <p>Velvety, nutty, and strong enough to see you through the game.</p>
+      <div class="more">
+        <ul>
+          <li><span>Moka pot espresso</span><span>50 ml</span></li>
+          <li><span>Bourbon</span><span>37.5–50 ml</span></li>
+          <li><span>Frangelico</span><span>25 ml</span></li>
+          <li><span>Coffee liqueur</span><span>19 ml</span></li>
+          <li><span>Egg white</span><span>½</span></li>
+          <li><span>Syrup or honey</span><span>scant tsp</span></li>
+        </ul>
+      </div>
+      <div class="hint">Tap for the recipe</div>
+    </div>
+  </div>
+</section>
+
+<section id="wine">
+  <div class="section-head">
+    <div class="eyebrow">The Cellar</div>
+    <h2>Wine List</h2>
+    <div class="rule">✦</div>
+  </div>
+  <p class="wine-intro">Bottles from our cellar for the day. Pairings are marked. Everything else is open to whoever wants to explore. Tap a wine to read its story.</p>
+  <div class="filters" role="tablist">
+    <button class="on" data-f="all">All</button>
+    <button data-f="Sparkling">Sparkling</button>
+    <button data-f="White">White</button>
+    <button data-f="Red">Red</button>
+  </div>
+  <div id="wineList"></div>
+</section>
+
+<section id="riskrem" class="tradition">
+  <div class="inner">
+    <div class="section-head">
+      <div class="eyebrow" style="color:#d8c49a">A Norwegian Tradition</div>
+      <h2>The Almond Game</h2>
+      <div class="rule">✦</div>
+    </div>
+    <svg class="almond" width="34" height="48" viewBox="0 0 34 48" aria-hidden="true" style="margin:0 auto 14px"><path d="M17 2C8 12 3 24 5 34c1.5 7 6.5 12 12 12s10.5-5 12-12C31 24 26 12 17 2Z" fill="#c9a26a" stroke="#d8c49a" stroke-width="1"/><path d="M17 8c-3 10-4 22-1 34" stroke="#a9874a" stroke-width="1" fill="none" opacity=".6"/></svg>
+    <p>Riskrem is creamy rice pudding folded with whipped cream and vanilla, served cold under a red berry sauce.</p>
+    <p>Somewhere in the bowl hides a single whole almond. Whoever finds it wins a marzipan pig, but only if they keep a poker face until everyone has finished.</p>
+    <p style="font-style:italic;opacity:.7">Not a riskrem person? You're still playing.</p>
+  </div>
+</section>
+
+<footer>
+  <span class="paw">🐾</span>
+  Dogs mandatory · God jul &amp; Merry Christmas
+</footer>
+
+<script>
+  document.querySelectorAll('.card').forEach(c=>{
+    const t=()=>c.classList.toggle('open');
+    c.addEventListener('click',t);
+    c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
+  });
+
+const WINES = [
+ {type:"Sparkling", v:"2016", producer:"Frédéric Savart & Jérôme Prévost", name:"Éphémère 031", origin:"Champagne Grand Cru · France", grape:"Chardonnay", style:"Blanc de Blancs, Extra Brut", serve:"9–10 °C, in a white wine glass", age:"10 years",
+  story:"Éphémère is Frédéric Savart's project of one-off collaborations, started in 2014. Each numbered cuvée is made with a different friend and grower, and none is ever repeated. For 031, Savart partnered with Jérôme Prévost of La Closerie in Gueux, one of Champagne's cult growers. The fruit is Grand Cru Chardonnay with barely any dosage, so the wine shows itself with nothing added.",
+  notes:["chalk","lemon peel","brioche","hazelnut","fine, persistent mousse"],
+  why:"Champagne at its purest: taut, mineral and very dry. Low dosage means you taste the place, not the sugar."},
+ {type:"Sparkling", v:"NV", producer:"Langham Wine Estate", name:"Perpetual, First Edition", origin:"Dorset · England", grape:"Chardonnay", style:"Sparkling, Extra Brut", serve:"9–10 °C, in a white wine glass", age:"Blend of 2017–2019",
+  story:"Langham sits on Dorset chalk, the same seam of rock that runs under the Channel to Champagne. Perpetual follows the perpetual reserve method made famous by Anselme Selosse. The best Chardonnay of 2017, 2018 and 2019 went into one blend, now aged in a 2,000-litre Slavonian oak foudre, and each new edition adds a vintage. This first edition was named Supreme Champion at the WineGB Awards 2025.",
+  notes:["honeyed apricot","clementine","dried mushroom","savoury, creamy depth"],
+  why:"Taste it next to the Éphémère. It's Dorset chalk against Champagne chalk, and English sparkling wine can hold its own."},
+
+ {type:"White", v:"2021", producer:"Weinhofmeisterei Mathias Hirtzberger", name:"Riesling Federspiel Zier", origin:"Wachau · Niederösterreich · Austria", grape:"Riesling", style:"Dry, mid-weight", serve:"8–10 °C", age:"5 years", pairing:"Served with the gravlax",
+  story:"The Wachau is a short, steep stretch of the Danube with dry-stone terraces cut into ancient primary rock. Its growers classify their wines by ripeness. Steinfeder is the lightest. Federspiel, named after the feathered lure falconers use to call their birds back, sits in the middle at 11.5–12.5% alcohol. Smaragd is the richest. Mathias Hirtzberger farms in Wösendorf, a medieval village at the heart of the valley, under the Vinea Wachau's strict Codex.",
+  notes:["green apple","white peach","citrus","wet stone"],
+  why:"Racing acidity and no residual sugar cut through the cured salmon. The citrus brings out the beetroot and dill."},
+ {type:"White", v:"2021", producer:"Weinhofmeisterei Mathias Hirtzberger", name:"Riesling Smaragd Ried Kollmitz", origin:"Wachau · Niederösterreich · Austria", grape:"Riesling", style:"Dry, full-bodied, single vineyard", serve:"10–12 °C", age:"5 years", pairing:"Served with the gravlax",
+  story:"Smaragd is the Wachau's top tier, named after the emerald-green lizards that bask on the warm terrace walls. These wines are at least 12.5% alcohol, from the ripest grapes on the best sites. Kollmitz is a single vineyard ('Ried'), and the 2021 vintage gave cool, precise wines with plenty of energy.",
+  notes:["ripe stone fruit","apricot","lime zest","spice","saline finish"],
+  why:"Pour it after the Federspiel. You'll taste the same grape and grower one step up: more weight and concentration, and just as fresh."},
+ {type:"White", v:"2004", producer:"Dopff au Moulin", name:"Riesling Grand Cru Schoenenbourg", origin:"Alsace Grand Cru · France", grape:"Riesling", style:"Dry, mature", serve:"10–12 °C; open 30 min ahead", age:"22 years",
+  story:"The Dopff family have made wine in Riquewihr since 1574, and Julien Dopff was a pioneer of Crémant d'Alsace in the early 1900s. Schoenenbourg rises steeply behind the walled village. Its marl, gypsum and sandstone soils make some of the region's most long-lived Riesling. 2004 was a cool, classic vintage, and two decades in bottle have turned it golden and complex.",
+  notes:["honey","beeswax","dried apricot","petrol","toast"],
+  why:"Mature Riesling has the depth for richer dishes. Taste it alongside the 1996 to see how eight more years in bottle change the wine."},
+ {type:"White", v:"1996", producer:"Dopff au Moulin", name:"Riesling Grand Cru Schoenenbourg", origin:"Alsace Grand Cru · France", grape:"Riesling", style:"Dry, aged", serve:"10–12 °C; ease the old cork out gently", age:"30 years",
+  story:"The oldest bottle on the table, from the same family and grand cru as the 2004. 1996 was known in Alsace for its unusually high acidity, the backbone that lets a Riesling last for decades. Thirty years on, it's a rare chance to taste what this vineyard becomes with real age.",
+  notes:["candied citrus","saffron","marmalade","kerosene","still-bright acidity"],
+  why:"Its fresh acidity and honeyed depth suit the Scottish cheeses. The 2004 and 1996 together make a 'vertical', two vintages from one vineyard."},
+
+ {type:"Red", v:"2023", producer:"Jean Foillard", name:"Morgon Côte du Py", origin:"Beaujolais · Burgundy · France", grape:"Gamay", style:"Light–medium, natural", serve:"14–15 °C, lightly chilled", age:"3 years",
+  story:"Jean Foillard is one of the original 'Gang of Four' who revived Beaujolais in the 1980s. They followed the chemist Jules Chauvet's teaching: whole bunches, native yeasts and little or no sulphur. The Côte du Py is the hill of an ancient volcano above Villié-Morgon. Its crumbly blue schist, called roches pourries ('rotten rocks'), gives a Gamay with structure and depth.",
+  notes:["sour cherry","raspberry","violets","peony","earthy, mineral grip"],
+  why:"Its fresh, earthy fruit suits the nut roast and the shiitake. It's the lightest red for anyone who wants one."},
+ {type:"Red", v:"2022", producer:"Mas de Boislauzon", name:"Châteauneuf-du-Pape, Famille Chaussy Selection", origin:"Southern Rhône · France", grape:"Grenache blend", style:"Full-bodied", serve:"16–17 °C; decant 1 hour", age:"4 years",
+  story:"The Chaussy family farm Mas de Boislauzon on the northern edge of the Châteauneuf appellation. Grenache leads the blend, grown among the region's famous galets roulés, rounded river stones that store the day's heat. 2022 was hot and dry, and the wines are generous and sun-soaked.",
+  notes:["kirsch","black raspberry","garrigue herbs","pepper","warm spice"],
+  why:"Its warmth and spice go with roast roots and gravy. Rosemary and garlic on the sweet potatoes echo the garrigue herbs."},
+ {type:"Red", v:"2018", producer:"Tenuta Corte Pavone", name:"Brunello di Montalcino", origin:"Montalcino · Tuscany · Italy", grape:"Sangiovese", style:"Medium–full", serve:"16–18 °C; decant 1 hour", age:"8 years",
+  story:"Corte Pavone belongs to the Loacker family, originally from South Tyrol, who farm organically and biodynamically. Brunello must be 100% Sangiovese, aged at least two years in oak and released no earlier than the fifth year after harvest. 2018 was a cooler, more classic vintage, and its wines are fragrant, elegant and approachable earlier.",
+  notes:["red cherry","dried rose","leather","tobacco","savoury herbs"],
+  why:"Sangiovese's acidity and fine tannins cut through puff pastry, beef fillet and mushroom duxelles."},
+ {type:"Red", v:"2015", producer:"Tenuta Corte Pavone", name:"Brunello di Montalcino Riserva, Vigna Poggio Molino al Vento", origin:"Montalcino · Tuscany · Italy", grape:"Sangiovese", style:"Full-bodied, single vineyard", serve:"17–18 °C; decant 1–2 hours", age:"11 years",
+  story:"Poggio Molino al Vento, 'windmill hill', is the estate's single vineyard. Only in great years does it become a Riserva, aged longer before release than standard Brunello. 2015 was a warm, generous and much-celebrated vintage in Montalcino, and eleven years on this wine is coming into its prime.",
+  notes:["dark cherry","plum","balsamic","forest floor","umami"],
+  why:"The finest red here: deep, savoury and built for a beef fillet. Decant it early and enjoy how it opens through the meal."},
+ {type:"Red", v:"2008", producer:"Quinta da Carvalhosa", name:"Campo Ardosa", origin:"Douro · Portugal", grape:"Touriga Nacional-led blend", style:"Full-bodied, mature", serve:"17–18 °C; decant for sediment", age:"18 years",
+  story:"An unusual story: two giants of German Riesling, Bernd Philippi of the Pfalz and Bernhard Breuer of the Rheingau, bought this small quinta between Régua and Pinhão in 2000. 'Ardosa' means slate in Portuguese, after the steep schist slopes. Old vines of Touriga Nacional, Touriga Franca, Tinta Roriz and Tinta Barroca make a Douro red with a mineral edge.",
+  notes:["blackberry","fig","cocoa","leather","graphite"],
+  why:"At 18 years old it has softened into something savoury and velvety. It's lovely with the Wellington and the harder Scottish cheeses."},
+ {type:"Red", v:"2018", producer:"Viña Maquis", name:"Lien", origin:"Colchagua Valley · Rapel · Chile", grape:"Cabernet Franc-led blend", style:"Medium–full", serve:"16–18 °C; decant 1 hour", age:"8 years",
+  story:"The Hurtado family's Lien ('bond' in French) is a blend that changes every year, depending on which parcels shine. The cool 2018 vintage put Cabernet Franc in charge, about 60% by one account, with Carménère and Cabernet Sauvignon. It's a Bordeaux-style blend with a Chilean accent.",
+  notes:["blackcurrant","red pepper","graphite","dark chocolate","fresh herbs"],
+  why:"Cabernet Franc's herbal lift and fine tannins work with the roast roots, the sweet potatoes and the beef."},
+ {type:"Red", v:"2019", producer:"Tommasi", name:"Ripasso Valpolicella Classico Superiore", origin:"Valpolicella · Veneto · Italy", grape:"Corvina blend", style:"Medium–full, rich", serve:"16–17 °C", age:"7 years",
+  story:"Ripasso means 'passed over again'. In spring the young Valpolicella is refermented on the dried-grape skins left from making Amarone, which gives it more body, a raisined richness and a touch of spice. That's why it's often called 'baby Amarone'. The Tommasi family have made wine in Valpolicella for more than a century.",
+  notes:["cherry compote","raisin","cinnamon","cocoa","soft tannins"],
+  why:"Its plush, slightly raisined fruit loves cheese and the honey-glazed carrots. It's an easy red to keep pouring as the afternoon goes on."},
+];
+const wl=document.getElementById('wineList');
+function renderWines(f){
+  const groups=["Sparkling","White","Red"].filter(g=>f==="all"||g===f);
+  wl.innerHTML=groups.map(g=>`<div class="wine-group-title">${g}</div>`+WINES.filter(w=>w.type===g).map(w=>`
+  <article class="wine">
+    <div class="wine-top">
+      <div>
+        <div class="producer">${w.producer}</div>
+        <h3><span class="vintage">${w.v}</span> ${w.name}</h3>
+        <div class="origin">${w.origin}</div>
+        ${w.pairing?`<span class="badge">${w.pairing}</span>`:""}
+      </div>
+      <div class="course-tag"><span class="chev">+</span></div>
+    </div>
+    <dl class="facts">
+      <div><dt>Grape</dt><dd>${w.grape}</dd></div>
+      <div><dt>Style</dt><dd>${w.style}</dd></div>
+      <div><dt>Age</dt><dd>${w.age}</dd></div>
+      <div><dt>Serve</dt><dd>${w.serve}</dd></div>
+    </dl>
+    <div class="wine-body">
+      <h4>The story</h4><p>${w.story}</p>
+      <h4>What to look for</h4><ul class="notes">${w.notes.map(n=>`<li>${n}</li>`).join("")}</ul>
+      <h4>At the table</h4><p>${w.why}</p>
+    </div>
+  </article>`).join("")).join("");
+  wl.querySelectorAll('.wine-top').forEach(t=>t.addEventListener('click',()=>t.parentElement.classList.toggle('open')));
+}
+renderWines("all");
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));renderWines(b.dataset.f)});
+
+  const links=[...document.querySelectorAll('nav a')];
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('section[id]').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

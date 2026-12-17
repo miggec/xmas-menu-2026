@@ -1,0 +1,67 @@
+# Christmas Day 2026 — Master Plan
+
+Hosts: **Sejla & Miguel**. Sit-down meal, not overly formal; good cocktails, good wine.
+Guests: Tom & Nic, Alex & Rosie (+ dogs — "no entry without a dog").
+Total: **6 adults** (+ dogs).
+
+## Dietary
+| Person | Diet | Notes |
+|---|---|---|
+| Alex | Vegetarian, **no dairy** | Eats fish |
+| Rosie | Vegetarian | Eats fish |
+| Tom, Nic, Sejla, Miguel | Omnivore | |
+| Everyone | ? | Waiting on "anything you loathe / allergies" replies |
+
+Consequences:
+- Nut roast must be **dairy-free** (tell Alex & Rosie, though they likely know).
+- **Two gravies**: beef (from Wellington/beef stock) + vegetable, dairy-free.
+- Roast potatoes: oil tray for veggies; goose/beef fat tray optional for the rest.
+- Honey-glazed carrots: glaze with olive oil or dairy-free butter, not butter.
+- Starter sauce dairy-free (proposed one is naturally).
+- Shiitake: cook in oil (or dairy-free butter) so Alex can have them; finish with tarragon, lemon and soy off the heat.
+- Riskrem: regular + vegan (planned). Cheese course: Alex needs an alternative (fruit / dairy-free cheese?).
+- Migueltini contains egg white — fine for veggies.
+
+## Who brings what
+| Who | What | Status |
+|---|---|---|
+| Tom & Nic | Beef Wellington; Scottish cheeses | Confirmed. (Also lamb racks for Xmas Eve) |
+| Alex & Rosie | Nut roast | "??" — needs confirming, dairy-free |
+| Sejla & Miguel | Starter, roast potatoes, honey carrots, turnips, gravy, dessert(s), welcome drink, cocktails, wine | Hosting |
+
+## Menu (draft)
+1. **Welcome**: Cranberry Aperol Spritz
+2. **Starter** (proposed, fish, Riesling pairing): Beetroot-cured gravlax, sweet mustard & dill sauce (oil-based → dairy-free), pickled cucumber, rye crispbread. Cures 48–72h → make-ahead. Nod to Norway. Classic with off-dry/high-acid Riesling.
+   - Alternatives: crab with apple, fennel & lime; seared scallops with apple & celeriac (needs dairy-free purée).
+3. **Main**: Beef Wellington / Nut roast · roast potatoes · honey-glazed carrots · roast turnips · sweet potatoes in garlic oil + garden rosemary · shiitake with tarragon, lemon & soy (house favourite) · gravy ×2
+4. **Cheese**: Tom's Scottish cheeses, oatcakes, chutney
+5. **Dessert**: Riskrem (regular + vegan) with red berry sauce + the almond game; + other option(s) TBC
+6. **After**: Espresso Migueltini
+
+## Kitchen
+- **One oven.** All sides are roasted on 24 Dec in disposable trays, then reheated and crisped on the 25th while the Wellington rests. Equipment is fine.
+- Garlic oil (Miguel's recipe, to follow): acidify the garlic, then steep in oil for about a week. **Start 17–18 Dec.**
+- Need Christmas crackers.
+- To-do list is private (just Miguel). Shopping covers our part only. Both are in prep.html.
+
+## Prep notes
+- **Cranberry ice cubes** for the spritz: 1–3 cranberries per cube (optionally a rosemary needle). For clear cubes, use boiled-and-cooled water and fill in two stages: half-fill, freeze, add berries, top up. Make by **22 Dec**. Six guests × two rounds, with half-filled wine glasses, comes to about **60–80 cubes** (3–4 standard trays, or bag them as they freeze). Extra cranberries: ~150g on top of the 450g for the syrup.
+
+## Open questions
+- [ ] Confirm starter choice
+- [ ] Other dessert option(s)?
+- [ ] Nibbles/canapés with the spritz?
+- [x] Wine list received (13 wines). Gravlax → Hirtzberger Federspiel Zier + Smaragd Kollmitz 2021. Other pairings TBC.
+- [ ] Meal time (arrival, sit-down)
+- [ ] Loathes/allergies replies from guests
+- [ ] Nut roast confirmed + dairy-free?
+- [ ] Does the Wellington get assembled/baked at yours? (oven timing!)
+- [ ] Oven count/capacity
+- [ ] Domain + GitHub username for hosting
+- [ ] Christmas Eve menu (lamb racks from Tom) — plan separately?
+
+## Cocktail batch maths (6 guests)
+**Cranberry syrup** (one batch: 450g cranberries, 300g sugar, 250ml water) yields roughly 400–450ml → ~11 spritzes at 37.5ml. One batch is enough for a round + seconds; make 2 if it's the drink of the afternoon.
+Per 6 spritzes: 225ml syrup, 300ml Aperol, 600ml Prosecco (~1 bottle). Two rounds: ~600ml Aperol (1 bottle 70cl), 2 bottles Prosecco.
+
+**Espresso Migueltini** per 6: 3 egg whites, 300ml espresso (1.5 × 6-cup moka), 225–300ml bourbon, 150ml Frangelico, 112ml coffee liqueur, ~6 tsp syrup/honey.
