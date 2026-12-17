@@ -586,31 +586,93 @@
     for(let sv=60+R()*80;sv<total-T;sv+=OPT.berryEvery*(0.6+R()*0.9)){const [x,y]=decoAt(sv,0.22),sz=(T/90)*(0.65+R()*0.6);if(R()<OPT.holly)holly(x,y,sz,R()*Math.PI*2);berries(x,y,sz)}
     layer(0.32,5,0.26); // a sparse front layer drapes over some of the decorations
 
-    // ---------- velvet bow at the centre hook ----------
+    // ---------- velvet bow at the centre hook (rendered separately, then laid onto the garland) ----------
     (function(){
-      const [bx,by]=hooks[1], k=T/80*(mobile?1.1:1.12);
-      ctx.save();ctx.translate(bx,by+T*0.12);ctx.scale(k,k);
-      const velvet=(x0,y0,x1,y1)=>{const g=ctx.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'#5e0710');g.addColorStop(.35,'#a3121f');g.addColorStop(.55,'#c8283a');g.addColorStop(.75,'#8e0f1b');g.addColorStop(1,'#4a050b');return g};
-      // tails, with a gentle twist and V-cut ends
-      const tail=(sx)=>{ctx.beginPath();ctx.moveTo(-6*sx,4);ctx.bezierCurveTo(-14*sx,40,-4*sx,70,-22*sx,108);ctx.lineTo(-12*sx,100);ctx.lineTo(-6*sx,112);ctx.bezierCurveTo(8*sx,74,-2*sx,40,6*sx,6);ctx.closePath();ctx.fillStyle=velvet(-24*sx,0,8*sx,0);ctx.fill();
-        ctx.strokeStyle='rgba(255,140,140,.18)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-1*sx,10);ctx.bezierCurveTo(-6*sx,44,1*sx,72,-12*sx,102);ctx.stroke()};
-      tail(1);tail(-1);
-      // loops
-      const loop=(sx)=>{ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-18*sx,-30,-58*sx,-30,-56*sx,-6);ctx.bezierCurveTo(-54*sx,14,-22*sx,14,0,4);ctx.closePath();
-        ctx.fillStyle=velvet(-56*sx,-24,0,10);ctx.fill();
-        ctx.beginPath();ctx.moveTo(-6*sx,0);ctx.bezierCurveTo(-20*sx,-14,-38*sx,-14,-40*sx,-4);ctx.bezierCurveTo(-30*sx,2,-16*sx,4,-6*sx,2);ctx.fillStyle='rgba(40,0,5,.55)';ctx.fill();
-        ctx.strokeStyle='rgba(255,150,150,.25)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-10*sx,-10);ctx.bezierCurveTo(-24*sx,-24,-48*sx,-22,-52*sx,-8);ctx.stroke()};
-      loop(1);loop(-1);
-      // knot
-      ctx.beginPath();ctx.ellipse(0,1,9,10,0,0,Math.PI*2);const g=ctx.createRadialGradient(-3,-3,1,0,1,11);g.addColorStop(0,'#d63546');g.addColorStop(.6,'#9a101d');g.addColorStop(1,'#4d050b');ctx.fillStyle=g;ctx.fill();
-      ctx.strokeStyle='rgba(30,0,4,.5)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-5,-6);ctx.quadraticCurveTo(-1,1,-5,8);ctx.moveTo(5,-6);ctx.quadraticCurveTo(1,1,5,8);ctx.stroke();
-      ctx.restore();
+      const k=T/80*(mobile?1.0:1.05), BW=250, BH=270, ox=125, oy=62;
+      const bc=document.createElement('canvas'); bc.width=Math.ceil(BW*k*dpr); bc.height=Math.ceil(BH*k*dpr);
+      const g=bc.getContext('2d'); g.setTransform(k*dpr,0,0,k*dpr,0,0); g.translate(ox,oy); g.lineCap='round'; g.lineJoin='round';
+      const rim=(path,a1,a2)=>{g.save();g.clip(path);g.strokeStyle=`rgba(255,120,135,${a1})`;g.lineWidth=7;g.stroke(path);g.strokeStyle=`rgba(255,160,170,${a2})`;g.lineWidth=2.2;g.stroke(path);g.restore()};
+      // --- tails: twisted ribbon strips with V-cut ends
+      function tail(side,phase,len,sway){
+        const N=70, pts=[];
+        for(let i=0;i<=N;i++){const t=i/N;pts.push([side*(6+22*t+sway*Math.sin(t*2.6))+side*4*Math.sin(t*9)*t, 4+len*t+6*Math.sin(t*3)])}
+        let lastL=null,lastR=null;
+        for(let i=0;i<=N;i++){
+          const t=i/N, p=pts[i], q=pts[Math.min(N,i+1)], r=pts[Math.max(0,i-1)];
+          const ta=Math.atan2(q[1]-r[1],q[0]-r[0]), nx=-Math.sin(ta), ny=Math.cos(ta);
+          const c=Math.cos(t*3.1+phase), w=24*(0.38+0.62*Math.abs(c))*(1+0.15*t);
+          const L=[p[0]+nx*w/2,p[1]+ny*w/2], R2=[p[0]-nx*w/2,p[1]-ny*w/2];
+          if(lastL){
+            const front=c>0, lum=(front?29:23)+13*Math.abs(c);
+            const gr=g.createLinearGradient(L[0],L[1],R2[0],R2[1]);
+            gr.addColorStop(0,`hsl(352 78% ${lum-9}%)`);gr.addColorStop(.25,`hsl(352 80% ${lum+4}%)`);gr.addColorStop(.6,`hsl(353 82% ${lum}%)`);gr.addColorStop(1,`hsl(350 75% ${lum-12}%)`);
+            g.fillStyle=gr;g.beginPath();g.moveTo(lastL[0],lastL[1]);g.lineTo(L[0],L[1]);g.lineTo(R2[0],R2[1]);g.lineTo(lastR[0],lastR[1]);g.closePath();g.fill();
+            g.strokeStyle=gr;g.lineWidth=.8;g.stroke();
+          }
+          lastL=L;lastR=R2;
+          if(i===N){ // V-cut
+            const back=[p[0]-Math.cos(ta)*w*0.75,p[1]-Math.sin(ta)*w*0.75];
+            g.save();g.globalCompositeOperation='destination-out';g.beginPath();g.moveTo(L[0]+Math.cos(ta)*3,L[1]+Math.sin(ta)*3);g.lineTo(back[0],back[1]);g.lineTo(R2[0]+Math.cos(ta)*3,R2[1]+Math.sin(ta)*3);g.closePath();g.fill();g.restore();
+          }
+        }
+      }
+      tail(-1,0.5,104,7); tail(1,2.0,92,9);
+      // --- loops
+      function loop(mirror){
+        g.save(); if(mirror) g.scale(-1,1);
+        const outer=new Path2D('M-5 -7 C-18 -42 -64 -54 -82 -24 C-94 -2 -78 26 -50 24 C-32 23 -16 14 -5 7 Z');
+        const hl=mirror?[-44,-14]:[-52,-24];
+        const gr=g.createRadialGradient(hl[0],hl[1],2,-42,-6,58);
+        gr.addColorStop(0,mirror?'#c61a33':'#de2a43');gr.addColorStop(.35,'#ad1224');gr.addColorStop(.75,'#740a16');gr.addColorStop(1,'#3e040b');
+        g.fillStyle=gr;g.fill(outer);
+        g.save();g.clip(outer);
+        const vg=g.createLinearGradient(0,-50,0,26);vg.addColorStop(0,'rgba(255,120,130,.12)');vg.addColorStop(.5,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(20,0,4,.45)');g.fillStyle=vg;g.fillRect(-100,-70,100,110);
+        // pinch toward the knot
+        const pg=g.createLinearGradient(0,0,-34,0);pg.addColorStop(0,'rgba(18,0,4,.75)');pg.addColorStop(1,'rgba(18,0,4,0)');g.fillStyle=pg;g.fillRect(-100,-70,100,110);
+        // the loop's hollow
+        const hollow=new Path2D('M-12 -3 C-24 -24 -56 -32 -66 -15 C-70 -4 -58 6 -40 5 C-28 4 -19 1 -12 -3 Z');
+        const hg=g.createRadialGradient(-44,-10,2,-40,-8,30);hg.addColorStop(0,'rgba(10,0,2,.85)');hg.addColorStop(1,'rgba(40,0,6,.35)');g.fillStyle=hg;g.fill(hollow);
+        g.strokeStyle='rgba(255,130,140,.28)';g.lineWidth=2;g.beginPath();g.moveTo(-64,-17);g.bezierCurveTo(-54,-30,-26,-24,-13,-5);g.stroke();
+        // soft folds radiating from the knot
+        for(const f of [['M-6 -3 C-22 -10 -40 -16 -60 -30',0],['M-6 2 C-24 4 -44 6 -66 2',1],['M-6 6 C-20 12 -34 18 -48 22',2]]){
+          const fp=new Path2D(f[0]);
+          g.strokeStyle='rgba(20,0,4,.30)';g.lineWidth=7;g.stroke(fp);
+          g.strokeStyle='rgba(20,0,4,.35)';g.lineWidth=2.5;g.stroke(fp);
+          g.save();g.translate(0,-2.2);g.strokeStyle='rgba(255,140,150,.16)';g.lineWidth=2;g.stroke(fp);g.restore();
+        }
+        g.restore();
+        rim(outer,.10,.12);
+        g.restore();
+      }
+      loop(false); loop(true);
+      // --- knot
+      const knot=new Path2D('M-12 -13 C-4 -17 4 -17 12 -13 C16 -5 16 6 12 14 C4 18 -4 18 -12 14 C-16 6 -16 -5 -12 -13 Z');
+      g.save();g.shadowColor='rgba(15,0,3,.6)';g.shadowBlur=6;
+      const kg=g.createRadialGradient(-4,-6,1,0,1,17);kg.addColorStop(0,'#d42840');kg.addColorStop(.55,'#9c1020');kg.addColorStop(1,'#4c050c');
+      g.fillStyle=kg;g.fill(knot);g.restore();
+      g.save();g.clip(knot);g.strokeStyle='rgba(25,0,5,.4)';g.lineWidth=2.4;
+      g.beginPath();g.moveTo(-8,-13);g.quadraticCurveTo(-3,0,-8,14);g.moveTo(6,-13);g.quadraticCurveTo(2,1,7,14);g.stroke();
+      g.strokeStyle='rgba(255,150,160,.2)';g.lineWidth=1.4;g.beginPath();g.moveTo(-6,-12);g.quadraticCurveTo(-1,0,-6,13);g.stroke();g.restore();
+      rim(knot,.1,.16);
+      // --- velvet pile texture + soft crushed sheen, applied only to the ribbon
+      g.globalCompositeOperation='source-atop';
+      const nz=document.createElement('canvas');nz.width=nz.height=96;const nx=nz.getContext('2d'),id=nx.createImageData(96,96);
+      for(let i=0;i<id.data.length;i+=4){const v=R();const light=v>.5;id.data[i]=light?255:0;id.data[i+1]=light?190:0;id.data[i+2]=light?200:0;id.data[i+3]=Math.floor(R()*26)}
+      nx.putImageData(id,0,0);
+      g.fillStyle=g.createPattern(nz,'repeat');g.fillRect(-ox,-oy,BW,BH);
+      const sh=g.createLinearGradient(-90,-50,40,120);sh.addColorStop(0,'rgba(255,170,180,0)');sh.addColorStop(.32,'rgba(255,170,180,.10)');sh.addColorStop(.42,'rgba(255,170,180,0)');sh.addColorStop(.7,'rgba(255,170,180,.06)');sh.addColorStop(.8,'rgba(255,170,180,0)');
+      g.fillStyle=sh;g.fillRect(-ox,-oy,BW,BH);
+      g.globalCompositeOperation='source-over';
+      // lay it onto the garland with a soft cast shadow
+      const [bx,by]=hooks[1];
+      ctx.save();ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=14*k;ctx.shadowOffsetY=7*k;ctx.shadowOffsetX=2*k;
+      ctx.drawImage(bc,bx-ox*k,by+T*0.08-oy*k+12*k,BW*k,BH*k);ctx.restore();
     })();
     // ---------- warm fairy lights (SVG so they can twinkle) ----------
     lsvg.setAttribute('viewBox',`0 0 ${W} ${H}`);
     let out=`<defs><radialGradient id="lg"><stop offset="0" stop-color="#fff4c8" stop-opacity=".95"/><stop offset=".3" stop-color="#ffd98a" stop-opacity=".45"/><stop offset="1" stop-color="#ffcf70" stop-opacity="0"/></radialGradient></defs>`;
     for(let sv=30+R()*20;sv<total-20;sv+=(mobile?40:46)+R()*34){
-      const [x,y,th]=decoAt(sv,0.4); const big=R()<.25; if(Math.abs(x-hooks[1][0])<T*1.1&&y<T*2.2)continue;
+      const [x,y,th]=decoAt(sv,0.4); const big=R()<.25; if(Math.abs(x-hooks[1][0])<T*1.2&&y<T*2.8)continue;
       out+=`<g class="light" style="animation-delay:${(R()*3.2).toFixed(2)}s;animation-duration:${(2.4+R()*2).toFixed(2)}s"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(T*(big?.22:.15)).toFixed(1)}" fill="url(#lg)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(big?2.4:1.7)*(mobile?.85:1)}" fill="#fff8de"/></g>`;
     }
     lsvg.innerHTML=out;
