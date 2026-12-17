@@ -51,19 +51,38 @@
   .or{font-style:italic;color:var(--gold);margin:6px 0 14px}
 
   /* Cocktails */
-  .cocktails{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  section.cocktail-section{max-width:980px}
+  .cocktails{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
   @media (max-width:640px){.cocktails{grid-template-columns:1fr}}
-  .card{background:#fffdf8;border:1px solid var(--line);padding:32px 28px;text-align:center;cursor:pointer;transition:box-shadow .25s,transform .25s}
-  .card:hover{box-shadow:0 10px 30px rgba(31,42,36,.08);transform:translateY(-2px)}
-  .card h3{font-weight:500;font-size:28px}
-  .card .when{font-family:Jost,sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
-  .card p{color:var(--muted);font-style:italic}
-  .card .more{max-height:0;overflow:hidden;transition:max-height .4s ease;text-align:left}
-  .card.open .more{max-height:500px}
-  .card ul{list-style:none;margin-top:18px;border-top:1px solid var(--line);padding-top:14px;font-family:Jost,sans-serif;font-size:14px;color:var(--ink)}
-  .card li{display:flex;justify-content:space-between;padding:3px 0}
-  .card li span:last-child{color:var(--muted)}
-  .card .hint{font-family:Jost,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:16px}
+  .art{width:170px;height:auto;display:block;margin:0 auto 18px}
+  .ccard{background:#fffdf8;border:1px solid var(--line);padding:34px 28px 30px;text-align:center;position:relative}
+  .ccard::before{content:"";position:absolute;inset:6px;border:1px solid #eee3cd;pointer-events:none}
+  .ccard h3,.feature h3{font-weight:500;font-size:30px;line-height:1.15}
+  .when{font-family:Jost,sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:6px 0 12px}
+  .ccard .when{margin:0 0 6px}
+  .ccard p{color:var(--ink);font-size:18px;margin-top:10px}
+  ul.notes{list-style:none;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:16px}
+  ul.notes li{font-family:Jost,sans-serif;font-size:12px;border:1px solid var(--line);border-radius:20px;padding:2px 10px}
+  .ingredients{font-family:Jost,sans-serif;font-size:12px;letter-spacing:.08em;color:var(--muted);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .feature{background:var(--green);color:var(--paper);display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center;padding:44px 40px;position:relative;box-shadow:0 18px 40px rgba(29,58,47,.25)}
+  .feature::before{content:"";position:absolute;inset:8px;border:1px solid rgba(216,196,154,.55);pointer-events:none}
+  .feature::after{content:"";position:absolute;inset:13px;border:1px solid rgba(216,196,154,.2);pointer-events:none}
+  @media (max-width:640px){.feature{grid-template-columns:1fr;text-align:center;padding:40px 26px}}
+  .feature .art-star{width:100%;max-width:240px;margin:0 auto}
+  .feature-badge{display:inline-block;font-family:Jost,sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--green);background:#d8c49a;padding:4px 12px;margin-bottom:14px}
+  .feature h3{font-size:40px;color:#fff;font-style:italic;font-weight:400}
+  .feature .when{color:#d8c49a}
+  .feature p{font-size:18px;opacity:.9;margin-top:10px}
+  .feature .lede{font-size:21px;font-style:italic;opacity:1;color:#f1e3c4}
+  .feature ul.notes{justify-content:flex-start}
+  @media (max-width:640px){.feature ul.notes{justify-content:center}}
+  .feature ul.notes li{border-color:rgba(216,196,154,.5);color:var(--paper)}
+  .feature .ingredients{color:#cfc6b0;border-color:rgba(216,196,154,.3)}
+  .star-frame{border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:5px;padding:30px 24px;background:#fffdf8;max-width:540px;margin:0 auto}
+  .star-frame .stars{color:var(--gold);letter-spacing:.6em;font-size:14px;margin-bottom:10px}
+  .star-frame h3{font-size:38px;font-style:italic;font-weight:400;color:var(--green);line-height:1.15}
+  .star-frame p{color:var(--muted);font-style:italic;margin-top:8px}
+  .star-frame .label{color:var(--gold)}
 
   /* Wine */
   .wine{border-top:1px solid var(--line);padding:32px 0}
@@ -140,20 +159,24 @@
   <div class="course">
     <div class="label">On Arrival</div>
     <div class="dish">
-      <h3>Cranberry Aperol Spritz</h3>
+      <h3>Festive Cranberry Spritz</h3>
       <p>house cranberry syrup, Aperol, Prosecco, rosemary, served over cranberry ice</p>
     </div>
     <div class="dish" style="margin-top:22px">
       <h3>Pepperkaker &amp; Stilton</h3>
       <p>Norwegian spiced ginger biscuits with Stilton</p>
     </div>
+    <div class="dish" style="margin-top:22px">
+      <h3>Assorted Festive Nibbles</h3>
+      <p>a little something to go with the bubbles</p>
+    </div>
   </div>
 
   <div class="course">
     <div class="label">To Begin</div>
     <div class="dish">
-      <h3>Beetroot-Cured Gravlax <span class="tags"><span class="tag">DF</span></span></h3>
-      <p>sweet mustard &amp; dill sauce, pickled cucumber, rye crispbread</p>
+      <h3>Gin &amp; Beetroot-Cured Gravlax <span class="tags"><span class="tag">DF</span></span></h3>
+      <p>cured with juniper &amp; coriander; sweet mustard &amp; dill sauce, pickled cucumber, rye crispbread</p>
       <a class="pairing" href="#wine">Paired with Wachau Riesling: Hirtzberger, Federspiel &amp; Smaragd 2021 →</a>
     </div>
   </div>
@@ -205,54 +228,115 @@
     </div>
   </div>
 
-  <div class="course">
-    <div class="label">And Finally</div>
-    <div class="dish">
+  <div class="course star-course">
+    <div class="star-frame">
+      <div class="stars" aria-hidden="true">✦ ✦ ✦</div>
+      <div class="label">And Finally · The House Signature</div>
       <h3>The Espresso Migueltini</h3>
-      <p>moka espresso, bourbon, Frangelico, coffee liqueur</p>
+      <p>Miguel's most lauded creation, requested by name every year: moka espresso, bourbon, Frangelico and coffee liqueur, shaken to a silken crown</p>
+      <a class="pairing" href="#cocktails">Meet the legend →</a>
     </div>
   </div>
   <p class="key">V vegetarian · DF dairy-free · VG vegan</p>
 </section>
 
-<section id="cocktails">
+<section id="cocktails" class="cocktail-section">
   <div class="section-head">
     <div class="eyebrow">From the Bar</div>
-    <h2>Miguel's Specials</h2>
+    <h2>Cocktails</h2>
     <div class="rule">✦</div>
   </div>
+
+  <article class="feature">
+    <div class="feature-art"><svg viewBox="0 0 240 260" class="art art-star" aria-hidden="true">
+  <defs>
+    <linearGradient id="mgc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3420"/><stop offset="1" stop-color="#24140c"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#d8c49a" stop-opacity=".35"/><stop offset="1" stop-color="#d8c49a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="120" cy="112" r="110" fill="url(#glow)"/>
+  <g fill="#d8c49a"><path d="M40 52 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/><path d="M196 40 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4z"/><path d="M206 150 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/><path d="M30 160 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/></g>
+  <path d="M52 70 L120 150 L188 70 Z" fill="url(#mgc)"/>
+  <path d="M52 70 L188 70 L178 82 L62 82 Z" fill="#e9d8b8"/>
+  <path d="M62 82 Q120 90 178 82" fill="none" stroke="#c9b48c" stroke-width="1"/>
+  <path d="M48 66 L120 152 L192 66" fill="none" stroke="#d8c49a" stroke-width="2.4"/>
+  <line x1="48" y1="66" x2="192" y2="66" stroke="#d8c49a" stroke-width="2.4"/>
+  <g fill="#3a2214" stroke="#d8c49a" stroke-width=".8">
+    <ellipse cx="106" cy="74" rx="6" ry="4" transform="rotate(-20 106 74)"/><ellipse cx="120" cy="72" rx="6" ry="4"/><ellipse cx="134" cy="74" rx="6" ry="4" transform="rotate(20 134 74)"/>
+  </g>
+  <g stroke="#d8c49a" stroke-width=".8"><path d="M101 75 q5 -1 10 -2"/><path d="M114 72 h12"/><path d="M129 73 q5 1 10 2"/></g>
+  <path d="M120 152 L120 220" stroke="#d8c49a" stroke-width="2.4"/>
+  <path d="M90 226 Q120 216 150 226" fill="none" stroke="#d8c49a" stroke-width="2.4"/>
+  <g transform="translate(176 206)"><ellipse rx="11" ry="10" fill="#a66a35"/><path d="M-11 -2 Q0 -14 11 -2 Q0 -6 -11 -2Z" fill="#6b4220"/></g>
+</svg></div>
+    <div class="feature-text">
+      <div class="feature-badge">★ The House Signature ★</div>
+      <h3>The Espresso Migueltini</h3>
+      <div class="when">After dinner · by popular demand</div>
+      <p class="lede">Miguel's most lauded creation, and the drink guests ask for by name. Some arrive already talking about it.</p>
+      <p>Coffee is brewed fresh in a moka pot, then shaken hard over ice with bourbon, Frangelico, coffee liqueur and the merest touch of honey. The ice is strained out and the drink dry-shaken with egg white until it gains a dense, silken crown.</p>
+      <ul class="notes"><li>dark roast</li><li>toasted hazelnut</li><li>bourbon vanilla</li><li>velvet foam</li></ul>
+      <div class="ingredients">Moka espresso · Bourbon · Frangelico · Coffee liqueur · Honey · Egg white</div>
+    </div>
+  </article>
+
   <div class="cocktails">
-    <div class="card" tabindex="0">
-      <div class="when">Welcome</div>
-      <h3>Cranberry Aperol Spritz</h3>
-      <p>Bittersweet, bright and the colour of Christmas.</p>
-      <div class="more">
-        <ul>
-          <li><span>House cranberry syrup</span><span>37.5 ml</span></li>
-          <li><span>Aperol</span><span>50 ml</span></li>
-          <li><span>Prosecco, to top</span><span>100 ml</span></li>
-          <li><span>Ice with frozen cranberries</span><span>half a glass</span></li>
-          <li><span>Rosemary, cranberries or orange</span><span>garnish</span></li>
-        </ul>
-      </div>
-      <div class="hint">Tap for the recipe</div>
-    </div>
-    <div class="card" tabindex="0">
-      <div class="when">After Dinner</div>
-      <h3>Espresso Migueltini</h3>
-      <p>Velvety, nutty, and strong enough to see you through the game.</p>
-      <div class="more">
-        <ul>
-          <li><span>Moka pot espresso</span><span>50 ml</span></li>
-          <li><span>Bourbon</span><span>37.5–50 ml</span></li>
-          <li><span>Frangelico</span><span>25 ml</span></li>
-          <li><span>Coffee liqueur</span><span>19 ml</span></li>
-          <li><span>Egg white</span><span>½</span></li>
-          <li><span>Syrup or honey</span><span>scant tsp</span></li>
-        </ul>
-      </div>
-      <div class="hint">Tap for the recipe</div>
-    </div>
+    <article class="ccard">
+      <svg viewBox="0 0 200 240" class="art" aria-hidden="true">
+  <defs><linearGradient id="spz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0613f"/><stop offset="1" stop-color="#9c1f2e"/></linearGradient></defs>
+  <circle cx="100" cy="108" r="86" fill="#f1e6d2"/>
+  <g transform="translate(150 30) rotate(18)" stroke="#3f6b4f" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M0 0 L-6 92"/>
+    <g stroke-width="1.6"><path d="M-1 10 l-9 -6M-1 10 l8 -5M-2 22 l-9 -6M-2 22 l8 -5M-3 34 l-9 -6M-3 34 l8 -5M-4 46 l-9 -6M-4 46 l8 -5M-5 58 l-9 -6M-5 58 l8 -5M-5 70 l-8 -6M-5 70 l8 -5"/></g>
+  </g>
+  <path d="M52 62 Q50 150 100 160 Q150 150 148 62 Z" fill="url(#spz)" opacity=".92"/>
+  <path d="M50 62 Q48 152 100 162 Q152 152 150 62" fill="none" stroke="#a9874a" stroke-width="2"/>
+  <line x1="50" y1="62" x2="150" y2="62" stroke="#a9874a" stroke-width="2"/>
+  <g fill="#ffffff" fill-opacity=".28" stroke="#fff" stroke-opacity=".7" stroke-width="1.2">
+    <rect x="62" y="70" width="26" height="24" rx="4" transform="rotate(-8 75 82)"/>
+    <rect x="96" y="66" width="28" height="26" rx="4" transform="rotate(10 110 79)"/>
+    <rect x="78" y="98" width="26" height="24" rx="4" transform="rotate(4 91 110)"/>
+    <rect x="112" y="98" width="22" height="22" rx="4" transform="rotate(-12 123 109)"/>
+  </g>
+  <g fill="#b3132b"><circle cx="74" cy="83" r="4"/><circle cx="113" cy="78" r="4"/><circle cx="106" cy="83" r="3.4"/><circle cx="91" cy="110" r="4"/><circle cx="123" cy="110" r="3.6"/></g>
+  <g fill="#fff" opacity=".8"><circle cx="70" cy="132" r="1.6"/><circle cx="84" cy="140" r="1.2"/><circle cx="118" cy="136" r="1.5"/><circle cx="130" cy="124" r="1.1"/><circle cx="100" cy="146" r="1.3"/></g>
+  <path d="M100 162 L100 214" stroke="#a9874a" stroke-width="2"/>
+  <path d="M72 218 Q100 210 128 218" fill="none" stroke="#a9874a" stroke-width="2"/>
+  <g fill="#b3132b"><circle cx="146" cy="222" r="5"/><circle cx="156" cy="218" r="4.5"/></g>
+</svg>
+      <div class="when">On arrival</div>
+      <h3>Festive Cranberry Spritz</h3>
+      <p>Our welcome drink. Fresh cranberries are simmered with sugar until they burst, then slowly strained through muslin into a jewel-red syrup. It's stirred with Aperol, topped with Prosecco and poured over ice with whole cranberries frozen inside.</p>
+      <ul class="notes"><li>bittersweet orange</li><li>tart cranberry</li><li>rosemary</li><li>fine bubbles</li></ul>
+      <div class="ingredients">House cranberry syrup · Aperol · Prosecco · Cranberry ice · Rosemary</div>
+    </article>
+    <article class="ccard">
+      <svg viewBox="0 0 200 240" class="art" aria-hidden="true">
+  <defs>
+    <pattern id="am" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="24" fill="#b3132b"/><rect x="12" width="8" height="24" fill="#24407a"/></pattern>
+    <linearGradient id="amg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dc93"/><stop offset="1" stop-color="#d9ac4e"/></linearGradient>
+  </defs>
+  <g transform="translate(-6 -46) rotate(-8 100 120)">
+    <rect x="22" y="64" width="156" height="104" fill="url(#am)"/>
+    <rect x="30" y="72" width="140" height="88" fill="#fbf7ee"/>
+    <rect x="138" y="80" width="24" height="28" fill="none" stroke="#a9874a" stroke-width="1.5" stroke-dasharray="2 2"/>
+    <g stroke="#cbbfa8" stroke-width="1.5"><line x1="48" y1="122" x2="120" y2="122"/><line x1="48" y1="134" x2="110" y2="134"/><line x1="48" y1="146" x2="100" y2="146"/></g>
+    <text x="40" y="100" font-family="Jost,sans-serif" font-size="11" letter-spacing="2" fill="#24407a">PAR AVION</text>
+  </g>
+  <path d="M60 104 Q60 140 100 144 Q140 140 140 104 Z" fill="url(#amg)" opacity=".95"/>
+  <path d="M58 104 Q58 142 100 146 Q142 142 142 104" fill="none" stroke="#a9874a" stroke-width="2"/>
+  <line x1="58" y1="104" x2="142" y2="104" stroke="#a9874a" stroke-width="2"/>
+  <g fill="#fff" opacity=".85"><circle cx="86" cy="124" r="1.5"/><circle cx="100" cy="116" r="1.2"/><circle cx="112" cy="130" r="1.6"/><circle cx="94" cy="134" r="1.1"/><circle cx="120" cy="114" r="1.2"/></g>
+  <circle cx="60" cy="100" r="15" fill="#cfe08a" stroke="#6c8a2b" stroke-width="2"/>
+  <g stroke="#6c8a2b" stroke-width="1"><line x1="60" y1="86" x2="60" y2="114"/><line x1="46" y1="100" x2="74" y2="100"/><line x1="50" y1="90" x2="70" y2="110"/><line x1="70" y1="90" x2="50" y2="110"/></g>
+  <path d="M100 146 L100 204" stroke="#a9874a" stroke-width="2"/>
+  <path d="M76 208 Q100 200 124 208" fill="none" stroke="#a9874a" stroke-width="2"/>
+</svg>
+      <div class="when">Through the afternoon</div>
+      <h3>Air Mail</h3>
+      <p>A mid-century classic usually traced to Cuba, made to the spec from <em>Raising the Bar</em>. Aged rum, fresh lime and honey are shaken bright and cold, then topped with sparkling wine. Think of it as a daiquiri sent first class.</p>
+      <ul class="notes"><li>golden rum</li><li>wildflower honey</li><li>lime zest</li><li>toasty fizz</li></ul>
+      <div class="ingredients">Aged rum · Lime · Honey · Sparkling wine</div>
+    </article>
   </div>
 </section>
 
@@ -292,11 +376,7 @@
 </footer>
 
 <script>
-  document.querySelectorAll('.card').forEach(c=>{
-    const t=()=>c.classList.toggle('open');
-    c.addEventListener('click',t);
-    c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
-  });
+
 
 const WINES = [
  {type:"Sparkling", v:"2016", producer:"Frédéric Savart & Jérôme Prévost", name:"Éphémère 031", origin:"Champagne Grand Cru · France", grape:"Chardonnay", style:"Blanc de Blancs, Extra Brut", serve:"9–10 °C, in a white wine glass", age:"10 years",

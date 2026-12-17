@@ -30,13 +30,15 @@ Consequences:
 | Sejla & Miguel | Starter, roast potatoes, honey carrots, turnips, gravy, dessert(s), welcome drink, cocktails, wine | Hosting |
 
 ## Menu (draft)
-1. **Welcome**: Cranberry Aperol Spritz, with pepperkaker and Stilton as snacks (Alex needs a dairy-free option)
-2. **Starter** (proposed, fish, Riesling pairing): Beetroot-cured gravlax, sweet mustard & dill sauce (oil-based → dairy-free), pickled cucumber, rye crispbread. Cures 48–72h → make-ahead. Nod to Norway. Classic with off-dry/high-acid Riesling.
+1. **Welcome**: Festive Cranberry Spritz, with pepperkaker and Stilton as snacks (Alex needs a dairy-free option)
+2. **Starter** (confirmed): gin and beetroot-cured gravlax (RecipeTin Eats, made last year). Earlier note: Beetroot-cured gravlax, sweet mustard & dill sauce (oil-based → dairy-free), pickled cucumber, rye crispbread. Cures 48–72h → make-ahead. Nod to Norway. Classic with off-dry/high-acid Riesling.
    - Alternatives: crab with apple, fennel & lime; seared scallops with apple & celeriac (needs dairy-free purée).
 3. **Main**: Beef Wellington / Nut roast · roast potatoes · honey-glazed carrots · roast turnips · sweet potatoes in garlic oil + garden rosemary · shiitake with tarragon, lemon & soy (house favourite) · gravy ×2
 4. **Cheese**: Tom's Scottish cheeses, oatcakes, chutney
 5. **Dessert**: Riskrem (regular + vegan) with red berry sauce + the almond game; + other option(s) TBC
-6. **After**: Espresso Migueltini
+6. **After**: Espresso Migueltini (the house signature)
+
+Cocktails: Festive Cranberry Spritz (arrival), Air Mail (Raising the Bar spec), Espresso Migueltini. Assorted nibbles on arrival.
 
 ## Kitchen
 - **One oven.** All sides are roasted on 24 Dec in disposable trays, then reheated and crisped on the 25th while the Wellington rests. Equipment is fine.
