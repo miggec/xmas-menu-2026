@@ -42,7 +42,13 @@ Cocktails: Festive Cranberry Spritz (arrival), Air Mail (Raising the Bar spec), 
 
 ## Kitchen
 - **One oven.** All sides are roasted on 24 Dec in disposable trays, then reheated and crisped on the 25th while the Wellington rests. Equipment is fine.
-- Garlic oil (Miguel's recipe, to follow): acidify the garlic, then steep in oil for about a week. **Start 17–18 Dec.**
+- **Garlic oil** (Miguel's recipe):
+  - Acid bath: 450 ml warm water + 18 g (1 level tbsp) granular citric acid; stir until dissolved.
+  - 50–60 g garlic (2 bulbs), peeled and chopped no bigger than ¼ inch. Add to the acid, stir, cover, leave at least 24 h.
+  - Drain in a colander, rinse, pat dry gently.
+  - Infuse in 500–750 ml oil for 7 days.
+  - Strain through double muslin and store.
+  - Schedule: acid bath 17 Dec, into oil 18 Dec, strain 24 Dec (6 days, so it's ready to roast the sweet potatoes).
 - Need Christmas crackers.
 - To-do list is private (just Miguel). Shopping covers our part only. Both are in prep.html.
 
