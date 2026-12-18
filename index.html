@@ -67,8 +67,16 @@
   .dish h3{font-weight:500;font-size:28px;line-height:1.2}
   .dish p{color:var(--muted);font-style:italic}
   .dish .by{font-family:Jost,sans-serif;font-size:12px;letter-spacing:.12em;color:var(--gold);font-style:normal;margin-top:4px}
-  .tags{display:inline-flex;gap:6px;vertical-align:middle;margin-left:6px}
-  .tag{font-family:Jost,sans-serif;font-size:10px;letter-spacing:.1em;border:1px solid var(--line);border-radius:20px;padding:1px 7px;color:var(--muted);font-style:normal;font-weight:400}
+  /* Dietary icons: a zero-width hang after the dish name, so the name itself stays centred */
+  .diet{display:inline-block;width:0;white-space:nowrap;vertical-align:middle;line-height:0}
+  .diet .ico{margin-left:8px}
+  .ico{display:inline-block;width:24px;height:24px;border:1px solid var(--gold);border-radius:50%;color:var(--green);vertical-align:middle;position:relative}
+  .ico svg{position:absolute;inset:3px;width:16px;height:16px}
+  .diet .ico+.ico{margin-left:5px}
+  .key .ico{width:20px;height:20px;margin-right:6px}
+  .key .ico svg{inset:2px;width:14px;height:14px}
+  .key .sep{margin:0 6px}
+  @media (max-width:640px){.diet{display:block;width:auto;margin-top:6px}.diet .ico:first-child{margin-left:0}}
   .pairing{display:inline-block;margin-top:10px;font-family:Jost,sans-serif;font-size:13px;color:var(--red);text-decoration:none;border-bottom:1px solid transparent}
   .pairing:hover{border-color:var(--red)}
   .tbc{opacity:.55}
@@ -220,7 +228,7 @@
   <div class="course">
     <div class="label">To Begin</div>
     <div class="dish">
-      <h3>Gin &amp; Beetroot-Cured Gravlax <span class="tags"><span class="tag">DF</span></span></h3>
+      <h3>Gin &amp; Beetroot-Cured Gravlax<span class="diet" data-d="df"></span></h3>
       <p>cured with juniper &amp; coriander; sweet mustard &amp; dill sauce, Danish remoulade, pickled cucumber, rye crispbread</p>
       <a class="pairing" href="#wine">Paired with Wachau Riesling: Hirtzberger, Federspiel &amp; Smaragd 2021 →</a>
     </div>
@@ -235,7 +243,7 @@
     </div>
     <div class="or">— or —</div>
     <div class="dish">
-      <h3>Festive Nut Roast <span class="tags"><span class="tag">V</span><span class="tag">DF</span></span></h3>
+      <h3>Festive Nut Roast<span class="diet" data-d="v df"></span></h3>
       <p>details to follow</p>
       <div class="by">by Alex &amp; Rosie</div>
     </div>
@@ -265,7 +273,7 @@
   <div class="course">
     <div class="label">To Finish</div>
     <div class="dish">
-      <h3>Riskrem <span class="tags"><span class="tag">VG option</span></span></h3>
+      <h3>Riskrem<span class="diet" data-d="vg"></span></h3>
       <p>Norwegian rice cream, red berry sauce — and a hidden almond</p>
       <a class="pairing" href="#riskrem">The almond game →</a>
     </div>
@@ -280,7 +288,7 @@
       <a class="pairing" href="#cocktails">Meet the legend →</a>
     </div>
   </div>
-  <p class="key">V vegetarian · DF dairy-free · VG vegan</p>
+  <p class="key"><span class="diet-k" data-d="v"></span>vegetarian <span class="sep">·</span> <span class="diet-k" data-d="df"></span>dairy-free <span class="sep">·</span> <span class="diet-k" data-d="vg"></span>vegan version available</p>
 </section>
 
 <section id="cocktails" class="cocktail-section">
@@ -815,6 +823,12 @@ const i18nEls=[...document.querySelectorAll(I18N_SEL)].filter(e=>!e.closest('#wi
 i18nEls.forEach(e=>e._en=norm(e.innerHTML));
 const EN_TITLE=document.title;
 const T=k=>LANG==='no'&&NO.labels[k]?NO.labels[k]:k;
+const DIET={
+  v:{en:'Vegetarian',no:'Vegetar',svg:'<path d="M3.5 13.5C3.5 7 8 2.5 14 2.5c0 6.5-4.5 11-10.5 11Z"/><path d="M3.5 13.5 10 7"/>'},
+  df:{en:'Dairy-free',no:'Melkefri',svg:'<path d="M4 7.5 6.5 3.5h4l2.5 4V15H4Z"/><path d="M4 7.5h9"/><path d="M6.5 3.5 9 7.5V15"/><path d="M6.5 3.5V2h4v1.5"/><path d="M5.5 11.5c.6-.6 1.4-.6 2 0"/><path d="M1.8 15.2 15.2 1.8" stroke="#7a1f24" stroke-width="1.6"/>'},
+  vg:{en:'Vegan version available',no:'Vegansk variant tilgjengelig',svg:'<path d="M8.5 15V8"/><path d="M8.5 9C8 5.5 5.5 4 2 4.2 2 7.5 4.5 9.5 8.5 9Z"/><path d="M8.5 7.5C9 4 11.5 2.3 15 2.5c0 3.4-2.5 5.4-6.5 5Z"/>'}
+};
+function fillDiet(){document.querySelectorAll('[data-d]').forEach(el=>{el.innerHTML=el.dataset.d.split(' ').map(k=>{const d=DIET[k],t=d[LANG]||d.en;return `<span class="ico" role="img" aria-label="${t}" title="${t}"><svg viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d.svg}</svg></span>`}).join('')})}
 const loc=w=>LANG==='no'?Object.assign({},w,NO.wines[`${w.producer}|${w.name}|${w.v}`]||{}):w;
 function setLang(l,save){
   LANG=l;
@@ -825,6 +839,7 @@ function setLang(l,save){
   if(save){try{localStorage.setItem(LANG_KEY,l)}catch(e){}
     const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.set('lang',l);history.replaceState(null,'',u)}}
   renderWines(curF);
+  fillDiet();
 }
 document.querySelectorAll('.lang-switch button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang,true));
 function renderWines(f){
