@@ -810,7 +810,7 @@ function detectLang(){
   return'en';
 }
 const norm=h=>h.replace(/\s+/g,' ').trim();
-const I18N_SEL='header .eyebrow, header h1, header > p, .dog-kicker, .dog-main, .dog-sub, nav a, .section-head .eyebrow, .section-head h2, .course .label, .dish h3, .dish p, .dish .by, .or, .pairing, .key, .feature-badge, .feature-text h3, .when, .lede, .feature-text > p, .ccard h3, .ccard > p, .notes li, .ingredients, .wine-intro, .filters button, .tradition p, footer';
+const I18N_SEL='.star-frame h3, .star-frame > p, header .eyebrow, header h1, header > p, .dog-kicker, .dog-main, .dog-sub, nav a, .section-head .eyebrow, .section-head h2, .course .label, .dish h3, .dish p, .dish .by, .or, .pairing, .key, .feature-badge, .feature-text h3, .when, .lede, .feature-text > p, .ccard h3, .ccard > p, .notes li, .ingredients, .wine-intro, .filters button, .tradition p, footer';
 const i18nEls=[...document.querySelectorAll(I18N_SEL)].filter(e=>!e.closest('#wineList'));
 i18nEls.forEach(e=>e._en=norm(e.innerHTML));
 const EN_TITLE=document.title;
