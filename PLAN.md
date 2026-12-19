@@ -16,7 +16,7 @@ Consequences:
 - Nut roast must be **dairy-free** (tell Alex & Rosie, though they likely know).
 - **Two gravies**: beef (from Wellington/beef stock) + vegetable, dairy-free.
 - Roast potatoes: oil tray for veggies; goose/beef fat tray optional for the rest.
-- Honey-glazed carrots: glaze with olive oil or dairy-free butter, not butter.
+- Harissa carrots: use dairy-free butter in place of the recipe's 20 g butter, so Alex can have them.
 - Starter sauce dairy-free (proposed one is naturally).
 - Shiitake: cook in oil (or dairy-free butter) so Alex can have them; finish with tarragon, lemon and soy off the heat.
 - Riskrem: regular + vegan (planned). Cheese course: Alex needs an alternative (dairy-free cheese? no grapes: dogs!).
@@ -27,13 +27,13 @@ Consequences:
 |---|---|---|
 | Tom & Nic | Beef Wellington; Scottish cheeses | Confirmed. (Also lamb racks for Xmas Eve) |
 | Alex & Rosie | Nut roast (confirmed); Rosie cooks the Brussels sprouts (method TBC) | Confirmed |
-| Šejla & Miguel | Starter, roast potatoes, honey carrots, gravy, dessert(s), welcome drink, cocktails, wine | Hosting |
+| Šejla & Miguel | Starter, roast potatoes, harissa carrots, gravy, dessert(s), welcome drink, cocktails, wine | Hosting |
 
 ## Menu (draft)
 1. **Welcome**: Festive Cranberry Spritz, with pepperkaker and Stilton as snacks (Alex needs a dairy-free option)
 2. **Starter** (confirmed): gin and beetroot-cured gravlax (RecipeTin Eats, made last year), served with K-Salat Danish remoulade and Dijon (no mustard sauce). Earlier note: Beetroot-cured gravlax, sweet mustard & dill sauce (oil-based → dairy-free), pickled cucumber, rye crispbread. Cures 48–72h → make-ahead. Nod to Norway. Classic with off-dry/high-acid Riesling.
    - Alternatives: crab with apple, fennel & lime; seared scallops with apple & celeriac (needs dairy-free purée).
-3. **Main**: Beef Wellington / Nut roast · roast potatoes · honey-glazed carrots · sweet potatoes in garlic oil + garden rosemary · shiitake with tarragon, lemon & soy (house favourite) · Brussels sprouts (sourced from a lovely Irish lass; how they're cooked and whether they're dairy-free is TBC) · gravy ×2
+3. **Main**: Beef Wellington / Nut roast · roast potatoes · roasted carrots with rose harissa, cumin & honey (recipe from a cookbook photo, 19 Dec: no coriander or pomegranate; ×1.5 = 3 tsp cumin seeds, 3 tsp honey, 3 tbsp rose harissa, 30 g dairy-free butter, 1½ tbsp olive oil, 1 tsp salt, 1.2 kg carrots, 230 °C fan for 12–14 min, can be up to 6 h ahead, 3 tsp lemon juice to serve) · sweet potatoes in garlic oil + garden rosemary · shiitake with tarragon, lemon & soy (house favourite) · Brussels sprouts (sourced from a lovely Irish lass; how they're cooked and whether they're dairy-free is TBC) · gravy ×2
 4. **Cheese**: Tom's Scottish cheeses (Rainton Tomme, Old Smokey, Isle of Mull Cheddar) + Black Bomber (ours), oatcakes, chutney
 5. **Dessert**: Riskrem (regular + vegan) with red berry sauce + the almond game; + other option(s) TBC
 6. **After**: Espresso Migueltini (the house signature)

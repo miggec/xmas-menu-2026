@@ -43,7 +43,7 @@ window.I18N_NO = {
   "Festive Nut Roast<span class=\"diet\" data-d=\"v df\"></span>": "Festlig nøttestek<span class=\"diet\" data-d=\"v df\"></span>",
   "details to follow": "detaljer kommer",
   "by Alex &amp; Rosie": "av Alex &amp; Rosie",
-  "Crisp roast potatoes · Honey-glazed carrots<br> Sweet potatoes with garlic oil &amp; garden rosemary<br> Shiitake with tarragon, lemon &amp; soy<br> Brussels sprouts <span style=\"color:var(--gold);font-family:Jost,sans-serif;font-size:13px;letter-spacing:.08em\">sourced from a lovely Irish lass</span><br> Proper gravy <span style=\"color:var(--muted);font-style:italic\">(beef, or vegetable)</span>": "Sprø ovnsbakte poteter · Honningglaserte gulrøtter<br> Søtpoteter med hvitløksolje &amp; rosmarin fra hagen<br> Shiitake med estragon, sitron &amp; soya<br> Rosenkål <span style=\"color:var(--gold);font-family:Jost,sans-serif;font-size:13px;letter-spacing:.08em\">skaffet av en herlig irsk jente</span><br> Skikkelig saus <span style=\"color:var(--muted);font-style:italic\">(okse eller grønnsak)</span>",
+  "Crisp roast potatoes · Roasted carrots with rose harissa, cumin &amp; honey<br> Sweet potatoes with garlic oil &amp; garden rosemary<br> Shiitake with tarragon, lemon &amp; soy<br> Brussels sprouts <span style=\"color:var(--gold);font-family:Jost,sans-serif;font-size:13px;letter-spacing:.08em\">sourced from a lovely Irish lass</span><br> Proper gravy <span style=\"color:var(--muted);font-style:italic\">(beef, or vegetable)</span>": "Sprø ovnsbakte poteter · Ovnsbakte gulrøtter med roseharissa, spisskummen &amp; honning<br> Søtpoteter med hvitløksolje &amp; rosmarin fra hagen<br> Shiitake med estragon, sitron &amp; soya<br> Rosenkål <span style=\"color:var(--gold);font-family:Jost,sans-serif;font-size:13px;letter-spacing:.08em\">skaffet av en herlig irsk jente</span><br> Skikkelig saus <span style=\"color:var(--muted);font-style:italic\">(okse eller grønnsak)</span>",
   "Paired with Corte Pavone Brunello di Montalcino &amp; Quinta da Carvalhosa Campo Ardosa →": "Servert med Brunello di Montalcino fra Corte Pavone &amp; Campo Ardosa fra Quinta da Carvalhosa →",
   "The Cheese Board": "Ostefatet",
   "A Selection of British Cheeses": "Et utvalg britiske oster",
@@ -379,7 +379,7 @@ window.I18N_NO = {
     "myke tanniner"
    ],
    "story": "Ripasso betyr «ført over igjen». Om våren gjæres den unge Valpolicellaen på nytt på skallene av tørkede druer som er til overs etter Amarone-produksjonen. Det gir mer fylde, et rosinaktig preg og et snev av krydder, og derfor kalles den ofte «lille Amarone». Familien Tommasi har laget vin i Valpolicella i over hundre år.",
-   "why": "Den runde, lett rosinaktige frukten elsker ost og de honningglaserte gulrøttene. En lettdrukket rødvin å fortsette å skjenke utover ettermiddagen."
+   "why": "Den runde, lett rosinaktige frukten elsker ost og harissagulrøttene. En lettdrukket rødvin å fortsette å skjenke utover ettermiddagen."
   }
  }
 };

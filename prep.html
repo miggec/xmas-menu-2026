@@ -73,7 +73,7 @@
   </section>
 
   <section class="panel" id="day">
-    <div class="callout"><b>One oven.</b> Every side is roasted on the 24th, so the oven belongs to the Wellington on the day. Sides go back in to reheat and crisp while it rests. Hob dishes (shiitake, glazing the carrots, gravy) are cooked fresh. Built around a <b>4pm sit-down</b> and a dog walk at about 12. <b>If it ends up 4:30, add 30 minutes to everything from 14:15.</b> Only two decanters, so the Smaragd is decanted early and funnelled back into its bottle to free one up for the Campo Ardosa.</div>
+    <div class="callout"><b>One oven.</b> Every side is roasted on the 24th, so the oven belongs to the Wellington on the day. Sides go back in to reheat and crisp while it rests. The harissa carrots are roasted first thing on the day, before the oven is needed for anything else. Hob dishes (shiitake, gravy) are cooked fresh. Built around a <b>4pm sit-down</b> and a dog walk at about 12. <b>If it ends up 4:30, add 30 minutes to everything from 14:15.</b> Only two decanters, so the Smaragd is decanted early and funnelled back into its bottle to free one up for the Campo Ardosa.</div>
     <div class="group"><h2>Oven &amp; hob plan <small>Christmas Day</small></h2>
       <table class="oven" id="ovenPlan"></table>
     </div>
@@ -87,10 +87,10 @@ const SHOP = [
   {g:"Fruit & veg", items:[
     ["Potatoes (Maris Piper / King Edward)","2.5 kg","roast potatoes"],
     ["Sweet potatoes","1.5 kg","roast sweet potatoes"],
-    ["Carrots","1.2 kg","honey-glazed carrots"],
+    ["Carrots (long baby carrots, or regular cut into 10 cm batons)","1.2 kg","harissa carrots"],
     ["Shiitake mushrooms","500 g","shiitake side"],
     ["Fresh tarragon","2 packs","shiitake"],
-    ["Lemons","4","shiitake, gravlax, garnish"],
+    ["Lemons","4","shiitake, gravlax, harissa carrots, garnish"],
     ["Limes","8","Air Mail (fresh juice)"],
     ["Garlic","3 bulbs","2 bulbs (50–60 g) for garlic oil + extra for cooking","Buy NOW: garlic oil needs 8 days"],
     ["Onions","3","gravies"],
@@ -112,7 +112,7 @@ const SHOP = [
     ["Double / whipping cream","500 ml","riskrem"],
     ["Plant whipping cream (e.g. Oatly whippable)","500 ml","vegan riskrem"],
     ["Oat drink (barista or full fat)","1 L","vegan riskrem"],
-    ["Dairy-free butter / spread","1 tub","carrot glaze, veg gravy"],
+    ["Dairy-free butter / spread","1 tub","harissa carrots (instead of butter, for Alex), veg gravy"],
     ["Eggs","6","Migueltinis (½ white each, 2 rounds)"],
   ]},
   {g:"Pantry", items:[
@@ -144,6 +144,8 @@ const SHOP = [
     ["Dairy-free cheese (or extra fruit) for Alex","1","cheese course"],
     ["Coffee for the moka pot","1 bag","Migueltinis + morning coffee"],
     ["K-Salat Danish remoulade","1 tub","gravlax (dairy-free)"],
+    ["Rose harissa","1 jar (45 g needed)","harissa carrots"],
+    ["Cumin seeds","1 jar","harissa carrots"],
   ]},
   {g:"Drinks", items:[
     ["Aperol","70 cl","spritz, ~2 rounds"],
@@ -209,7 +211,7 @@ const TODO = [
     ["Garlic oil, step 3: strain through double muslin and bottle it (6 days in; a day early so it's ready for the sweet potatoes)"],
     ["Peel + par-boil potatoes, rough up, roast ~80% done; cool, fridge"],
     ["Roast sweet potatoes (garlic oil, rosemary, s&p) in a disposable tray"],
-    ["Par-cook carrots (glaze on the hob on the day)"],
+    ["Carrots: peel and trim (or cut into 10 × 1.5 cm batons), bag, fridge. They're roasted on the day"],
     ["Cook rice porridge for riskrem: regular + vegan, cool, fridge"],
     ["Prep shiitake: wipe, slice; pick tarragon"],
     ["Set the table, crackers on plates"],
@@ -226,6 +228,8 @@ const TODO = [
 ];
 
 const OVEN = [
+  ["09:15","Oven on to 230 °C fan. Harissa carrots (×1.5 the recipe): mix 3 tsp cumin seeds, 3 tsp honey, 3 tbsp rose harissa (45 g), 30 g melted DAIRY-FREE butter, 1½ tbsp olive oil and 1 tsp salt; toss with the 1.2 kg carrots; spread over two lined trays."],
+  ["09:30","Carrots in for 12–14 min, until browning but still with bite. Out to cool (fine for up to 6 hours). Oven off.","hot"],
   ["09:45","Slice the gravlax thinly, layer the slices between baking paper, wrap and fridge. After the walk it only needs plating."],
   ["10:30","Assemble the Wellington from its prepared parts, egg wash, then into the FRIDGE. It needs at least an hour to firm up, and the dog walk covers that."],
   ["11:00","Fold both riskrems (whip cream, fold into chilled rice), hide THE almond, then chill."],
@@ -241,9 +245,9 @@ const OVEN = [
   ["15:50","Wellington into the oven (about 35–40 min, golden, 50–52 °C core for medium-rare). Nut roast alongside, following its own timing.","hot"],
   ["16:00","🍽 Sit down: gravlax with the Wachau Rieslings and Tom's German Riesling. The Smaragd has had about 90 minutes of air. No oven or hob work for this course."],
   ["16:30","Wellington out to REST for 20 minutes. Oven up to 220 °C."],
-  ["16:30","All sides in to reheat and crisp (about 20 min): potatoes on the top shelf, then sweet potatoes and par-cooked carrots below.","hot"],
-  ["16:40","Hob: reheat both gravies. Glaze the carrots with honey and dairy-free butter. Rosie: Brussels sprouts (her method; agree hob or oven space with her)."],
-  ["16:45","Hob: shiitake in a hot pan with oil, then off the heat add tarragon, a squeeze of lemon and soy."],
+  ["16:30","All sides in to reheat and crisp (about 20 min): potatoes on the top shelf, sweet potatoes below. Carrots go in for the last 5 minutes just to take the chill off.","hot"],
+  ["16:40","Hob: reheat both gravies. Rosie: Brussels sprouts (her method; agree hob or oven space with her)."],
+  ["16:45","Toss the carrots with 3 tsp lemon juice. Hob: shiitake in a hot pan with oil, then off the heat add tarragon, a squeeze of lemon and soy."],
   ["16:50","Carve the Wellington and serve the main. Pour the Brunellos and the Campo Ardosa."],
   ["~18:00","Cheese course with the Dopff Rieslings, 1996 and 2004, and Tom's Catalan red (Rieslings out of the fridge about 20 min before, to reach 10–12 °C)."],
   ["~18:45","Riskrem and the almond game. Espresso Migueltinis, shaken with the espresso chilled since yesterday."],
