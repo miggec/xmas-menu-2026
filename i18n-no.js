@@ -1,6 +1,8 @@
 // Norwegian (Bokmål) translations for index.html. Keys are the English HTML (whitespace collapsed).
 window.I18N_NO = {
  "ui": {
+  "Aperitifs": "Aperitiffer",
+  "Eat, drink &amp; be merry": "Spis, drikk &amp; vær glad",
   "Licor 43": "Licor 43",
   "Lemon peel &amp; a dusting of cinnamon on top": "Sitronskall &amp; et dryss kanel på toppen",
   "Condensed milk": "Kondensert melk",
@@ -97,7 +99,7 @@ window.I18N_NO = {
   "toasty fizz": "ristede bobler",
   "Aged rum · Lime · Honey · Sparkling wine": "Lagret rom · Lime · Honning · Musserende vin",
   "Barraquito": "Barraquito",
-  "A Tenerife favourite and a souvenir of the Canary Islands. It's built in layers in a tall glass: sweet condensed milk, a pour of vanilla-citrus Licor 43, hot espresso and frothed milk, finished with lemon peel and a dusting of cinnamon. Admire the stripes, then stir before drinking.": "En favoritt fra Tenerife og en suvenir fra Kanariøyene. Den bygges i lag i et høyt glass: søt kondensert melk, en skvett Licor 43 med vanilje og sitrus, varm espresso og skummet melk, toppet med sitronskall og et dryss kanel. Beundre stripene, og rør om før du drikker.",
+  "A Tenerife favourite and a souvenir of the Canary Islands. It's built in layers in a tasting glass: sweet condensed milk, a pour of vanilla-citrus Licor 43, hot espresso and frothed milk, finished with lemon peel and a dusting of cinnamon. Admire the stripes, then stir before drinking.": "En favoritt fra Tenerife og en suvenir fra Kanariøyene. Den bygges i lag i et smaksglass: søt kondensert melk, en skvett Licor 43 med vanilje og sitrus, varm espresso og skummet melk, toppet med sitronskall og et dryss kanel. Beundre stripene, og rør om før du drikker.",
   "caramel sweetness": "karamellsødme",
   "vanilla": "vanilje",
   "strong espresso": "sterk espresso",
