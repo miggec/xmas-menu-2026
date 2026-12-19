@@ -73,7 +73,7 @@
   </section>
 
   <section class="panel" id="day">
-    <div class="callout"><b>One oven.</b> Every side is roasted on the 24th, so the oven belongs to the Wellington on the day. Sides go back in to reheat and crisp while it rests. Hob dishes (shiitake, glazing the carrots, gravy) are cooked fresh. Built around a <b>3pm sit-down</b> and a late-morning dog walk.</div>
+    <div class="callout"><b>One oven.</b> Every side is roasted on the 24th, so the oven belongs to the Wellington on the day. Sides go back in to reheat and crisp while it rests. Hob dishes (shiitake, glazing the carrots, gravy) are cooked fresh. Built around a <b>4pm sit-down</b> and a dog walk at about 12. <b>If it ends up 4:30, add 30 minutes to everything from 14:15.</b> Only two decanters, so the Smaragd is decanted early and funnelled back into its bottle to free one up for the Campo Ardosa.</div>
     <div class="group"><h2>Oven &amp; hob plan <small>Christmas Day</small></h2>
       <table class="oven" id="ovenPlan"></table>
     </div>
@@ -98,7 +98,7 @@ const SHOP = [
     ["Oranges","2","spritz garnish"],
     ["Rosemary","from the garden","sweet potatoes, spritz garnish"],
     ["Raw beetroot","2 medium","gravlax: cure"],
-    ["Fresh dill","3 packs","gravlax: cure + sauce"],
+    ["Fresh dill","3 packs","gravlax: cure + garnish"],
     ["Cucumber","1","gravlax: quick pickle"],
     ["Fresh thyme","1 pack","gravies"],
   ]},
@@ -136,8 +136,8 @@ const SHOP = [
     ["Coriander seeds","1 jar","gravlax cure"],
     ["Black peppercorns","1 jar","gravlax cure"],
     ["Assorted nibbles: nuts, olives, crisps","a few bags/jars","on arrival"],
-    ["Dijon + sweet Swedish mustard","1 each","gravlax: sauce"],
-    ["White wine vinegar","1 bottle","gravlax: sauce + pickle"],
+    null, // was: mustard for the gravlax sauce (dropped; remoulade instead). Kept as a gap so saved ticks stay on the right items.
+    ["White wine vinegar","1 bottle","gravlax: cucumber pickle"],
     ["Rye crispbread / knekkebrød","2 packs","gravlax"],
     ["Oatcakes","2 packs","cheese course"],
     ["Chutney / quince paste","1 jar","cheese course"],
@@ -183,6 +183,7 @@ const TODO = [
     ["Big shop: pantry, drinks, non-food"],
     ["Send wine list details to Claude for the menu site"],
     ["Share the menu link with everyone"],
+    ["Tell everyone the new times: dog walk around 12, sit down at 4pm (maybe 4:30)","urgent"],
   ]},
   {d:"2026-12-21", t:"Mon 21", items:[
     ["Cranberries arrive today","urgent"],
@@ -199,7 +200,7 @@ const TODO = [
     ["Turn gravlax (and daily after)","gravlax"],
     ["Make red berry sauce (both riskrems)"],
     ["Make honey syrup for Air Mails (honey and warm water), fridge"],
-    ["Make mustard–dill sauce + quick-pickle cucumber","gravlax"],
+    ["Quick-pickle the cucumber","gravlax"],
     ["Make beef gravy + veg gravy (reheat on the day)"],
     ["Chill Riesling, whites + Prosecco as fridge allows"],
     ["Ice cubes: target 60–80 done, bagged in the freezer"],
@@ -215,6 +216,8 @@ const TODO = [
     ["Stand the Campo Ardosa 2008 upright so the sediment settles before decanting"],
     ["Clear a fridge shelf for the assembled Wellington"],
     ["(Evening: Tom's lamb racks. Oven free by then?)"],
+    ["Brew the Migueltini espresso in the moka pot (~300 ml per round of 6; double for two rounds), cool, pour into the glass bottle, fridge"],
+    ["Smaragd into the fridge tonight, so it goes into the decanter cold tomorrow"],
   ]},
   {d:"2026-12-25", t:"Fri 25 · Christmas Day", items:[
     ["Follow 'The Day' tab: it has every step with clock times"],
@@ -222,22 +225,27 @@ const TODO = [
 ];
 
 const OVEN = [
+  ["09:45","Slice the gravlax thinly, layer the slices between baking paper, wrap and fridge. After the walk it only needs plating."],
   ["10:30","Assemble the Wellington from its prepared parts, egg wash, then into the FRIDGE. It needs at least an hour to firm up, and the dog walk covers that."],
   ["11:00","Fold both riskrems (whip cream, fold into chilled rice), hide THE almond, then chill."],
-  ["11:30","🐾 Dog walk. Everything that needs to chill is in the fridge."],
-  ["13:15","Back. Cheeses out to come to room temperature. Sides out of the fridge to lose the chill."],
-  ["13:30","Slice gravlax, plate the sauce, remoulade, pickles and crispbread, then chill. Whites and Prosecco into ice buckets."],
-  ["13:45","Decant the Brunello Riserva 2015 and the Campo Ardosa 2008 (pour the Ardosa slowly and stop at the sediment). Open the Brunello 2018. Put out the pepperkaker and Stilton."],
-  ["14:00","🍹 Cranberry spritzes. Oven on to 210 °C."],
-  ["14:50","Wellington into the oven (about 35–40 min, golden, 50–52 °C core for medium-rare). Nut roast alongside, following its own timing.","hot"],
-  ["15:00","🍽 Sit down: gravlax with the Wachau Rieslings. No oven or hob work is needed for this course."],
-  ["15:30","Wellington out to REST for 20 minutes. Oven up to 220 °C."],
-  ["15:30","All sides in to reheat and crisp (about 20 min): potatoes on the top shelf, then sweet potatoes and par-cooked carrots below.","hot"],
-  ["15:40","Hob: reheat both gravies. Glaze the carrots with honey and dairy-free butter. Rosie: Brussels sprouts (her method; agree hob or oven space with her)."],
-  ["15:45","Hob: shiitake in a hot pan with oil, then off the heat add tarragon, a squeeze of lemon and soy."],
-  ["15:50","Carve the Wellington and serve the main. Pour the Brunellos and the Campo Ardosa."],
-  ["~17:00","Cheese course with the Dopff Rieslings, 1996 and 2004 (fridge out about 20 min before so they're at 10–12 °C)."],
-  ["~17:45","Riskrem and the almond game. Espresso Migueltinis (make the espresso while the cheese is out)."],
+  ["12:00","🐾 Dog walk. Everything that needs to chill is in the fridge."],
+  ["~13:30","Back. Kettle on, assorted nibbles out."],
+  ["14:15","Cheeses out to come to room temperature. Sides out of the fridge to lose the chill."],
+  ["14:30","DECANTER 1: the Smaragd, straight from the fridge. Federspiel, Tom's German Riesling, the rosé, pét-nat and Prosecco into ice buckets or the fridge."],
+  ["15:00","DECANTER 2: Brunello Riserva 2015. Open the Brunello 2018 to breathe in its bottle. Pepperkaker and Stilton out. Oven on to 210 °C."],
+  ["15:00","🍹 Cranberry spritzes, Tom's rosé and the pét-nat."],
+  ["15:15","Smaragd: funnel it back into its rinsed bottle (a 'double decant': it keeps the air it's had) and back in the fridge. Decanter 1 is free."],
+  ["15:20","DECANTER 1: Campo Ardosa 2008 (upright since the 24th). Pour slowly and stop at the sediment."],
+  ["15:30","Plate the gravlax with the remoulade, pickled cucumber and crispbread; chill. Smaragd out of the fridge to reach 10–12 °C."],
+  ["15:50","Wellington into the oven (about 35–40 min, golden, 50–52 °C core for medium-rare). Nut roast alongside, following its own timing.","hot"],
+  ["16:00","🍽 Sit down: gravlax with the Wachau Rieslings and Tom's German Riesling. The Smaragd has had about 90 minutes of air. No oven or hob work for this course."],
+  ["16:30","Wellington out to REST for 20 minutes. Oven up to 220 °C."],
+  ["16:30","All sides in to reheat and crisp (about 20 min): potatoes on the top shelf, then sweet potatoes and par-cooked carrots below.","hot"],
+  ["16:40","Hob: reheat both gravies. Glaze the carrots with honey and dairy-free butter. Rosie: Brussels sprouts (her method; agree hob or oven space with her)."],
+  ["16:45","Hob: shiitake in a hot pan with oil, then off the heat add tarragon, a squeeze of lemon and soy."],
+  ["16:50","Carve the Wellington and serve the main. Pour the Brunellos and the Campo Ardosa."],
+  ["~18:00","Cheese course with the Dopff Rieslings, 1996 and 2004, and Tom's Catalan red (Rieslings out of the fridge about 20 min before, to reach 10–12 °C)."],
+  ["~18:45","Riskrem and the almond game. Espresso Migueltinis, shaken with the espresso chilled since yesterday."],
 ];
 
 const KEY="xmas-prep-v1";
@@ -251,7 +259,7 @@ function item(id,name,qty,forTxt,note,cls=""){
     <span class="name">${esc(name)}${forTxt?`<span class="for">${esc(forTxt)}</span>`:""}${note?`<span class="note">${esc(note)}</span>`:""}</span>
     ${qty?`<span class="qty">${esc(qty)}</span>`:""}</label>`;
 }
-document.getElementById("shopList").innerHTML=SHOP.map((g,gi)=>`<div class="group"><h2>${g.g}<small>${g.items.length} items</small></h2>${g.items.map((it,i)=>item(`s${gi}-${i}`,it[0],it[1],it[2],it[3])).join("")}</div>`).join("");
+document.getElementById("shopList").innerHTML=SHOP.map((g,gi)=>`<div class="group"><h2>${g.g}<small>${g.items.filter(Boolean).length} items</small></h2>${g.items.map((it,i)=>it?item(`s${gi}-${i}`,it[0],it[1],it[2],it[3]):"").join("")}</div>`).join("");
 const today=new Date().toISOString().slice(0,10);
 document.getElementById("todoList").innerHTML=TODO.map((d,di)=>`<div class="group day ${d.d===today?"today":""}"><h2><span class="date">${d.t}</span></h2>${d.items.map((it,i)=>item(`t${di}-${i}`,it[0],"",it[1]&&it[1]!=="urgent"?it[1]:"","",it[1]==="urgent"?"urgent":"")).join("")}</div>`).join("");
 document.getElementById("ovenPlan").innerHTML=OVEN.map(r=>`<tr class="${r[2]||""}"><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join("");
