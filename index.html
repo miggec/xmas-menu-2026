@@ -32,6 +32,18 @@
   .lang-switch button{background:none;border:0;border-radius:30px;padding:6px 13px;font-family:Jost,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d8c49a;cursor:pointer}
   .lang-switch button[aria-pressed="true"]{background:#d8c49a;color:var(--green)}
   @media (max-width:640px){.lang-switch{top:auto;bottom:14px;right:50%;transform:translateX(50%)}}
+  .countdown{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:0 auto 26px;padding:9px 20px 10px;border:1px dashed rgba(216,196,154,.6);border-radius:14px;background:rgba(10,30,22,.35);transform:rotate(-2deg);position:relative;font-family:Jost,sans-serif;color:#d8c49a;max-width:340px}
+  .countdown[hidden]{display:none}
+  .countdown.awake .cd-zz{display:none}
+  .cd-main{font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+  .cd-n{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:34px;letter-spacing:0;color:var(--paper);vertical-align:-4px;margin-right:2px}
+  .cd-sub{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:16px;color:rgba(246,241,231,.8)}
+  .cd-quip{font-size:11px;letter-spacing:.08em;color:#d8c49a;opacity:.85}
+  .cd-zz{position:absolute;right:-14px;top:-18px;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;color:var(--paper)}
+  .cd-zz i{display:inline-block;animation:zz 2.4s ease-in-out infinite;opacity:0}
+  .cd-zz i:nth-child(1){font-size:12px}.cd-zz i:nth-child(2){font-size:16px;animation-delay:.4s}.cd-zz i:nth-child(3){font-size:21px;animation-delay:.8s}
+  @keyframes zz{0%{opacity:0;transform:translate(0,6px)}30%{opacity:.9}100%{opacity:0;transform:translate(6px,-10px)}}
+  @media (prefers-reduced-motion:reduce){.cd-zz i{animation:none;opacity:.8}}
   .hero .eyebrow{font-family:Jost,sans-serif;letter-spacing:.35em;text-transform:uppercase;font-size:12px;color:#d8c49a}
   .hero h1{font-weight:400;font-size:clamp(48px,9vw,96px);line-height:1;margin:18px 0 10px;letter-spacing:.01em}
   .hero h1 em{color:#d8c49a}
@@ -195,6 +207,12 @@
   </div>
   <canvas class="garland" id="garlandCanvas" aria-hidden="true"></canvas>
   <svg class="garland" id="garlandLights" aria-hidden="true"></svg>
+  <div class="countdown" id="countdown" role="timer" aria-live="off" hidden>
+    <span class="cd-zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
+    <span class="cd-main"><b class="cd-n" id="cdSleeps"></b> <span id="cdSleepsLbl"></span></span>
+    <span class="cd-sub" id="cdSub"></span>
+    <span class="cd-quip" id="cdQuip"></span>
+  </div>
   <div class="eyebrow">Šejla &amp; Miguel request the pleasure</div>
   <h1>Christmas <em>Day</em></h1>
   <p>Friday, the twenty-fifth of December, 2026</p>
@@ -885,6 +903,34 @@ const DIET={
 };
 function fillDiet(){document.querySelectorAll('[data-d]').forEach(el=>{el.innerHTML=el.dataset.d.split(' ').map(k=>{const d=DIET[k],t=d[LANG]||d.en;return `<span class="ico" role="img" aria-label="${t}" title="${t}"><svg viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d.svg}</svg></span>`}).join('')})}
 const loc=w=>LANG==='no'?Object.assign({},w,NO.wines[`${w.producer}|${w.name}|${w.v}`]||{}):w;
+/* ---------- Countdown: sleeps till the dogs (and everyone else) arrive ---------- */
+const ARRIVE=Date.UTC(2026,11,25,11,30); // 11:30 on Christmas Day, UK time (GMT)
+const CD={
+  en:{sleep:['sleep','sleeps'],sub:(h,m)=>`(or ${h} hrs & ${m} mins, if you're counting)`,none:'No more sleeps!',soon:(h,m)=>`${h} hrs & ${m} mins till the doorbell`,now:"It's today! Leads on, bubbles open 🐾",
+    quips:{0:'Wake the dogs. Chill the bubbles.',1:'Lay out the festive socks.',2:'The gravlax is curing as we speak.',3:'The dogs have been briefed.',5:'Start limbering up for the dance round the tree.',7:'Practise your almond poker face.',99:'The garlic oil is brewing. Patience.'}},
+  no:{sleep:['natt','netter'],sub:(h,m)=>`(eller ${h} timer & ${m} min, for de som teller)`,none:'Ingen flere netter!',soon:(h,m)=>`${h} timer & ${m} min til det ringer på`,now:'Det er i dag! Bånd på, bobler åpnet 🐾',
+    quips:{0:'Vekk hundene. Kjøl boblene.',1:'Finn fram julesokkene.',2:'Laksen graves mens vi snakker.',3:'Hundene er orientert.',5:'Begynn å varme opp til ringen rundt treet.',7:'Øv på pokerfjeset til mandelen.',99:'Hvitløksoljen trekker. Tålmodighet.'}}
+};
+function londonDay(t){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(t));const g=k=>+p.find(x=>x.type===k).value;return Date.UTC(g('year'),g('month')-1,g('day'))}
+function renderCountdown(){
+  const el=document.getElementById('countdown');if(!el)return;
+  const now=Date.now(),L=CD[LANG]||CD.en,diff=ARRIVE-now;
+  if(now>ARRIVE+12*3600e3){el.hidden=true;return}
+  el.hidden=false;
+  el.classList.toggle('awake',diff<=0||Math.round((londonDay(ARRIVE)-londonDay(now))/864e5)<=0);
+  const sleeps=Math.round((londonDay(ARRIVE)-londonDay(now))/864e5);
+  const mins=Math.max(0,Math.floor(diff/6e4)),hh=Math.floor(mins/60),mm=mins%60;
+  const $=id=>document.getElementById(id);
+  if(diff<=0){$('cdSleeps').textContent='';$('cdSleepsLbl').textContent=L.now;$('cdSub').textContent='';$('cdQuip').textContent='';return}
+  if(sleeps<=0){$('cdSleeps').textContent='';$('cdSleepsLbl').textContent=L.none;$('cdSub').textContent=L.soon(hh,mm);$('cdQuip').textContent=L.quips[0];return}
+  $('cdSleeps').textContent=sleeps;
+  $('cdSleepsLbl').textContent=L.sleep[sleeps===1?0:1];
+  $('cdSub').textContent=L.sub(hh.toLocaleString(LANG==='no'?'nb-NO':'en-GB'),mm);
+  const k=Object.keys(L.quips).map(Number).sort((a,b)=>a-b).find(k=>sleeps<=k);
+  $('cdQuip').textContent=L.quips[k];
+}
+setInterval(renderCountdown,30e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderCountdown()});
 function setLang(l,save){
   LANG=l;
   document.documentElement.lang=l==='no'?'nb':'en';
@@ -895,6 +941,7 @@ function setLang(l,save){
     const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.set('lang',l);history.replaceState(null,'',u)}}
   renderWines(curF);
   fillDiet();
+  renderCountdown();
 }
 document.querySelectorAll('.lang-switch button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang,true));
 function renderWines(f){
