@@ -31,7 +31,7 @@ Consequences:
 
 ## Menu (draft)
 1. **Welcome**: Festive Cranberry Spritz, with pepperkaker and Stilton as snacks (Alex needs a dairy-free option)
-2. **Starter** (confirmed): gin and beetroot-cured gravlax (RecipeTin Eats, made last year), served with K-Salat Danish remoulade (no mustard sauce). Earlier note: Beetroot-cured gravlax, sweet mustard & dill sauce (oil-based → dairy-free), pickled cucumber, rye crispbread. Cures 48–72h → make-ahead. Nod to Norway. Classic with off-dry/high-acid Riesling.
+2. **Starter** (confirmed): gin and beetroot-cured gravlax (RecipeTin Eats, made last year), served with K-Salat Danish remoulade and Dijon (no mustard sauce). Earlier note: Beetroot-cured gravlax, sweet mustard & dill sauce (oil-based → dairy-free), pickled cucumber, rye crispbread. Cures 48–72h → make-ahead. Nod to Norway. Classic with off-dry/high-acid Riesling.
    - Alternatives: crab with apple, fennel & lime; seared scallops with apple & celeriac (needs dairy-free purée).
 3. **Main**: Beef Wellington / Nut roast · roast potatoes · honey-glazed carrots · sweet potatoes in garlic oil + garden rosemary · shiitake with tarragon, lemon & soy (house favourite) · Brussels sprouts (sourced from a lovely Irish lass; how they're cooked and whether they're dairy-free is TBC) · gravy ×2
 4. **Cheese**: Tom's Scottish cheeses (Rainton Tomme, Old Smokey, Isle of Mull Cheddar) + Black Bomber (ours), oatcakes, chutney
@@ -61,7 +61,8 @@ Cocktails: Festive Cranberry Spritz (arrival), Air Mail (Raising the Bar spec), 
 - [x] Nibbles: pepperkaker & Stilton + assorted nibbles
 - [x] Wine list received (13 wines; Lien removed; Tom adds an Albert de Conti pét-nat, a Catalan Carignan–Grenache, a Puglian sparkling rosé (aperitif) and a German Riesling (challenger vs the Wachau, with the gravlax) → 16; labels to follow). Gravlax → Hirtzberger Federspiel Zier + Smaragd Kollmitz 2021. Main course (beef and nut roast) → Corte Pavone Brunello 2018 + Riserva 2015 and Carvalhosa Campo Ardosa 2008. Cheese → Dopff Schoenenbourg 1996 + 2004, plus Tom's Catalan red (also for evening nibbles). Pét-nat suggested for arrival.
 - [x] Sit down 4pm (maybe 4:30); dog walk ~12 (changed 19 Dec from 3pm / 11:30)
-- [x] No sweet mustard sauce with the gravlax: remoulade instead. Gravlax sliced in the morning, plated after the walk.
+- [x] Welcome bubbles at 11:30 arrival: the Albert de Conti pét-nat. Spritzes at 15:00.
+- [x] No sweet mustard sauce with the gravlax: remoulade and plain Dijon (already bought) instead. Gravlax sliced in the morning, plated after the walk.
 - [x] Only two decanters: Smaragd decanted at 14:30, funnelled back into its bottle at 15:15, then Campo Ardosa into that decanter; Riserva 2015 in the other from 15:00.
 - [x] Migueltini espresso brewed on the 24th and chilled in a glass bottle.
 - [ ] Loathes/allergies replies from guests

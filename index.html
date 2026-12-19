@@ -55,6 +55,16 @@
 
   section{max-width:720px;margin:0 auto;padding:96px 24px 32px}
   .section-head{text-align:center;margin-bottom:56px}
+  section.timings{max-width:860px;padding:44px 24px 0;text-align:center}
+  .tl-eyebrow{font-family:Jost,sans-serif;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  .tl{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tl li{padding:14px 10px;display:flex;flex-direction:column;gap:2px;position:relative}
+  .tl li+li:before{content:"";position:absolute;left:0;top:22%;bottom:22%;border-left:1px solid var(--line)}
+  .tl-time{font-size:28px;line-height:1.1;color:var(--green)}
+  .tl-label{font-family:Jost,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+  .tl-label em{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:15px;letter-spacing:0;text-transform:none}
+  .tl li:last-child .tl-time{color:var(--red)}
+  @media (max-width:640px){.tl{grid-template-columns:1fr 1fr}.tl li:nth-child(3):before{display:none}.tl li:nth-child(n+3){border-top:1px solid var(--line)}}
   .section-head .eyebrow{font-family:Jost,sans-serif;font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold)}
   .section-head h2{font-weight:400;font-size:clamp(40px,6vw,56px);line-height:1.1;margin-top:8px}
   .rule{display:flex;align-items:center;gap:14px;justify-content:center;margin:20px auto 0;color:var(--gold)}
@@ -202,6 +212,16 @@
   <a href="#tree">The Tree</a>
 </nav>
 
+<section id="day" class="timings" aria-label="The day">
+  <div class="tl-eyebrow">The Day</div>
+  <ol class="tl">
+    <li><span class="tl-time">11:30</span><span class="tl-label">Arrival &amp; welcome bubbles</span></li>
+    <li><span class="tl-time">12:00</span><span class="tl-label">Dog walk</span></li>
+    <li><span class="tl-time">15:00</span><span class="tl-label">Spritzes &amp; cheer <em>while the kitchen finishes</em></span></li>
+    <li><span class="tl-time">16:00</span><span class="tl-label">Sit down</span></li>
+  </ol>
+</section>
+
 <section id="menu">
   <div class="section-head">
     <div class="eyebrow">Le Menu</div>
@@ -211,6 +231,14 @@
 
   <div class="course">
     <div class="label">On Arrival</div>
+    <div class="dish">
+      <h3>Welcome Bubbles</h3>
+      <p>Domaine Albert de Conti pétillant naturel, Bergerac</p>
+    </div>
+  </div>
+
+  <div class="course">
+    <div class="label">Before We Sit Down</div>
     <div class="dish">
       <h3>Festive Cranberry Spritz</h3>
       <p>house cranberry syrup, Aperol, Prosecco, rosemary, served over cranberry ice</p>
@@ -229,7 +257,7 @@
     <div class="label">To Begin</div>
     <div class="dish">
       <h3>Gin &amp; Beetroot-Cured Gravlax<span class="diet" data-d="df"></span></h3>
-      <p>cured with juniper &amp; coriander; Danish remoulade, pickled cucumber, rye crispbread</p>
+      <p>cured with juniper &amp; coriander; Danish remoulade, Dijon mustard, pickled cucumber, rye crispbread</p>
       <a class="pairing" href="#wine">Paired with Wachau Riesling: Hirtzberger, Federspiel &amp; Smaragd 2021 →</a>
     </div>
   </div>
@@ -284,7 +312,7 @@
       <div class="stars" aria-hidden="true">✦ ✦ ✦</div>
       <div class="label">And Finally · The House Signature</div>
       <h3>The Espresso Migueltini</h3>
-      <p>Miguel's most lauded creation, requested by name every year: moka espresso, bourbon, Frangelico and coffee liqueur, shaken to a silken crown</p>
+      <p>Miguel's most lauded creation, requested by name every year: moka espresso, bourbon, hazelnut and house coffee liqueur, shaken to a silken crown</p>
       <a class="pairing" href="#cocktails">Meet the legend →</a>
     </div>
   </div>
@@ -324,9 +352,9 @@
       <h3>The Espresso Migueltini</h3>
       <div class="when">After dinner · by popular demand</div>
       <p class="lede">Miguel's most lauded creation, and the drink guests ask for by name. Some arrive already talking about it.</p>
-      <p>Coffee is brewed in a moka pot the day before and chilled overnight, then shaken hard over ice with bourbon, Frangelico, coffee liqueur and the merest touch of honey. The ice is strained out and the drink dry-shaken with egg white until it gains a dense, silken crown, finished with three coffee beans.</p>
+      <p>Moka-brewed espresso is shaken hard over ice with bourbon, hazelnut and house coffee liqueur, then given a dense, silken crown and finished with three coffee beans.</p>
       <ul class="notes"><li>dark roast</li><li>toasted hazelnut</li><li>bourbon vanilla</li><li>velvet foam</li></ul>
-      <div class="ingredients">Moka espresso · Bourbon · Frangelico · Coffee liqueur · Honey · Egg white</div>
+      <div class="ingredients">Moka espresso · Bourbon · Frangelico · House coffee liqueur</div>
     </div>
   </article>
 
@@ -354,9 +382,9 @@
   <path d="M72 218 Q100 210 128 218" fill="none" stroke="#a9874a" stroke-width="2"/>
   <g fill="#b3132b"><circle cx="146" cy="222" r="5"/><circle cx="156" cy="218" r="4.5"/></g>
 </svg>
-      <div class="when">On arrival</div>
+      <div class="when">Before lunch</div>
       <h3>Festive Cranberry Spritz</h3>
-      <p>Our welcome drink. Fresh cranberries are simmered with sugar until they burst, then slowly strained through muslin into a jewel-red syrup. It's stirred with Aperol, topped with Prosecco and poured over ice with whole cranberries frozen inside.</p>
+      <p>Our afternoon aperitif. Fresh cranberries are simmered with sugar until they burst, then slowly strained through muslin into a jewel-red syrup. It's stirred with Aperol, topped with Prosecco and poured over ice with whole cranberries frozen inside.</p>
       <ul class="notes"><li>bittersweet orange</li><li>tart cranberry</li><li>rosemary</li><li>fine bubbles</li></ul>
       <div class="ingredients">House cranberry syrup · Aperol · Prosecco · Cranberry ice · Rosemary</div>
     </article>
@@ -737,12 +765,12 @@ const WINES = [
   notes:["honeyed apricot","clementine","dried mushroom","savoury, creamy depth"],
   why:"Taste it next to the Éphémère. It's Dorset chalk against Champagne chalk, and English sparkling wine can hold its own."},
 
- {type:"Sparkling", v:"2024", producer:"Domaine Albert de Conti", name:"Pétillant Naturel", origin:"Bergerac · South West France", grape:"Sauvignon Blanc, Sémillon", style:"Pét-nat, dry, lightly sparkling", serve:"6–8 °C; open slowly over the sink, it may be lively", age:"2 years", pairing:"Suggested: on arrival, with the nibbles", from:"Tom",
+ {type:"Sparkling", v:"2024", producer:"Domaine Albert de Conti", name:"Pétillant Naturel", origin:"Bergerac · South West France", grape:"Sauvignon Blanc, Sémillon", style:"Pét-nat, dry, lightly sparkling", serve:"6–8 °C; open slowly over the sink, it may be lively", age:"2 years", pairing:"Welcome bubbles, 11:30", from:"Tom",
   story:"The de Conti family of Château Tour des Gendres are the organic pioneers of Bergerac, just upriver from Bordeaux. Pét-nat, short for pétillant naturel, is the oldest way of making sparkling wine. The wine is bottled before its first fermentation has finished, so the last of the sugar turns into gentle bubbles under the crown cap. It isn't disgorged, so expect a little haze. That's the yeast, and it's meant to be there.",
   notes:["green apple","grapefruit","elderflower","lemon curd","soft, frothy bubbles"],
   why:"Bright, zesty and low in alcohol, it's a lovely way to start the day. It cuts through salty nibbles and holds its own against the Stilton."},
 
- {type:"Sparkling", v:"", producer:"From Puglia", name:"Sparkling Rosé", origin:"Puglia · Italy", grape:"To follow", style:"Sparkling rosé", serve:"6–8 °C, in a white wine glass", age:"", pairing:"Aperitif: on arrival", from:"Tom",
+ {type:"Sparkling", v:"", producer:"From Puglia", name:"Sparkling Rosé", origin:"Puglia · Italy", grape:"To follow", style:"Sparkling rosé", serve:"6–8 °C, in a white wine glass", age:"", pairing:"Aperitif, with the spritzes", from:"Tom",
   story:"Puglia is the heel of Italy's boot, a sun-baked peninsula between the Adriatic and Ionian seas better known for big reds than bubbles. Its native Negroamaro has a long rosé tradition, and Puglia's first bottled rosé dates from 1943. A new wave of growers is now making fresh, characterful sparkling rosé from the region's own grapes. Tom's really excited about this one.",
   notes:["wild strawberry","pomegranate","blood orange","rose petal","fine bubbles"],
   why:"Tom's pick for the aperitif. Pink, bright and celebratory, it's a lovely partner for the pepperkaker and nibbles while everyone arrives."},
@@ -818,7 +846,7 @@ function detectLang(){
   return'en';
 }
 const norm=h=>h.replace(/\s+/g,' ').trim();
-const I18N_SEL='.star-frame h3, .star-frame > p, header .eyebrow, header h1, header > p, .dog-kicker, .dog-main, .dog-sub, nav a, .section-head .eyebrow, .section-head h2, .course .label, .dish h3, .dish p, .dish .by, .or, .pairing, .key, .feature-badge, .feature-text h3, .when, .lede, .feature-text > p, .ccard h3, .ccard > p, .notes li, .ingredients, .wine-intro, .filters button, .tradition p, footer';
+const I18N_SEL='.tl-eyebrow, .tl-label, .star-frame h3, .star-frame > p, header .eyebrow, header h1, header > p, .dog-kicker, .dog-main, .dog-sub, nav a, .section-head .eyebrow, .section-head h2, .course .label, .dish h3, .dish p, .dish .by, .or, .pairing, .key, .feature-badge, .feature-text h3, .when, .lede, .feature-text > p, .ccard h3, .ccard > p, .notes li, .ingredients, .wine-intro, .filters button, .tradition p, footer';
 const i18nEls=[...document.querySelectorAll(I18N_SEL)].filter(e=>!e.closest('#wineList'));
 i18nEls.forEach(e=>e._en=norm(e.innerHTML));
 const EN_TITLE=document.title;

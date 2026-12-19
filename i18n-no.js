@@ -1,6 +1,15 @@
 // Norwegian (Bokmål) translations for index.html. Keys are the English HTML (whitespace collapsed).
 window.I18N_NO = {
  "ui": {
+  "Before lunch": "Før lunsj",
+  "Before We Sit Down": "Før vi setter oss",
+  "Domaine Albert de Conti pétillant naturel, Bergerac": "pétillant naturel fra Domaine Albert de Conti, Bergerac",
+  "Welcome Bubbles": "Velkomstbobler",
+  "Sit down": "Til bords",
+  "Spritzes &amp; cheer <em>while the kitchen finishes</em>": "Spritz &amp; julestemning <em>mens kjøkkenet gjør seg ferdig</em>",
+  "Dog walk": "Hundetur",
+  "Arrival &amp; welcome bubbles": "Ankomst &amp; velkomstbobler",
+  "The Day": "Dagen",
   "Šejla &amp; Miguel request the pleasure": "Šejla &amp; Miguel har gleden av å invitere",
   "Christmas <em>Day</em>": "Første <em>juledag</em>",
   "Friday, the twenty-fifth of December, 2026": "Fredag den tjuefemte desember 2026",
@@ -23,7 +32,8 @@ window.I18N_NO = {
   "a little something to go with the bubbles": "litt å knaske på til boblene",
   "To Begin": "Forrett",
   "Gin &amp; Beetroot-Cured Gravlax<span class=\"diet\" data-d=\"df\"></span>": "Gin- og rødbetegravet laks<span class=\"diet\" data-d=\"df\"></span>",
-  "cured with juniper &amp; coriander; Danish remoulade, pickled cucumber, rye crispbread": "gravet med einebær &amp; koriander; dansk remulade, syltet agurk og knekkebrød",
+  "cured with juniper &amp; coriander; Danish remoulade, Dijon mustard, pickled cucumber, rye crispbread": "gravet med einebær &amp; koriander; dansk remulade, dijonsennep, syltet agurk og knekkebrød",
+
   "Paired with Wachau Riesling: Hirtzberger, Federspiel &amp; Smaragd 2021 →": "Servert med Riesling fra Wachau: Hirtzberger, Federspiel &amp; Smaragd 2021 →",
   "The Main Event": "Hovedretten",
   "Beef Wellington": "Beef Wellington",
@@ -52,17 +62,21 @@ window.I18N_NO = {
   "From the Bar": "Fra baren",
   "★ The House Signature ★": "★ Husets signatur ★",
   "The Espresso Migueltini": "Espresso Migueltini",
-  "Miguel's most lauded creation, requested by name every year: moka espresso, bourbon, Frangelico and coffee liqueur, shaken to a silken crown": "Miguels mest berømte kreasjon, etterspurt ved navn hvert eneste år: espresso fra mokkakanne, bourbon, Frangelico og kaffelikør, ristet til en silkemyk krone",
+  "Miguel's most lauded creation, requested by name every year: moka espresso, bourbon, hazelnut and house coffee liqueur, shaken to a silken crown": "Miguels mest berømte kreasjon, etterspurt ved navn hvert eneste år: espresso fra mokkakanne, bourbon, hasselnøtt og husets kaffelikør, ristet til en silkemyk krone",
+
   "After dinner · by popular demand": "Etter middag · etter folkets ønske",
   "Miguel's most lauded creation, and the drink guests ask for by name. Some arrive already talking about it.": "Miguels mest berømte kreasjon, og drinken gjestene spør etter ved navn. Noen snakker om den allerede i døra.",
-  "Coffee is brewed in a moka pot the day before and chilled overnight, then shaken hard over ice with bourbon, Frangelico, coffee liqueur and the merest touch of honey. The ice is strained out and the drink dry-shaken with egg white until it gains a dense, silken crown, finished with three coffee beans.": "Kaffen brygges på mokkakanne dagen før og står kaldt over natten. Så ristes den hardt over is med bourbon, Frangelico, kaffelikør og en liten anelse honning. Så siles isen fra, og drinken ristes på nytt med eggehvite til den får en tett, silkemyk krone. Den pyntes med tre kaffebønner.",
+  "Moka-brewed espresso is shaken hard over ice with bourbon, hazelnut and house coffee liqueur, then given a dense, silken crown and finished with three coffee beans.": "Espresso fra mokkakanne ristes hardt over is med bourbon, hasselnøtt og husets kaffelikør, får en tett, silkemyk krone og pyntes med tre kaffebønner.",
+
   "dark roast": "mørkbrent kaffe",
   "toasted hazelnut": "ristet hasselnøtt",
   "bourbon vanilla": "bourbonvanilje",
   "velvet foam": "fløyelsmykt skum",
-  "Moka espresso · Bourbon · Frangelico · Coffee liqueur · Honey · Egg white": "Mokkaespresso · Bourbon · Frangelico · Kaffelikør · Honning · Eggehvite",
+  "Moka espresso · Bourbon · Frangelico · House coffee liqueur": "Mokkaespresso · Bourbon · Frangelico · Husets kaffelikør",
+
   "On arrival": "Ved ankomst",
-  "Our welcome drink. Fresh cranberries are simmered with sugar until they burst, then slowly strained through muslin into a jewel-red syrup. It's stirred with Aperol, topped with Prosecco and poured over ice with whole cranberries frozen inside.": "Velkomstdrinken vår. Ferske tranebær småkokes med sukker til de sprekker, og siles langsomt gjennom osteklut til en rubinrød sirup. Den røres sammen med Aperol, toppes med Prosecco og helles over isbiter med hele tranebær frosset inni.",
+  "Our afternoon aperitif. Fresh cranberries are simmered with sugar until they burst, then slowly strained through muslin into a jewel-red syrup. It's stirred with Aperol, topped with Prosecco and poured over ice with whole cranberries frozen inside.": "Ettermiddagsaperitiffen vår. Ferske tranebær småkokes med sukker til de sprekker, og siles langsomt gjennom osteklut til en rubinrød sirup. Den røres sammen med Aperol, toppes med Prosecco og helles over isbiter med hele tranebær frosset inni.",
+
   "bittersweet orange": "bittersøt appelsin",
   "tart cranberry": "syrlig tranebær",
   "rosemary": "rosmarin",
@@ -146,7 +160,7 @@ window.I18N_NO = {
    "style": "Pét-nat, tørr, lett musserende",
    "serve": "6–8 °C; åpne forsiktig over vasken, den kan være livlig",
    "age": "2 år",
-   "pairing": "Forslag: ved ankomst, til småbitene",
+   "pairing": "Velkomstbobler, kl. 11.30",
    "notes": [
     "grønt eple",
     "grapefrukt",
@@ -164,7 +178,7 @@ window.I18N_NO = {
    "grape": "Kommer",
    "style": "Musserende rosé",
    "serve": "6–8 °C, i hvitvinsglass",
-   "pairing": "Aperitiff: ved ankomst",
+   "pairing": "Aperitiff, sammen med spritzen",
    "notes": [
     "markjordbær",
     "granateple",
