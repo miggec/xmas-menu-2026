@@ -1,6 +1,12 @@
 // Norwegian (Bokmål) translations for index.html. Keys are the English HTML (whitespace collapsed).
 window.I18N_NO = {
  "ui": {
+  "Licor 43": "Licor 43",
+  "Lemon peel &amp; a dusting of cinnamon on top": "Sitronskall &amp; et dryss kanel på toppen",
+  "Condensed milk": "Kondensert melk",
+  "Moka espresso": "Mokkaespresso",
+  "Frothed milk": "Skummet melk",
+  "The build, top to bottom": "Lagene, fra toppen",
   "Before lunch": "Før lunsj",
   "Before We Sit Down": "Før vi setter oss",
   "Domaine Albert de Conti pétillant naturel, Bergerac": "pétillant naturel fra Domaine Albert de Conti, Bergerac",

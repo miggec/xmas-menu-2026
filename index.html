@@ -121,6 +121,14 @@
   .feature ul.notes{justify-content:flex-start}
   @media (max-width:640px){.feature ul.notes{justify-content:center}}
   .feature ul.notes li{border-color:rgba(216,196,154,.5);color:var(--paper)}
+  .build-title{font-family:Jost,sans-serif;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-top:14px}
+  .build{list-style:none;margin:8px auto 0;max-width:240px;border:1px solid var(--line);border-radius:4px 4px 10px 10px;overflow:hidden;text-align:left}
+  .build li{display:flex;align-items:center;gap:10px;padding:5px 10px;font-family:Jost,sans-serif;font-size:12px;color:var(--ink)}
+  .build li+li{border-top:1px solid var(--line)}
+  .build .sw{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15);flex:none}
+  .build .bn{flex:1}
+  .build .ml{color:var(--muted);font-variant-numeric:tabular-nums}
+  .build-note{font-style:italic;font-size:15px;color:var(--muted);margin-top:6px}
   .feature .ingredients{color:#cfc6b0;border-color:rgba(216,196,154,.3)}
   .star-frame{border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:5px;padding:30px 24px;background:#fffdf8;max-width:540px;margin:0 auto}
   .star-frame .stars{color:var(--gold);letter-spacing:.6em;font-size:14px;margin-bottom:10px}
@@ -438,6 +446,14 @@
       <p>A Tenerife favourite and a souvenir of the Canary Islands. It's built in layers in a tall glass: sweet condensed milk, a pour of vanilla-citrus Licor 43, hot espresso and frothed milk, finished with lemon peel and a dusting of cinnamon. Admire the stripes, then stir before drinking.</p>
       <ul class="notes"><li>caramel sweetness</li><li>vanilla</li><li>strong espresso</li><li>lemon &amp; cinnamon</li></ul>
       <div class="ingredients">Condensed milk · Licor 43 · Espresso · Milk · Lemon peel · Cinnamon</div>
+      <div class="build-title">The build, top to bottom</div>
+      <ol class="build">
+        <li><span class="sw" style="background:#f3ece0"></span><span class="bn">Frothed milk</span><span class="ml">70 ml</span></li>
+        <li><span class="sw" style="background:#3b2014"></span><span class="bn">Moka espresso</span><span class="ml">35 ml</span></li>
+        <li><span class="sw" style="background:#d9a441"></span><span class="bn">Licor 43</span><span class="ml">25 ml</span></li>
+        <li><span class="sw" style="background:#efe2c4"></span><span class="bn">Condensed milk</span><span class="ml">15 ml</span></li>
+      </ol>
+      <div class="build-note">Lemon peel &amp; a dusting of cinnamon on top</div>
     </article>
   </div>
 </section>
@@ -846,7 +862,7 @@ function detectLang(){
   return'en';
 }
 const norm=h=>h.replace(/\s+/g,' ').trim();
-const I18N_SEL='.tl-eyebrow, .tl-label, .star-frame h3, .star-frame > p, header .eyebrow, header h1, header > p, .dog-kicker, .dog-main, .dog-sub, nav a, .section-head .eyebrow, .section-head h2, .course .label, .dish h3, .dish p, .dish .by, .or, .pairing, .key, .feature-badge, .feature-text h3, .when, .lede, .feature-text > p, .ccard h3, .ccard > p, .notes li, .ingredients, .wine-intro, .filters button, .tradition p, footer';
+const I18N_SEL='.build-title, .build .bn, .build-note, .tl-eyebrow, .tl-label, .star-frame h3, .star-frame > p, header .eyebrow, header h1, header > p, .dog-kicker, .dog-main, .dog-sub, nav a, .section-head .eyebrow, .section-head h2, .course .label, .dish h3, .dish p, .dish .by, .or, .pairing, .key, .feature-badge, .feature-text h3, .when, .lede, .feature-text > p, .ccard h3, .ccard > p, .notes li, .ingredients, .wine-intro, .filters button, .tradition p, footer';
 const i18nEls=[...document.querySelectorAll(I18N_SEL)].filter(e=>!e.closest('#wineList'));
 i18nEls.forEach(e=>e._en=norm(e.innerHTML));
 const EN_TITLE=document.title;
