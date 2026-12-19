@@ -66,13 +66,13 @@ window.I18N_NO = {
 
   "After dinner · by popular demand": "Etter middag · etter folkets ønske",
   "Miguel's most lauded creation, and the drink guests ask for by name. Some arrive already talking about it.": "Miguels mest berømte kreasjon, og drinken gjestene spør etter ved navn. Noen snakker om den allerede i døra.",
-  "Moka-brewed espresso is shaken hard over ice with bourbon, hazelnut and house coffee liqueur, then dry-shaken with egg white to a dense, silken crown and finished with three coffee beans.": "Espresso fra mokkakanne ristes hardt over is med bourbon, hasselnøtt og husets kaffelikør, ristes så med eggehvite til en tett, silkemyk krone og pyntes med tre kaffebønner.",
+  "Moka-brewed espresso is shaken hard over ice with bourbon, hazelnut, house coffee liqueur and the merest touch of honey, then dry-shaken with egg white to a dense, silken crown and finished with three coffee beans.": "Espresso fra mokkakanne ristes hardt over is med bourbon, hasselnøtt, husets kaffelikør og en liten anelse honning, ristes så med eggehvite til en tett, silkemyk krone og pyntes med tre kaffebønner.",
 
   "dark roast": "mørkbrent kaffe",
   "toasted hazelnut": "ristet hasselnøtt",
   "bourbon vanilla": "bourbonvanilje",
   "velvet foam": "fløyelsmykt skum",
-  "Moka espresso · Bourbon · Frangelico · House coffee liqueur · Egg white": "Mokkaespresso · Bourbon · Frangelico · Husets kaffelikør · Eggehvite",
+  "Moka espresso · Bourbon · Frangelico · House coffee liqueur · Honey · Egg white": "Mokkaespresso · Bourbon · Frangelico · Husets kaffelikør · Honning · Eggehvite",
 
   "On arrival": "Ved ankomst",
   "Our afternoon aperitif. Fresh cranberries are simmered with sugar until they burst, then slowly strained through muslin into a jewel-red syrup. It's stirred with Aperol, topped with Prosecco and poured over ice with whole cranberries frozen inside.": "Ettermiddagsaperitiffen vår. Ferske tranebær småkokes med sukker til de sprekker, og siles langsomt gjennom osteklut til en rubinrød sirup. Den røres sammen med Aperol, toppes med Prosecco og helles over isbiter med hele tranebær frosset inni.",
