@@ -61,7 +61,7 @@ Cocktails: Festive Cranberry Spritz (arrival), Air Mail (Raising the Bar spec), 
 - [x] Nibbles: pepperkaker & Stilton + assorted nibbles
 - [x] Wine list received (13 wines; Lien removed; Tom adds an Albert de Conti pét-nat, a Catalan Carignan–Grenache, a Puglian sparkling rosé (aperitif) and a German Riesling (challenger vs the Wachau, with the gravlax) → 16; labels to follow). Gravlax → Hirtzberger Federspiel Zier + Smaragd Kollmitz 2021. Main course (beef and nut roast) → Corte Pavone Brunello 2018 + Riserva 2015 and Carvalhosa Campo Ardosa 2008. Cheese → Dopff Schoenenbourg 1996 + 2004, plus Tom's Catalan red (also for evening nibbles). Pét-nat suggested for arrival.
 - [x] Sit down 4pm (maybe 4:30); dog walk ~12 (changed 19 Dec from 3pm / 11:30)
-- [x] Welcome bubbles at 11:30 arrival: the Albert de Conti pét-nat. Spritzes at 15:00.
+- [x] Welcome bubbles at 11:30 arrival: the Albert de Conti pét-nat. Spritzes at 13:30, after the walk.
 - [x] No sweet mustard sauce with the gravlax: remoulade and plain Dijon (already bought) instead. Gravlax sliced in the morning, plated after the walk.
 - [x] Only two decanters: Smaragd decanted at 14:30, funnelled back into its bottle at 15:15, then Campo Ardosa into that decanter; Riserva 2015 in the other from 15:00.
 - [x] Migueltini espresso brewed on the 24th and chilled in a glass bottle.
