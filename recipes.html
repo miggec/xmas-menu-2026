@@ -64,7 +64,6 @@
 <header>
   <div class="eyebrow">Šejla &amp; Miguel · Christmas 2026</div>
   <h1>The <em>Recipes</em></h1>
-  <p>Everything we're making, boiled down to what matters</p>
 </header>
 <nav class="index" id="index"></nav>
 <main id="recipes"></main>
@@ -76,17 +75,17 @@ const RECIPES = [
 {
   id:"gravlax", course:"To begin", title:"Gin & Beetroot-Cured Gravlax",
   intro:"Salmon cured in a blitzed beetroot, gin and spice paste. Bright magenta edges, silky middle.",
-  meta:[["Serves","6 as a starter"],["Hands-on","20 min"],["Cure","48 h + rest"],["Start","Mon 21 Dec"]],
+  meta:[["Serves","8–10 as a starter"],["Hands-on","20 min"],["Cure","48 h + rest"],["Start","Mon 21 Dec"]],
   groups:[
-    {title:"The cure", note:"for our 700 g salmon (original 1 kg amounts in brackets)", items:[
-      ["700 g","Salmon, single piece, skin on","very fresh, pin-boned, even thickness, centre cut"],
-      ["280 g","Raw beetroot, peeled, 1 cm dice","(400 g)"],
-      ["235 g","Salt, any non-iodised","coarse is fine, it all gets blitzed (315 g)"],
-      ["105 g","White sugar","(140 g)"],
-      ["3 tsp","Black peppercorns, whole","(4 tsp)"],
-      ["3 tsp","Juniper berries, whole","(4 tsp)"],
-      ["3 tsp","Coriander seeds, whole","(4 tsp)"],
-      ["60 ml","Gin","(80 ml); optional, water works"],
+    {title:"The cure", items:[
+      ["1 kg","Salmon, single piece, skin on","very fresh, pin-boned, even thickness, centre cut"],
+      ["400 g","Raw beetroot, peeled, 1 cm dice",""],
+      ["315 g","Salt, non-iodised","any grain; it all gets blitzed"],
+      ["140 g","White sugar",""],
+      ["4 tsp","Black peppercorns, whole",""],
+      ["4 tsp","Juniper berries, whole",""],
+      ["4 tsp","Coriander seeds, whole",""],
+      ["80 ml","Gin",""],
     ]},
     {title:"To serve", items:[
       ["40 g","Capers, drained & patted dry","fried until crisp"],
@@ -109,10 +108,8 @@ const RECIPES = [
     ["15:30","<b>Cucumber ribbons:</b> peel lengthways with a potato peeler, toss with vinegar and salt, 10 min, drain, add dill. <b>Plate</b> the salmon scattered with capers and dill, with the remoulade, Dijon and crispbread."],
   ],
   tips:[
-    "Weigh the salt. The original says 1 cup of cooking salt (≈315 g); by volume, fine and coarse salt differ hugely, by weight they don't.",
-    "No iodised salt: it can turn the salmon brown.",
-    "Cure scaled ×0.75 rather than ×0.7: smaller pieces need proportionally a little more to stay covered.",
-    "Keeps 4–5 days once rinsed, so Wed → Fri is well within it.",
+    "Iodised salt can turn the salmon brown.",
+    "Keeps 4–5 days once rinsed.",
   ],
   src:{text:"Adapted from Nagi's Beetroot Cured Salmon, RecipeTin Eats", url:"https://www.recipetineats.com/beetroot-cured-salmon-gin-or-vodka/"}
 },
@@ -140,20 +137,21 @@ const RECIPES = [
   groups:[{title:"Ingredients", items:[
     ["1.5 kg","Sweet potatoes","skin on or peeled, 3–4 cm chunks"],
     ["4 tbsp","Garlic oil","see the garlic oil recipe"],
-    ["","Rosemary from the garden","a few sprigs, leaves stripped"],
+    ["","Rosemary from the garden","a few sprigs, leaves stripped; added near the end"],
     ["6 g","Salt",""],
     ["","Black pepper",""],
   ]}],
   steps:[
-    ["24 Dec","<b>Toss</b> everything in a disposable tray in a single layer."],
-    ["","<b>Roast</b> at 200 °C fan for 35–40 min, turning once, until soft with caramelised edges. Cool, cover, fridge."],
+    ["24 Dec","<b>Toss</b> the sweet potatoes with the garlic oil, salt and pepper in a disposable tray, in a single layer."],
+    ["","<b>Roast</b> at 200 °C fan for 35–40 min, turning once, until soft with caramelised edges."],
+    ["","<b>Rosemary</b> in for the last 10 min, so it crisps without burning. Cool, cover, fridge."],
     ["25 Dec, 16:30","<b>Below the potatoes at 220 °C</b> for 15–20 min to heat through."],
   ],
   tips:["Don't crowd the tray: steamed sweet potato goes soggy. Use two trays if needed."]
 },
 {
   id:"garlic-oil", course:"Sides", title:"Garlic Oil",
-  intro:"Miguel's recipe. The acid bath makes the garlic safe to keep in oil.",
+  intro:"The acid bath makes the garlic safe to keep in oil.",
   meta:[["Makes","500–750 ml"],["Hands-on","20 min"],["Time","8 days"],["Started","17 Dec"]],
   groups:[{title:"Ingredients", items:[
     ["450 ml","Warm water",""],
@@ -167,29 +165,31 @@ const RECIPES = [
     ["","<b>Infuse</b> in the oil for 7 days."],
     ["Day 8 (24 Dec)","<b>Strain</b> through double muslin into a clean bottle."],
   ],
-  tips:["Strained a day early this year (6 days in oil) so it's ready for the sweet potatoes."]
 },
 {
   id:"carrots", course:"Sides", title:"Roasted Carrots with Rose Harissa, Cumin & Honey",
-  intro:"Made dairy-free for Alex. No coriander or pomegranate.",
-  meta:[["Serves","6 (×1.5 the book)"],["Hands-on","10 min"],["Cook","12–14 min"],["When","25 Dec, 09:15"]],
+  intro:"Sweet, smoky and a little hot.",
+  meta:[["Serves","6"],["Hands-on","10 min"],["Cook","12–14 min"],["When","25 Dec, 09:15"]],
   groups:[{title:"Ingredients", items:[
     ["1.2 kg","Long baby carrots","or regular carrots in 10 × 1.5 cm batons; stems trimmed to 1–2 cm"],
     ["45 g","Rose harissa","about 3 tbsp; brands vary in heat, so taste"],
-    ["30 g","Dairy-free butter, melted","instead of butter"],
+    ["30 g","Dairy-free butter, melted",""],
     ["3 tsp","Cumin seeds",""],
     ["3 tsp","Honey",""],
     ["1½ tbsp","Olive oil",""],
     ["6 g","Salt",""],
     ["3 tsp","Lemon juice","to finish"],
+  ]},
+  {title:"Optional extras", note:"to scatter over", items:[
+    ["","Coriander leaves",""],
+    ["","Pomegranate seeds",""],
   ]}],
   steps:[
     ["09:15","<b>Oven to 230 °C fan.</b> Mix the cumin, honey, harissa, melted butter, oil and salt in a big bowl. Add the carrots and toss well."],
     ["","<b>Spread over two lined trays</b>: don't crowd them."],
     ["09:30","<b>Roast 12–14 min</b>, until browning but still with bite. Cool. Fine for up to 6 hours."],
-    ["16:45","<b>Warm</b> for the last 5 min with the sides, then toss with the lemon juice and serve."],
+    ["16:45","<b>Warm</b> for the last 5 min with the sides, then toss with the lemon juice (and any extras) and serve."],
   ],
-  src:{text:"Based on a cookbook recipe for roasted baby carrots with harissa and pomegranate"}
 },
 {
   id:"yorkshires", course:"Sides", title:"Yorkshire Puddings",
@@ -209,22 +209,23 @@ const RECIPES = [
     ["09:55","<b>Pour</b> into the hot oil, about ⅔ full, and straight back in. 20–25 min. <b>Don't open the door.</b> Cool on a rack."],
     ["16:44","<b>Re-crisp</b> on the top shelf, 5–6 min."],
   ],
-  tips:["Resting the batter overnight gives taller puddings.","The oil must be smoking hot when the batter goes in."]
+  tips:["The oil must be smoking hot when the batter goes in."]
 },
 {
   id:"shiitake", course:"Sides", title:"Shiitake with Tarragon, Lemon & Soy",
-  intro:"The house favourite. Cooked at the last minute.",
+  intro:"Cooked at the last minute.",
   meta:[["Serves","6"],["Hands-on","10 min"],["When","25 Dec, 16:45"]],
   groups:[{title:"Ingredients", items:[
     ["500 g","Shiitake","wiped, thickly sliced (prep on the 24th)"],
-    ["2 tbsp","Oil","or dairy-free butter, so Alex can have them"],
-    ["","Fresh tarragon","a good handful, leaves picked"],
+    ["30 g","Butter","or dairy-free butter"],
     ["½","Lemon","juice"],
-    ["1–2 tbsp","Soy sauce","to taste"],
+    ["1–2 tbsp","Soy sauce",""],
+    ["","Fresh tarragon","a good handful, leaves picked"],
   ]}],
   steps:[
-    ["16:45","<b>Hot pan, oil,</b> then the shiitake in one layer (two batches if needed). 4–5 min until golden; don't stir too much."],
-    ["","<b>Off the heat,</b> add the tarragon, a squeeze of lemon and the soy. Toss and serve."],
+    ["16:45","<b>Brown</b> the shiitake in the butter in a hot pan, in one layer (two batches if needed), 4–5 min."],
+    ["","<b>Squeeze in the lemon</b> while they fry, then a <b>splash of soy</b> for umami and colour."],
+    ["","<b>Off the heat,</b> finish with the tarragon."],
   ],
 },
 {
@@ -257,7 +258,7 @@ const RECIPES = [
     ["25 Dec, 11:00","<b>Whip</b> the cream with the sugar and vanilla to soft peaks. Loosen the cold porridge with a spoon, then <b>fold</b> in the cream."],
     ["","<b>Hide the almond</b>, chill. Serve cold with the berry sauce."],
   ],
-  tips:["Keep the two batches clearly labelled: the vegan one is Alex's.","Whoever finds the almond wins the marzipan pig, but only if they keep a poker face until everyone's finished."]
+  tips:["Keep the two batches clearly labelled: the vegan one is Alex's."]
 },
 {
   id:"spritz", course:"Aperitifs", title:"Festive Cranberry Spritz",
@@ -321,11 +322,10 @@ const RECIPES = [
     ["23 Dec","<b>Honey syrup:</b> stir equal parts honey and warm water until combined. Fridge."],
     ["To serve","<b>Shake</b> the rum, lime and honey syrup hard with ice. Strain into a chilled glass, top with sparkling wine."],
   ],
-  tips:["These are the classic proportions. If the Raising the Bar spec differs, go with the book."]
 },
 {
   id:"barraquito", course:"From the bar", title:"Barraquito",
-  intro:"Tenerife's layered coffee. Tested and approved in an ISO tasting glass.",
+  intro:"Tenerife's layered coffee, served in an ISO tasting glass.",
   meta:[["Per drink","~170 ml"],["Glass","ISO tasting glass"]],
   groups:[{title:"Bottom to top", items:[
     ["15 ml","Condensed milk",""],
