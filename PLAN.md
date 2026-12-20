@@ -78,6 +78,6 @@ Per 6 spritzes: 225ml syrup, 300ml Aperol, 600ml Prosecco (~1 bottle). Two round
 
 **Espresso Migueltini** per 6: 3 egg whites, 300ml espresso (1.5 × 6-cup moka), 225–300ml bourbon, 150ml Frangelico, 112ml coffee liqueur, ~6 tsp syrup/honey.
 
-## Beef gravy (onion-free)
+## Beef gravy (low-onion)
 
-Chef Billy Parisi's beef gravy, made Wed 23 and reheated at 16:40 on the day. Thickened with beurre manié (made Tue 22; the rest is kept for thickening it again on the day). Miguel can't digest onion fructans. These dissolve in water, not fat, so the shallot and garlic are fried in the oil and every piece is removed before the wine and stock go in. Use stock with no onion or garlic. Recipe on /recipes.html#beef-gravy.
+Chef Billy Parisi's beef gravy, made Wed 23 and reheated at 16:40 on the day. Thickened with beurre manié (made Tue 22; the rest is kept for thickening it again on the day). Miguel can't digest onion fructans. These dissolve in water, not fat, so the shallot and garlic are fried in the oil and lifted out before the wine and stock go in. The aim is to keep fructans low, not to remove every trace. Use stock with no onion or garlic. Recipe on /recipes.html#beef-gravy.
