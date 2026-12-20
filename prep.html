@@ -81,7 +81,7 @@
   </section>
 
   <section class="panel" id="day">
-    <div class="callout"><b>One oven.</b> Every side is roasted on the 24th, so the oven belongs to the Wellington on the day. Sides go back in to reheat and crisp while it rests. The harissa carrots are roasted first thing on the day, before the oven is needed for anything else. Hob dishes (shiitake, gravy) are cooked fresh. Built around a <b>4pm sit-down</b> and a dog walk at about 12. <b>If it ends up 4:30, add 30 minutes to everything from 14:15.</b> Only two decanters, so the Smaragd is decanted early and funnelled back into its bottle to free one up for the Campo Ardosa.</div>
+    <div class="callout"><b>One oven.</b> Every side is roasted on the 24th, so the oven belongs to the Wellington on the day. Sides go back in to reheat and crisp while it rests. The harissa carrots are roasted first thing on the day, before the oven is needed for anything else. The shiitake is cooked fresh; both gravies are made on the 23rd and reheated. Built around a <b>4pm sit-down</b> and a dog walk at about 12. <b>If it ends up 4:30, add 30 minutes to everything from 14:15.</b> Only two decanters, so the Smaragd is decanted early and funnelled back into its bottle to free one up for the Campo Ardosa.</div>
     <div class="callout"><b>Set the table</b> (crackers on plates) whenever there are spare hands: before or after the walk, alongside everything else.</div>
     <div class="group"><h2>Oven &amp; hob plan <small>Christmas Day</small></h2>
       <table class="oven" id="ovenPlan"></table>
@@ -102,7 +102,7 @@ const SHOP = [
     ["Lemons","4","shiitake, gravlax, harissa carrots, garnish"],
     ["Limes","8","Air Mail (fresh juice)"],
     ["Garlic","3 bulbs","2 bulbs (50–60 g) for garlic oil + extra for cooking","Buy NOW: garlic oil needs 8 days"],
-    ["Onions","3","gravies"],
+    ["Onions","3","veg gravy"],
     ["Fresh cranberries","600 g","450 g syrup + ~150 g ice cubes","Ordered, arriving Mon 21"],
     ["Oranges","2","spritz garnish"],
     ["Rosemary","from the garden","sweet potatoes, spritz garnish"],
@@ -110,6 +110,9 @@ const SHOP = [
     ["Fresh dill","3 packs","gravlax: cure + garnish"],
     ["Cucumber","1","gravlax: cucumber ribbons"],
     ["Fresh thyme","1 pack","gravies"],
+    ["Shallot","1 small","beef gravy (flavours the oil, then discarded)"],
+    ["Celery","1 rib","beef gravy"],
+    ["Fresh parsley","1 small pack","beef gravy"],
   ]},
   {g:"Fish counter", items:[
     ["Salmon fillet, skin on, centre cut (sushi grade or previously frozen)","700 g","gravlax","Arrives Mon 21 with the shopping"],
@@ -125,6 +128,7 @@ const SHOP = [
     ["Eggs","6","Migueltinis (½ white each, 2 rounds)"],
     ["Eggs, extra", "4 (10 in total)", "Yorkshire puddings"],
     ["Oat drink, unsweetened, extra", "300 ml", "Yorkshire puddings (keeps them dairy-free)"],
+    ["Unsalted butter","250 g","beurre manié (115 g), beef gravy (45 g), shiitake (30 g)"],
   ]},
   {g:"Pantry", items:[
     ["Pepperkaker (Norwegian/Swedish ginger thins)","2 boxes","snacks with the spritz","Check for a dairy-free brand so Alex can have them plain or with a DF topping"],
@@ -139,7 +143,7 @@ const SHOP = [
     ["Soy sauce","1 bottle","shiitake, veg gravy depth"],
     ["Olive oil / rapeseed oil","1.5 L","500–750 ml for garlic oil + roasting"],
     ["Citric acid (granular)","18 g / 1 level tbsp","garlic oil acid bath"],
-    ["Beef stock (good quality / fresh)","1 L","beef gravy"],
+    ["Beef stock (good quality / fresh)","1.5 L","beef gravy","Check: no onion or garlic in it"],
     ["Vegetable stock","1 L","veg gravy"],
     ["Marmite / miso","1","veg gravy depth"],
     ["Coarse sea salt","1 kg","gravlax cure (315 g) + roasting"],
@@ -157,7 +161,7 @@ const SHOP = [
     ["K-Salat Danish remoulade","1 tub","gravlax (dairy-free)"],
     ["Rose harissa","1 jar (45 g needed)","harissa carrots"],
     ["Cumin seeds","1 jar","harissa carrots"],
-    ["Plain flour", "1 bag (200 g needed)", "Yorkshire puddings"],
+    ["Plain flour", "1 bag (260 g needed)", "Yorkshires (200 g), beurre manié (60 g)"],
     ["Sunflower or vegetable oil", "small bottle", "Yorkshire puddings: smoking-hot fat"],
     ["Capers","1 jar (40 g drained)","gravlax: fried until crisp"],
   ]},
@@ -213,13 +217,14 @@ const TODO = [
     ["Gravlax curing: leave it flat; don't turn it or weigh it down","gravlax","gravlax"],
     ["Check the delivery; top up any missing veg or herbs"],
     ["Keep freezing ice cubes → bag them up"],
+    ["Make the beurre manié (115 g soft butter + 60 g plain flour), roll into a log, fridge","","beurre-manie"],
   ]},
   {d:"2026-12-23", t:"Wed 23", items:[
     ["Gravlax: rinse off the cure, pat dry, airtight container, back in the fridge","gravlax","gravlax"],
     ["Make red berry sauce (both riskrems)","","riskrem"],
     ["Make honey syrup for Air Mails (honey and warm water), fridge","","air-mail"],
     null,
-    ["Make beef gravy + veg gravy (reheat on the day)"],
+    ["Make beef gravy + veg gravy (reheat on the day). Beef gravy: shallot and garlic only flavour the oil, then come out before any liquid","","beef-gravy"],
     ["Chill Riesling, whites + Prosecco as fridge allows"],
     ["Ice cubes: target 60–80 done, bagged in the freezer"],
     ["Stand the Viña Ardanza 2000 upright for tomorrow night, so the sediment settles"],
@@ -272,7 +277,7 @@ const OVEN = [
   ["16:00","🍽 Sit down: gravlax with the Wachau Rieslings and Tom's German Riesling. The Smaragd has had about 90 minutes of air. No oven or hob work for this course."],
   ["16:30","Wellington out to REST for 20 minutes. Oven up to 220 °C for the sides."],
   ["16:30","All sides in to reheat and crisp (about 20 min): potatoes on the top shelf, sweet potatoes below. Carrots go in for the last 5 minutes just to take the chill off.","hot","potatoes sweet-potatoes"],
-  ["16:40","Hob: reheat both gravies. Rosie: Brussels sprouts (her method; agree hob or oven space with her)."],
+  ["16:40","Hob: reheat both gravies over low heat. Beef gravy: pour in the Wellington resting juices; if thin, whisk in a little beurre manié and simmer 5 min. Rosie: Brussels sprouts (her method; agree hob or oven space with her).","","beef-gravy"],
   ["16:44","Yorkshires onto a tray, top shelf, 5–6 min to re-crisp (puff side up).","","yorkshires"],
   ["16:45","Toss the carrots with 3 tsp lemon juice. Hob: brown the shiitake in butter (or dairy-free), squeeze in lemon while frying, then a splash of soy; tarragon off the heat.","","carrots shiitake"],
   ["16:50","Carve the Wellington and serve the main. Pour the Brunellos and the Campo Ardosa."],
@@ -284,7 +289,7 @@ const KEY="xmas-prep-v1";
 const state=JSON.parse(localStorage.getItem(KEY)||"{}");
 const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
-const REC={gravlax:"Gravlax",potatoes:"Roast potatoes","sweet-potatoes":"Sweet potatoes","garlic-oil":"Garlic oil",carrots:"Harissa carrots",yorkshires:"Yorkshires",shiitake:"Shiitake",riskrem:"Riskrem",spritz:"Spritz",migueltini:"Migueltini","air-mail":"Air Mail"};
+const REC={gravlax:"Gravlax",potatoes:"Roast potatoes","sweet-potatoes":"Sweet potatoes","garlic-oil":"Garlic oil",carrots:"Harissa carrots",yorkshires:"Yorkshires",shiitake:"Shiitake",riskrem:"Riskrem",spritz:"Spritz",migueltini:"Migueltini","air-mail":"Air Mail","beef-gravy":"Beef gravy","beurre-manie":"Beurre manié"};
 const recLinks=ids=>ids?`<span class="rec">${ids.split(" ").map(i=>`<a href="recipes.html#${i}">${REC[i]} recipe →</a>`).join("")}</span>`:"";
 
 function item(id,name,qty,forTxt,note,cls="",rec=""){

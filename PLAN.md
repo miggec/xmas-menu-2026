@@ -77,3 +77,7 @@ Cocktails: Festive Cranberry Spritz (arrival), Air Mail (Raising the Bar spec), 
 Per 6 spritzes: 225ml syrup, 300ml Aperol, 600ml Prosecco (~1 bottle). Two rounds: ~600ml Aperol (1 bottle 70cl), 2 bottles Prosecco.
 
 **Espresso Migueltini** per 6: 3 egg whites, 300ml espresso (1.5 × 6-cup moka), 225–300ml bourbon, 150ml Frangelico, 112ml coffee liqueur, ~6 tsp syrup/honey.
+
+## Beef gravy (onion-free)
+
+Chef Billy Parisi's beef gravy, made Wed 23 and reheated at 16:40 on the day. Thickened with beurre manié (made Tue 22; the rest is kept for thickening it again on the day). Miguel can't digest onion fructans. These dissolve in water, not fat, so the shallot and garlic are fried in the oil and every piece is removed before the wine and stock go in. Use stock with no onion or garlic. Recipe on /recipes.html#beef-gravy.
