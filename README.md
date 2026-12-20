@@ -19,3 +19,7 @@ The guest menu is in English and Norwegian (Bokmål). Translations live in `i18n
 3. the browser's language list, in the user's own order (whichever of Norwegian or English comes first);
 4. a Norwegian time zone (Europe/Oslo) if neither language is listed;
 5. otherwise English.
+
+## Recipes
+
+`recipes.html` holds every recipe for the day (not linked from the menu; `noindex`). The prep page's to-do and "The Day" rows link straight to the relevant recipe.

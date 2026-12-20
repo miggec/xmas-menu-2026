@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Recipes · Christmas 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#f6f1e7;--ink:#1f2a24;--muted:#6b6a5f;--green:#1d3a2f;--gold:#a9874a;--red:#7a1f24;--line:#d9cfbb;--card:#fffdf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .sans{font-family:Jost,system-ui,sans-serif}
+  header{background:radial-gradient(ellipse at 50% 0%,#24493a 0%,var(--green) 70%);color:var(--paper);text-align:center;padding:56px 24px 44px}
+  header .eyebrow{font-family:Jost,sans-serif;letter-spacing:.35em;text-transform:uppercase;font-size:11px;color:#d8c49a}
+  header h1{font-weight:400;font-size:clamp(40px,7vw,64px);line-height:1.05;margin-top:10px}
+  header h1 em{color:#d8c49a}
+  header p{font-style:italic;opacity:.8;margin-top:6px}
+  .index{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:18px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(246,241,231,.95);backdrop-filter:blur(6px);z-index:5}
+  .index a{font-family:Jost,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:5px 12px;white-space:nowrap}
+  .index a:hover{color:var(--paper);background:var(--green);border-color:var(--green)}
+  @media (max-width:700px){.index{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.index::-webkit-scrollbar{display:none}}
+  main{max-width:860px;margin:0 auto;padding:36px 18px 80px}
+  .recipe{background:var(--card);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:4px;padding:34px clamp(20px,5vw,48px) 30px;margin:0 0 44px;scroll-margin-top:70px}
+  .r-course{font-family:Jost,sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);text-align:center}
+  .recipe h2{font-weight:500;font-size:clamp(30px,5vw,40px);line-height:1.1;text-align:center;margin-top:6px}
+  .r-intro{text-align:center;font-style:italic;color:var(--muted);max-width:560px;margin:8px auto 0}
+  .meta{display:flex;flex-wrap:wrap;justify-content:center;margin:20px 0 26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .meta div{padding:10px 16px;text-align:center;position:relative}
+  .meta div+div:before{content:"";position:absolute;left:0;top:25%;bottom:25%;border-left:1px solid var(--line)}
+  .meta dt{font-family:Jost,sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .meta dd{font-size:18px;color:var(--green)}
+  .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:34px}
+  @media (max-width:700px){.cols{grid-template-columns:1fr;gap:20px}}
+  h3{font-family:Jost,sans-serif;font-weight:500;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+  h3 small{color:var(--muted);letter-spacing:.08em;text-transform:none;font-weight:400;font-size:11px}
+  .ing{list-style:none;margin-bottom:20px}
+  .ing li{display:flex;gap:12px;padding:5px 0;border-bottom:1px dotted var(--line);font-size:18px;line-height:1.3}
+  .ing .q{flex:0 0 58px;font-family:Jost,sans-serif;font-size:13px;color:var(--green);padding-top:2px}
+  .ing .n small{display:block;font-style:italic;color:var(--muted);font-size:15px}
+  ol.steps{list-style:none;counter-reset:s}
+  ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 40px}
+  ol.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border:1px solid var(--gold);border-radius:50%;font-family:Jost,sans-serif;font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--gold)}
+  ol.steps b{font-weight:600;color:var(--green)}
+  .when{font-family:Jost,sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:1px}
+  .tips{margin-top:18px;background:#f3ece0;border-left:3px solid var(--gold);padding:14px 18px}
+  .tips ul{list-style:none}
+  .tips li{padding:3px 0 3px 18px;position:relative;font-size:17px}
+  .tips li:before{content:"✦";position:absolute;left:0;color:var(--gold);font-size:11px;top:7px}
+  .src{font-family:Jost,sans-serif;font-size:11px;color:var(--muted);text-align:center;margin-top:20px}
+  .src a{color:var(--muted)}
+  footer{text-align:center;font-family:Jost,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding:0 0 48px}
+  footer a{color:var(--gold)}
+  @media print{header,.index,footer{display:none}.recipe{break-inside:avoid;outline:none;border:none;padding:0}body{font-size:15px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Šejla &amp; Miguel · Christmas 2026</div>
+  <h1>The <em>Recipes</em></h1>
+  <p>Everything we're making, boiled down to what matters</p>
+</header>
+<nav class="index" id="index"></nav>
+<main id="recipes"></main>
+<footer><a href="./">← The menu</a> &nbsp;·&nbsp; <a href="prep.html">The prep list</a></footer>
+
+<script>
+/* Each recipe: id, course, title, intro, meta [[label,value]], groups [{title,note,items:[[qty,name,hint]]}], steps [[when,html]], tips [], src {text,url} */
+const RECIPES = [
+{
+  id:"gravlax", course:"To begin", title:"Gin & Beetroot-Cured Gravlax",
+  intro:"Salmon cured in a blitzed beetroot, gin and spice paste. Bright magenta edges, silky middle.",
+  meta:[["Serves","6 as a starter"],["Hands-on","20 min"],["Cure","48 h + rest"],["Start","Mon 21 Dec"]],
+  groups:[
+    {title:"The cure", note:"for our 700 g salmon (original 1 kg amounts in brackets)", items:[
+      ["700 g","Salmon, single piece, skin on","very fresh, pin-boned, even thickness, centre cut"],
+      ["280 g","Raw beetroot, peeled, 1 cm dice","(400 g)"],
+      ["235 g","Salt, any non-iodised","coarse is fine, it all gets blitzed (315 g)"],
+      ["105 g","White sugar","(140 g)"],
+      ["3 tsp","Black peppercorns, whole","(4 tsp)"],
+      ["3 tsp","Juniper berries, whole","(4 tsp)"],
+      ["3 tsp","Coriander seeds, whole","(4 tsp)"],
+      ["60 ml","Gin","(80 ml); optional, water works"],
+    ]},
+    {title:"To serve", items:[
+      ["40 g","Capers, drained & patted dry","fried until crisp"],
+      ["60 ml","Vegetable oil","for frying the capers"],
+      ["","Danish remoulade (K-Salat)",""],
+      ["","Dijon mustard",""],
+      ["1","Cucumber, as ribbons","+ 1 tbsp white wine vinegar, 1 g salt, a little dill"],
+      ["","Rye crispbread",""],
+      ["","Dill sprigs & lemon",""],
+    ]},
+  ],
+  steps:[
+    ["Mon 21, when the salmon arrives","<b>Blitz the cure.</b> Beetroot, salt, sugar, spices and gin in a food processor until smooth like a smoothie, about 15 sec."],
+    ["","<b>Line a snug container</b> with two sheets of cling film in a cross, long enough to wrap the fish. The salmon should lie flat, not touching the base."],
+    ["","<b>Salmon in, flesh side down</b> on the paste. Press lightly so the flesh is fully in contact. Wrap tightly, lid on."],
+    ["Mon 21 → Wed 23","<b>Fridge for 48 hours.</b> Don't turn it, don't weigh it down."],
+    ["Wed 23","<b>Rinse</b> off the cure, pat dry, airtight container, back in the fridge. The salt evens out and it firms up for slicing."],
+    ["25 Dec, 10:00","<b>Slice thinly</b> down to the skin, then angle the knife almost flat and cut each slice away from it. Layer between baking paper, fridge."],
+    ["15:20","<b>Crispy capers:</b> heat the oil in a small pan to 190 °C (a caper should sizzle hard). Fry 30–60 sec until crisp, drain on kitchen paper."],
+    ["15:30","<b>Cucumber ribbons:</b> peel lengthways with a potato peeler, toss with vinegar and salt, 10 min, drain, add dill. <b>Plate</b> the salmon scattered with capers and dill, with the remoulade, Dijon and crispbread."],
+  ],
+  tips:[
+    "Weigh the salt. The original says 1 cup of cooking salt (≈315 g); by volume, fine and coarse salt differ hugely, by weight they don't.",
+    "No iodised salt: it can turn the salmon brown.",
+    "Cure scaled ×0.75 rather than ×0.7: smaller pieces need proportionally a little more to stay covered.",
+    "Keeps 4–5 days once rinsed, so Wed → Fri is well within it.",
+  ],
+  src:{text:"Adapted from Nagi's Beetroot Cured Salmon, RecipeTin Eats", url:"https://www.recipetineats.com/beetroot-cured-salmon-gin-or-vodka/"}
+},
+{
+  id:"potatoes", course:"Sides", title:"Roast Potatoes",
+  intro:"Par-boiled, roughed up, roasted most of the way on Christmas Eve, finished crisp on the day.",
+  meta:[["Serves","6"],["Hands-on","30 min"],["Cook","60 min + 20 min"],["Start","24 Dec"]],
+  groups:[{title:"Ingredients", items:[
+    ["2.5 kg","Floury potatoes","Maris Piper or King Edward, peeled, halved or quartered"],
+    ["15 g","Salt","for the cooking water"],
+    ["100 ml","Oil","olive or rapeseed (an oil tray keeps them vegetarian)"],
+  ]}],
+  steps:[
+    ["24 Dec","<b>Par-boil</b> in salted water for 8–10 min, until the edges are soft but the middle still resists."],
+    ["","<b>Drain and steam-dry</b> 5 min, then shake in the pan to rough up the edges."],
+    ["","<b>Roast</b> in a tray of hot oil at 200 °C fan, about 45–50 min, turning once, until about 80% done and lightly golden. Cool, cover, fridge."],
+    ["25 Dec, 16:30","<b>Top shelf at 220 °C</b> for about 20 min while the Wellington rests, until properly crisp."],
+  ],
+  tips:["Fluffy, roughed-up edges are what go crunchy: don't skip the shake."]
+},
+{
+  id:"sweet-potatoes", course:"Sides", title:"Sweet Potatoes, Garlic Oil & Garden Rosemary",
+  intro:"Roasted in our own garlic oil on Christmas Eve, warmed through on the day.",
+  meta:[["Serves","6"],["Hands-on","15 min"],["Cook","35–40 min + 15 min"],["Start","24 Dec"]],
+  groups:[{title:"Ingredients", items:[
+    ["1.5 kg","Sweet potatoes","skin on or peeled, 3–4 cm chunks"],
+    ["4 tbsp","Garlic oil","see the garlic oil recipe"],
+    ["","Rosemary from the garden","a few sprigs, leaves stripped"],
+    ["6 g","Salt",""],
+    ["","Black pepper",""],
+  ]}],
+  steps:[
+    ["24 Dec","<b>Toss</b> everything in a disposable tray in a single layer."],
+    ["","<b>Roast</b> at 200 °C fan for 35–40 min, turning once, until soft with caramelised edges. Cool, cover, fridge."],
+    ["25 Dec, 16:30","<b>Below the potatoes at 220 °C</b> for 15–20 min to heat through."],
+  ],
+  tips:["Don't crowd the tray: steamed sweet potato goes soggy. Use two trays if needed."]
+},
+{
+  id:"garlic-oil", course:"Sides", title:"Garlic Oil",
+  intro:"Miguel's recipe. The acid bath makes the garlic safe to keep in oil.",
+  meta:[["Makes","500–750 ml"],["Hands-on","20 min"],["Time","8 days"],["Started","17 Dec"]],
+  groups:[{title:"Ingredients", items:[
+    ["450 ml","Warm water",""],
+    ["18 g","Citric acid, granular","about 1 level tbsp"],
+    ["50–60 g","Garlic","2 bulbs, peeled, chopped no bigger than ¼ inch"],
+    ["500–750 ml","Oil","olive or rapeseed"],
+  ]}],
+  steps:[
+    ["Day 1 (17 Dec)","<b>Acid bath:</b> dissolve the citric acid in the warm water. Add the garlic, stir, cover, leave at least 24 h."],
+    ["Day 2 (18 Dec)","<b>Drain</b> in a colander, rinse, pat dry gently."],
+    ["","<b>Infuse</b> in the oil for 7 days."],
+    ["Day 8 (24 Dec)","<b>Strain</b> through double muslin into a clean bottle."],
+  ],
+  tips:["Strained a day early this year (6 days in oil) so it's ready for the sweet potatoes."]
+},
+{
+  id:"carrots", course:"Sides", title:"Roasted Carrots with Rose Harissa, Cumin & Honey",
+  intro:"Made dairy-free for Alex. No coriander or pomegranate.",
+  meta:[["Serves","6 (×1.5 the book)"],["Hands-on","10 min"],["Cook","12–14 min"],["When","25 Dec, 09:15"]],
+  groups:[{title:"Ingredients", items:[
+    ["1.2 kg","Long baby carrots","or regular carrots in 10 × 1.5 cm batons; stems trimmed to 1–2 cm"],
+    ["45 g","Rose harissa","about 3 tbsp; brands vary in heat, so taste"],
+    ["30 g","Dairy-free butter, melted","instead of butter"],
+    ["3 tsp","Cumin seeds",""],
+    ["3 tsp","Honey",""],
+    ["1½ tbsp","Olive oil",""],
+    ["6 g","Salt",""],
+    ["3 tsp","Lemon juice","to finish"],
+  ]}],
+  steps:[
+    ["09:15","<b>Oven to 230 °C fan.</b> Mix the cumin, honey, harissa, melted butter, oil and salt in a big bowl. Add the carrots and toss well."],
+    ["","<b>Spread over two lined trays</b>: don't crowd them."],
+    ["09:30","<b>Roast 12–14 min</b>, until browning but still with bite. Cool. Fine for up to 6 hours."],
+    ["16:45","<b>Warm</b> for the last 5 min with the sides, then toss with the lemon juice and serve."],
+  ],
+  src:{text:"Based on a cookbook recipe for roasted baby carrots with harissa and pomegranate"}
+},
+{
+  id:"yorkshires", course:"Sides", title:"Yorkshire Puddings",
+  intro:"Dairy-free with oat drink and oil, so everyone can have them.",
+  meta:[["Makes","12"],["Hands-on","10 min"],["Bake","20–25 min"],["Start","24 Dec"]],
+  groups:[{title:"Ingredients", items:[
+    ["4","Eggs",""],
+    ["200 g","Plain flour",""],
+    ["2 g","Salt","a good pinch"],
+    ["250 ml","Unsweetened oat drink",""],
+    ["50 ml","Water",""],
+    ["12 tsp","Sunflower or vegetable oil","1 tsp per hole"],
+  ]}],
+  steps:[
+    ["24 Dec","<b>Batter:</b> whisk the eggs, flour and salt, then whisk in the oat drink and water until smooth. Cover, fridge overnight."],
+    ["25 Dec, 09:45","<b>Oven 220 °C fan.</b> 1 tsp oil in each hole of a 12-hole tin; heat 10 min until smoking. Whisk the batter again."],
+    ["09:55","<b>Pour</b> into the hot oil, about ⅔ full, and straight back in. 20–25 min. <b>Don't open the door.</b> Cool on a rack."],
+    ["16:44","<b>Re-crisp</b> on the top shelf, 5–6 min."],
+  ],
+  tips:["Resting the batter overnight gives taller puddings.","The oil must be smoking hot when the batter goes in."]
+},
+{
+  id:"shiitake", course:"Sides", title:"Shiitake with Tarragon, Lemon & Soy",
+  intro:"The house favourite. Cooked at the last minute.",
+  meta:[["Serves","6"],["Hands-on","10 min"],["When","25 Dec, 16:45"]],
+  groups:[{title:"Ingredients", items:[
+    ["500 g","Shiitake","wiped, thickly sliced (prep on the 24th)"],
+    ["2 tbsp","Oil","or dairy-free butter, so Alex can have them"],
+    ["","Fresh tarragon","a good handful, leaves picked"],
+    ["½","Lemon","juice"],
+    ["1–2 tbsp","Soy sauce","to taste"],
+  ]}],
+  steps:[
+    ["16:45","<b>Hot pan, oil,</b> then the shiitake in one layer (two batches if needed). 4–5 min until golden; don't stir too much."],
+    ["","<b>Off the heat,</b> add the tarragon, a squeeze of lemon and the soy. Toss and serve."],
+  ],
+},
+{
+  id:"riskrem", course:"To finish", title:"Riskrem & Red Berry Sauce",
+  intro:"Norwegian rice cream, made twice: regular, and a vegan, dairy-free one. One whole almond hides in the bowl.",
+  meta:[["Serves","6–8 each"],["Hands-on","30 min"],["Cook","45 min"],["Start","23–24 Dec"]],
+  groups:[
+    {title:"Rice porridge", note:"per batch", items:[
+      ["200 g","Pudding rice",""],
+      ["200 ml","Water",""],
+      ["1 L","Whole milk","vegan batch: oat drink (barista or full fat)"],
+      ["2 g","Salt",""],
+    ]},
+    {title:"Riskrem", note:"per batch", items:[
+      ["500 ml","Whipping / double cream","vegan batch: plant whipping cream (Oatly whippable)"],
+      ["30 g","Caster sugar",""],
+      ["","Vanilla","seeds of 1 pod or 1 tsp paste"],
+      ["1","Whole blanched almond","THE almond (+ a few chopped, optional)"],
+    ]},
+    {title:"Red berry sauce", items:[
+      ["500 g","Frozen red berries / raspberries",""],
+      ["80 g","Caster sugar","to taste"],
+      ["200 ml","Water",""],
+      ["15 g","Cornflour","mixed with 3 tbsp cold water"],
+    ]},
+  ],
+  steps:[
+    ["23 Dec","<b>Berry sauce:</b> simmer the berries, sugar and water 5 min. Stir in the cornflour mix, bubble 1 min until glossy. Sieve if you like it smooth. Cool, fridge."],
+    ["24 Dec","<b>Porridge (each batch):</b> boil the rice in the water 5 min. Add the milk (or oat drink) and salt; simmer very low about 45 min, stirring often, until thick and creamy. Oat drink catches easily: stir more. Cool, fridge overnight."],
+    ["25 Dec, 11:00","<b>Whip</b> the cream with the sugar and vanilla to soft peaks. Loosen the cold porridge with a spoon, then <b>fold</b> in the cream."],
+    ["","<b>Hide the almond</b>, chill. Serve cold with the berry sauce."],
+  ],
+  tips:["Keep the two batches clearly labelled: the vegan one is Alex's.","Whoever finds the almond wins the marzipan pig, but only if they keep a poker face until everyone's finished."]
+},
+{
+  id:"spritz", course:"Aperitifs", title:"Festive Cranberry Spritz",
+  intro:"House cranberry syrup, Aperol and Prosecco over cranberry ice.",
+  meta:[["Syrup makes","~11 spritzes"],["Hands-on","30 min"],["Start","Mon 21 Dec"]],
+  groups:[
+    {title:"Cranberry syrup", items:[
+      ["450 g","Fresh cranberries",""],
+      ["300 g","Caster sugar",""],
+      ["250 ml","Water",""],
+    ]},
+    {title:"Cranberry ice", items:[
+      ["150 g","Fresh cranberries","1–3 per cube"],
+      ["","Boiled, cooled water","for clearer cubes"],
+    ]},
+    {title:"Per drink", items:[
+      ["37.5 ml","Cranberry syrup",""],
+      ["50 ml","Aperol",""],
+      ["100 ml","Prosecco",""],
+      ["","Cranberry ice, rosemary sprig",""],
+    ]},
+  ],
+  steps:[
+    ["Mon 21","<b>Syrup:</b> simmer the cranberries, sugar and water until the berries burst, about 10 min. Strain slowly through triple muslin (~30 min), bottle, fridge."],
+    ["Mon 21 → Wed 23","<b>Ice:</b> half-fill the trays, freeze, add the berries, top up, freeze. Bag them as they set. Aim for 60–80."],
+    ["To serve","<b>Wine glass</b> of cranberry ice. Syrup and Aperol, stir, top with Prosecco. Rosemary sprig."],
+  ],
+  tips:["One batch of syrup is about 11 drinks. Two rounds for six needs a second batch."]
+},
+{
+  id:"migueltini", course:"The house signature", title:"The Espresso Migueltini",
+  intro:"Moka espresso, bourbon, hazelnut, house coffee liqueur, a touch of honey, an egg-white crown.",
+  meta:[["Per drink",""],["Glass","Small coupe"],["Espresso","Brewed 24 Dec, chilled"]],
+  groups:[{title:"Per drink", note:"×6 for a round", items:[
+    ["50 ml","Moka espresso, chilled","~300 ml per round of six"],
+    ["40–50 ml","Bourbon",""],
+    ["25 ml","Frangelico",""],
+    ["20 ml","House coffee liqueur",""],
+    ["1 tsp","Honey","or honey syrup"],
+    ["½","Egg white",""],
+    ["3","Coffee beans","to finish"],
+  ]}],
+  steps:[
+    ["24 Dec","<b>Brew</b> the espresso in the moka pot, cool, glass bottle, fridge."],
+    ["To serve","<b>Shake hard over ice</b> with the bourbon, Frangelico, coffee liqueur and honey."],
+    ["","<b>Strain out the ice</b>, add the egg white and <b>dry-shake</b> hard until thick and silky."],
+    ["","<b>Pour</b> into a chilled coupe. Three coffee beans on the foam."],
+  ],
+},
+{
+  id:"air-mail", course:"From the bar", title:"Air Mail",
+  intro:"Aged rum, lime and honey, topped with sparkling wine. A daiquiri sent first class.",
+  meta:[["Per drink",""],["Glass","Flute or coupe"]],
+  groups:[{title:"Per drink", items:[
+    ["30 ml","Aged / golden rum",""],
+    ["15 ml","Fresh lime juice",""],
+    ["15 ml","Honey syrup","honey and warm water, 1:1"],
+    ["~60 ml","Sparkling wine","to top"],
+  ]}],
+  steps:[
+    ["23 Dec","<b>Honey syrup:</b> stir equal parts honey and warm water until combined. Fridge."],
+    ["To serve","<b>Shake</b> the rum, lime and honey syrup hard with ice. Strain into a chilled glass, top with sparkling wine."],
+  ],
+  tips:["These are the classic proportions. If the Raising the Bar spec differs, go with the book."]
+},
+{
+  id:"barraquito", course:"From the bar", title:"Barraquito",
+  intro:"Tenerife's layered coffee. Tested and approved in an ISO tasting glass.",
+  meta:[["Per drink","~170 ml"],["Glass","ISO tasting glass"]],
+  groups:[{title:"Bottom to top", items:[
+    ["15 ml","Condensed milk",""],
+    ["25 ml","Licor 43",""],
+    ["50 ml","Moka espresso, hot",""],
+    ["80 ml","Milk, hot & frothed",""],
+    ["","Lemon peel & cinnamon","to finish"],
+  ]}],
+  steps:[
+    ["","<b>Condensed milk</b> into the bottom of the glass."],
+    ["","<b>Licor 43</b> slowly over the back of a spoon."],
+    ["","<b>Froth the milk:</b> warm it, then shake hard in a lidded jar for 20–30 sec. Let it settle 30 sec."],
+    ["","<b>Espresso</b> very slowly over the back of the spoon, held just above the Licor."],
+    ["","<b>Milk</b> over the spoon, then the foam on top. Twist the lemon peel over it, dust with cinnamon. Admire, then stir."],
+  ],
+  tips:["The slower the pour, the sharper the stripes. Hot coffee and milk help the layers separate."]
+},
+];
+
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const SHORT={gravlax:"Gravlax",potatoes:"Roast potatoes","sweet-potatoes":"Sweet potatoes","garlic-oil":"Garlic oil",carrots:"Carrots",yorkshires:"Yorkshires",shiitake:"Shiitake",riskrem:"Riskrem",spritz:"Spritz",migueltini:"Migueltini","air-mail":"Air Mail",barraquito:"Barraquito"};
+document.getElementById('index').innerHTML=RECIPES.map(r=>`<a href="#${r.id}">${esc(SHORT[r.id]||r.title)}</a>`).join("");
+document.getElementById('recipes').innerHTML=RECIPES.map(r=>`
+<article class="recipe" id="${r.id}">
+  <div class="r-course">${esc(r.course)}</div>
+  <h2>${esc(r.title)}</h2>
+  ${r.intro?`<p class="r-intro">${esc(r.intro)}</p>`:""}
+  <dl class="meta">${r.meta.filter(([k,v])=>v).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+  <div class="cols">
+    <div>${r.groups.map(g=>`<h3>${esc(g.title)}${g.note?` <small>· ${esc(g.note)}</small>`:""}</h3>
+      <ul class="ing">${g.items.map(([q,n,h])=>`<li><span class="q">${esc(q)}</span><span class="n">${esc(n)}${h?`<small>${esc(h)}</small>`:""}</span></li>`).join("")}</ul>`).join("")}</div>
+    <div><h3>Method</h3><ol class="steps">${r.steps.map(([w,t])=>`<li>${w?`<span class="when">${esc(w)}</span>`:""}${t}</li>`).join("")}</ol>
+      ${r.tips&&r.tips.length?`<div class="tips"><h3>Worth knowing</h3><ul>${r.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}</div>
+  </div>
+  ${r.src?`<div class="src">${r.src.url?`<a href="${r.src.url}" target="_blank" rel="noopener">${esc(r.src.text)}</a>`:esc(r.src.text)}</div>`:""}
+</article>`).join("");
+if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)requestAnimationFrame(()=>t.scrollIntoView({behavior:"instant"}))}
+</script>
+</body>
+</html>
