@@ -25,7 +25,7 @@ Consequences:
 ## Who brings what
 | Who | What | Status |
 |---|---|---|
-| Tom & Nic | Beef Wellington; Scottish cheeses | Confirmed. (Also lamb racks for Xmas Eve) |
+| Tom & Nic | Beef Wellington; Scottish cheeses | Confirmed. (Also lamb racks for Xmas Eve, with our Viña Ardanza 2000: stood upright from the 23rd, decanted ~30 min before) |
 | Alex & Rosie | Nut roast (confirmed); Rosie cooks the Brussels sprouts (method TBC) | Confirmed |
 | Šejla & Miguel | Starter, roast potatoes, harissa carrots, gravy, dessert(s), welcome drink, cocktails, wine | Hosting |
 
