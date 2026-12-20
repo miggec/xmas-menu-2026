@@ -47,6 +47,7 @@
   .oven td{padding:8px 16px;border-bottom:1px solid #eee6d6;vertical-align:top}
   .oven td:first-child{white-space:nowrap;color:var(--gold);font-weight:500;width:90px}
   .oven tr.hot td:last-child{color:var(--red)}
+  .oven tr.pre td{background:#fbf0dc}.oven tr.pre td:last-child{font-weight:500}
   .oven{table-layout:fixed}.oven td{overflow-wrap:break-word}
   @media (max-width:500px){.oven td{padding:8px 10px}.oven td:first-child{width:64px}}
   .rec{display:block;margin-top:3px}
@@ -248,7 +249,8 @@ const TODO = [
 ];
 
 const OVEN = [
-  ["09:15","Oven on to 230 °C fan. Harissa carrots: mix 3 tsp cumin seeds, 3 tsp honey, 3 tbsp rose harissa (45 g), 30 g melted DAIRY-FREE butter, 1½ tbsp olive oil and 6 g salt; toss with the 1.2 kg carrots; spread over two lined trays.","","carrots"],
+  ["09:00","🔥 PREHEAT: oven on to 230 °C fan for the carrots. Give it 20–30 min to get properly hot.","pre"],
+  ["09:15","Harissa carrots: mix 3 tsp cumin seeds, 3 tsp honey, 3 tbsp rose harissa (45 g), 30 g melted DAIRY-FREE butter, 1½ tbsp olive oil and 6 g salt; toss with the 1.2 kg carrots; spread over two lined trays.","","carrots"],
   ["09:30","Carrots in for 12–14 min, until browning but still with bite. Out to cool (fine for up to 6 hours).","hot","carrots"],
   ["09:45","Carrots out. Oven down to 220 °C fan. 1 tsp oil in each hole of the Yorkshire tin; tin in for 10 min until the oil is smoking hot. Batter out of the fridge, whisk again.","","yorkshires"],
   ["09:55","Yorkshires: pour the batter into the hot oil (about ⅔ full) and straight back in. 20–25 min, DON'T open the door. Out when tall and deep golden, cool on a rack. Oven off.","hot","yorkshires"],
@@ -260,13 +262,15 @@ const OVEN = [
   ["13:30","Back from the walk. 🍹 Cranberry spritzes and Tom's rosé (Prosecco and rosé straight from the fridge), with the pepperkaker, Stilton and nibbles.","","spritz"],
   ["14:15","Cheeses out to come to room temperature. Sides out of the fridge to lose the chill."],
   ["14:30","DECANTER 1: the Smaragd, straight from the fridge. Federspiel and Tom's German Riesling into ice buckets or the fridge."],
-  ["15:00","DECANTER 2: Brunello Riserva 2015. Open the Brunello 2018 to breathe in its bottle. Oven on to 210 °C."],
+  ["15:00","DECANTER 2: Brunello Riserva 2015. Open the Brunello 2018 to breathe in its bottle."],
+  ["15:10","🔥 PREHEAT for the Wellington: oven on to 210 °C fan, with a heavy baking tray on the middle shelf so the pastry base hits hot metal. A full 40 min, so it is truly hot (the light going off is not enough; use an oven thermometer if you have one).","pre"],
   ["15:15","Smaragd: funnel it back into its rinsed bottle (a 'double decant': it keeps the air it's had) and back in the fridge. Decanter 1 is free."],
   ["15:20","DECANTER 1: Campo Ardosa 2008 (upright since the 24th). Pour slowly and stop at the sediment."],
   ["15:30","Gravlax: fry the capers (oil at 190 °C, 30–60 s, drain on paper), ribbon the cucumber, then plate with the remoulade, Dijon and crispbread; chill. Smaragd out of the fridge to reach 10–12 °C.","","gravlax"],
-  ["15:50","Wellington into the oven (about 35–40 min, golden, 50–52 °C core for medium-rare). Nut roast alongside, following its own timing.","hot"],
+  ["15:45","Check the oven is at a full 210 °C. Wellington out of the fridge, final egg wash."],
+  ["15:50","Wellington straight onto the HOT tray in the HOT oven (about 35–40 min, golden, 50–52 °C core for medium-rare). Nut roast alongside, following its own timing.","hot"],
   ["16:00","🍽 Sit down: gravlax with the Wachau Rieslings and Tom's German Riesling. The Smaragd has had about 90 minutes of air. No oven or hob work for this course."],
-  ["16:30","Wellington out to REST for 20 minutes. Oven up to 220 °C."],
+  ["16:30","Wellington out to REST for 20 minutes. Oven up to 220 °C for the sides."],
   ["16:30","All sides in to reheat and crisp (about 20 min): potatoes on the top shelf, sweet potatoes below. Carrots go in for the last 5 minutes just to take the chill off.","hot","potatoes sweet-potatoes"],
   ["16:40","Hob: reheat both gravies. Rosie: Brussels sprouts (her method; agree hob or oven space with her)."],
   ["16:44","Yorkshires onto a tray, top shelf, 5–6 min to re-crisp (puff side up).","","yorkshires"],
