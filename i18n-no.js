@@ -58,7 +58,7 @@ window.I18N_NO = {
   "Rainton Tomme · Old Smokey · Isle of Mull Cheddar · Black Bomber": "Rainton Tomme · Old Smokey · Isle of Mull Cheddar · Black Bomber",
   "with oatcakes &amp; chutney": "med havrekjeks &amp; chutney",
   "Scottish cheeses courtesy of Tom": "De skotske ostene er fra Tom",
-  "Paired with aged Alsace Riesling: Dopff au Moulin Schoenenbourg 1996 &amp; 2004, Tom's biodynamic Catalan red, and his volcanic La Palma whites →": "Servert med moden Riesling fra Alsace: Dopff au Moulin Schoenenbourg 1996 &amp; 2004, Toms biodynamiske røde fra Catalonia og hans vulkanske hvitviner fra La Palma →",
+  "Paired with aged Alsace Riesling: Dopff au Moulin Schoenenbourg 1996 &amp; 2004, and Tom's volcanic La Palma whites →": "Servert med moden Riesling fra Alsace: Dopff au Moulin Schoenenbourg 1996 &amp; 2004, og Toms vulkanske hvitviner fra La Palma →",
   "To Finish": "Dessert",
   "Riskrem<span class=\"diet\" data-d=\"vg\"></span>": "Riskrem<span class=\"diet\" data-d=\"vg\"></span>",
   "Norwegian rice cream, red berry sauce — and a hidden almond. Also made dairy-free &amp; vegan.": "med rød saus — og en gjemt mandel. Lages også melkefri &amp; vegansk.",
@@ -261,23 +261,7 @@ window.I18N_NO = {
    "story": "Fra de samme vulkanske vinmarkene i Fuencaliente. La Time er 100 % Listán Blanco, gjæret og lagret på skallet i betongtanker, så den blir ravfarget og har litt tekstur, som en oransjevin. En 26 år gammel hvitvin fra Kanariøyene er en virkelig sjeldenhet, og Tom har spart på den.",
    "why": "Skallmacererte hvitviner elsker ost: teksturen tåler den der en rødvin kan smake metallisk. Skjenk rolig og la den åpne seg i glasset."
   },
-  "The Challenger|German Riesling|": {
-   "producer": "Utfordreren",
-   "name": "Tysk Riesling",
-   "origin": "Tyskland",
-   "style": "Kommer",
-   "serve": "8–10 °C",
-   "pairing": "Forslag: til gravlaksen, ved siden av Wachau",
-   "notes": [
-    "grønt eple",
-    "lime",
-    "hvit fersken",
-    "skifer",
-    "frisk syre"
-   ],
-   "story": "Tom tok med denne for å se hvordan den står seg mot Rieslingene på listen. Tyskland er Rieslingens hjemland, fra skiferskråningene langs Mosel til Rheingau og Pfalz. Tysk Riesling spenner fra knusktørr (trocken) til fyldig søt, ofte med lavere alkohol og en lettere, mer elektrisk stil enn søskenbarna fra Østerrike og Alsace.",
-   "why": "Skjenk den ved siden av de to Rieslingene fra Wachau til gravlaksen og sammenlign: Tyskland mot Østerrike, samme drue på hver sin side av grensen. Er den på den søte siden, spar den heller til Stilton og ostefatet."
-  },
+
   "Dopff au Moulin|Riesling Grand Cru Schoenenbourg|2004": {
    "origin": "Alsace Grand Cru · Frankrike",
    "style": "Tørr, moden",
@@ -395,7 +379,7 @@ window.I18N_NO = {
    "origin": "Catalonia · Spania",
    "style": "Middels til fyldig, biodynamisk",
    "serve": "15–16 °C, litt kjølig",
-   "pairing": "Til ostene og småplukk om kvelden",
+   "pairing": "Til småplukk om kvelden",
    "notes": [
     "bjørnebær",
     "svarte kirsebær",
@@ -404,7 +388,7 @@ window.I18N_NO = {
     "krydret, jordig avslutning"
    ],
    "story": "Åsene i Catalonia har noen av Spanias eldste vinstokker av Carignan (Samsó) og Grenache (Garnatxa), ofte knortete busker på mager jord. Biodynamisk dyrking følger jordas og kalenderens rytme, uten syntetiske sprøytemidler. Her spiller de to druene på hverandre: Carignan gir syre og et rustikt, krydret preg, og Grenache gir varme og moden frukt.",
-   "why": "Tom kjøpte den til ostefatet. Den pepprede, mørke frukten passer til Old Smokey og Black Bomber, og den er perfekt til å plukke i rester utover kvelden."
+   "why": "Peppret mørk frukt og et krydret preg: perfekt til å plukke i rester utover kvelden."
   },
   "Tommasi|Ripasso Valpolicella Classico Superiore|2019": {
    "origin": "Valpolicella · Veneto · Italia",
