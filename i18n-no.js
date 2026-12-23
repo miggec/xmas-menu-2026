@@ -58,7 +58,7 @@ window.I18N_NO = {
   "Rainton Tomme · Old Smokey · Isle of Mull Cheddar · Black Bomber": "Rainton Tomme · Old Smokey · Isle of Mull Cheddar · Black Bomber",
   "with oatcakes &amp; chutney": "med havrekjeks &amp; chutney",
   "Scottish cheeses courtesy of Tom": "De skotske ostene er fra Tom",
-  "Paired with aged Alsace Riesling: Dopff au Moulin Schoenenbourg 1996 &amp; 2004, and Tom's volcanic La Palma whites →": "Servert med moden Riesling fra Alsace: Dopff au Moulin Schoenenbourg 1996 &amp; 2004, og Toms vulkanske hvitviner fra La Palma →",
+  "Paired with aged Alsace Riesling: Dopff au Moulin Schoenenbourg 1996, and Tom's Los Tabaqueros, a perpetual volcanic white from La Palma →": "Servert med moden Riesling fra Alsace: Dopff au Moulin Schoenenbourg 1996, og Toms Los Tabaqueros, en perpetuell vulkansk hvitvin fra La Palma →",
   "To Finish": "Dessert",
   "Riskrem<span class=\"diet\" data-d=\"vg\"></span>": "Riskrem<span class=\"diet\" data-d=\"vg\"></span>",
   "Norwegian rice cream, red berry sauce — and a hidden almond. Also made dairy-free &amp; vegan.": "med rød saus — og en gjemt mandel. Lages også melkefri &amp; vegansk.",
@@ -234,7 +234,7 @@ window.I18N_NO = {
    "style": "Perpetuell blanding, tørr, moden",
    "serve": "12–13 °C",
    "age": "Perpetuell blanding av mange årganger",
-   "pairing": "Forslag: til osten",
+   "pairing": "Servert til ostene",
    "notes": [
     "tørket pære",
     "kamille",
@@ -250,7 +250,6 @@ window.I18N_NO = {
    "style": "Skallmacerert hvitvin, moden",
    "serve": "12–14 °C",
    "age": "26 år",
-   "pairing": "Forslag: til osten",
    "notes": [
     "tørket aprikos",
     "appelsinskall",
@@ -267,7 +266,6 @@ window.I18N_NO = {
    "style": "Tørr, moden",
    "serve": "10–12 °C; åpnes 30 min før",
    "age": "22 år",
-   "pairing": "Servert til ostene",
    "notes": [
     "honning",
     "bivoks",
@@ -379,7 +377,6 @@ window.I18N_NO = {
    "origin": "Catalonia · Spania",
    "style": "Middels til fyldig, biodynamisk",
    "serve": "15–16 °C, litt kjølig",
-   "pairing": "Til småplukk om kvelden",
    "notes": [
     "bjørnebær",
     "svarte kirsebær",
@@ -388,7 +385,7 @@ window.I18N_NO = {
     "krydret, jordig avslutning"
    ],
    "story": "Åsene i Catalonia har noen av Spanias eldste vinstokker av Carignan (Samsó) og Grenache (Garnatxa), ofte knortete busker på mager jord. Biodynamisk dyrking følger jordas og kalenderens rytme, uten syntetiske sprøytemidler. Her spiller de to druene på hverandre: Carignan gir syre og et rustikt, krydret preg, og Grenache gir varme og moden frukt.",
-   "why": "Peppret mørk frukt og et krydret preg: perfekt til å plukke i rester utover kvelden."
+   "why": "Peppret mørk frukt med et krydret, jordig preg, og lettere på foten enn de fleste spanske rødviner."
   },
   "Tommasi|Ripasso Valpolicella Classico Superiore|2019": {
    "origin": "Valpolicella · Veneto · Italia",
