@@ -58,7 +58,7 @@ window.I18N_NO = {
   "Rainton Tomme · Old Smokey · Isle of Mull Cheddar · Black Bomber": "Rainton Tomme · Old Smokey · Isle of Mull Cheddar · Black Bomber",
   "with oatcakes &amp; chutney": "med havrekjeks &amp; chutney",
   "Scottish cheeses courtesy of Tom": "De skotske ostene er fra Tom",
-  "Paired with aged Alsace Riesling: Dopff au Moulin Schoenenbourg 1996 &amp; 2004, and Tom's biodynamic Catalan red →": "Servert med moden Riesling fra Alsace: Dopff au Moulin Schoenenbourg 1996 &amp; 2004, og Toms biodynamiske røde fra Catalonia →",
+  "Paired with aged Alsace Riesling: Dopff au Moulin Schoenenbourg 1996 &amp; 2004, Tom's biodynamic Catalan red, and his volcanic La Palma whites →": "Servert med moden Riesling fra Alsace: Dopff au Moulin Schoenenbourg 1996 &amp; 2004, Toms biodynamiske røde fra Catalonia og hans vulkanske hvitviner fra La Palma →",
   "To Finish": "Dessert",
   "Riskrem<span class=\"diet\" data-d=\"vg\"></span>": "Riskrem<span class=\"diet\" data-d=\"vg\"></span>",
   "Norwegian rice cream, red berry sauce — and a hidden almond. Also made dairy-free &amp; vegan.": "med rød saus — og en gjemt mandel. Lages også melkefri &amp; vegansk.",
@@ -227,6 +227,39 @@ window.I18N_NO = {
    ],
    "story": "Smaragd er Wachaus øverste nivå, oppkalt etter de smaragdgrønne øglene som soler seg på de varme terrassemurene. Disse vinene har minst 12,5 % alkohol og lages av de modneste druene fra de beste stedene. Kollmitz er en enkeltvingård («Ried»), og årgang 2021 ga kjølige, presise viner med masse energi.",
    "why": "Skjenk den etter Federspiel. Du smaker samme drue og samme produsent ett hakk opp: mer fylde og konsentrasjon, og like frisk."
+  },
+  "Llanos Negros|Los Tabaqueros|NV": {
+   "origin": "La Palma · Kanariøyene · Spania",
+   "grape": "Lokale hvite druer, blant annet Malvasía og Listán Blanco",
+   "style": "Perpetuell blanding, tørr, moden",
+   "serve": "12–13 °C",
+   "age": "Perpetuell blanding av mange årganger",
+   "pairing": "Forslag: til osten",
+   "notes": [
+    "tørket pære",
+    "kamille",
+    "saltet mandel",
+    "røyk",
+    "salt avslutning"
+   ],
+   "story": "Llanos Negros dyrker svært gamle, upodede vinstokker i den svarte vulkanske asken i Fuencaliente, på sørspissen av La Palma. Vinlusen nådde aldri øya, så stokkene vokser på egne røtter, lavt langs bakken i ly for atlantervinden. Los Tabaqueros er en perpetuell blanding: hvert års vin tilsettes en reserve av eldre årganger, og litt tappes ut til flaske. Det er samme idé som Langham Perpetual på listen over musserende, men på en vulkan.",
+   "why": "Salt, røykfylt og krydret, med en dybde som bare år med blanding gir. Smak den ved siden av Langham Perpetual: samme metode, helt forskjellige verdener."
+  },
+  "Llanos Negros|La Time|2000": {
+   "origin": "La Palma · Kanariøyene · Spania",
+   "style": "Skallmacerert hvitvin, moden",
+   "serve": "12–14 °C",
+   "age": "26 år",
+   "pairing": "Forslag: til osten",
+   "notes": [
+    "tørket aprikos",
+    "appelsinskall",
+    "honning",
+    "svart te",
+    "vulkansk røyk"
+   ],
+   "story": "Fra de samme vulkanske vinmarkene i Fuencaliente. La Time er 100 % Listán Blanco, gjæret og lagret på skallet i betongtanker, så den blir ravfarget og har litt tekstur, som en oransjevin. En 26 år gammel hvitvin fra Kanariøyene er en virkelig sjeldenhet, og Tom har spart på den.",
+   "why": "Skallmacererte hvitviner elsker ost: teksturen tåler den der en rødvin kan smake metallisk. Skjenk rolig og la den åpne seg i glasset."
   },
   "The Challenger|German Riesling|": {
    "producer": "Utfordreren",
