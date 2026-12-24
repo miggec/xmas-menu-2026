@@ -81,7 +81,7 @@
   </section>
 
   <section class="panel" id="day">
-    <div class="callout"><b>One oven.</b> Every side is roasted on the 24th, so the oven belongs to the Wellington on the day. Sides go back in to reheat and crisp while it rests. The harissa carrots are roasted first thing on the day, before the oven is needed for anything else. The shiitake is cooked fresh; both gravies are made on the 23rd and reheated. Built around a <b>4pm sit-down</b> and a dog walk at about 12. <b>If it ends up 4:30, add 30 minutes to everything from 14:15.</b> Only two decanters, so the Smaragd is decanted early and funnelled back into its bottle to free one up for the Campo Ardosa.</div>
+    <div class="callout"><b>One oven.</b> The potatoes are roasted on the 24th; the carrots and sweet potatoes are roasted on Christmas morning, before the guests arrive. From then on the oven belongs to the Wellington. Sides go back in to reheat and crisp while it rests. The harissa carrots are roasted first thing on the day, before the oven is needed for anything else. The shiitake is cooked fresh; both gravies are made on the 23rd and reheated. Built around a <b>4pm sit-down</b> and a dog walk at about 12. <b>If it ends up 4:30, add 30 minutes to everything from 14:15.</b> Only two decanters, so the Smaragd is decanted early and funnelled back into its bottle to free one up for the Campo Ardosa.</div>
     <div class="callout"><b>Set the table</b> (crackers on plates) whenever there are spare hands: before or after the walk, alongside everything else.</div>
     <div class="group"><h2>Oven &amp; hob plan <small>Christmas Day</small></h2>
       <table class="oven" id="ovenPlan"></table>
@@ -234,8 +234,8 @@ const TODO = [
   {d:"2026-12-24", t:"Thu 24 · Christmas Eve", items:[
     ["Garlic oil, step 3: strain through double muslin and bottle it (6 days in; a day early so it's ready for the sweet potatoes)","","garlic-oil"],
     ["Peel + par-boil potatoes, rough up, roast ~80% done; cool, fridge","","potatoes"],
-    ["Roast sweet potatoes in a disposable tray: garlic oil and pepper first, rosemary salt for the last 10 min","","sweet-potatoes"],
-    ["Carrots: peel and trim (or cut into 10 × 1.5 cm batons), bag, fridge. They're roasted on the day","","carrots"],
+    null,
+    null,
     ["Cook rice porridge for riskrem: regular + vegan, cool, fridge","","riskrem"],
     ["Prep shiitake: wipe, slice; pick tarragon","","shiitake"],
     null,
@@ -258,15 +258,19 @@ const TODO = [
 ];
 
 const OVEN = [
+  ["08:30","Veg prep: peel and trim the carrots (leave 1–2 cm of stem). Peel the sweet potatoes and cut into 3–4 cm chunks. Finely chop the rosemary and mix it into 6 g salt.","","carrots sweet-potatoes"],
   ["09:00","🔥 PREHEAT: oven on to 230 °C fan for the carrots. Give it 20–30 min to get properly hot.","pre"],
   ["09:00","Tom: sear the beef fillet on the hob (about 10 min), then onto a rack to cool for 15 min and into the fridge. It's seared on the day, not before, per Food Standards Agency advice on part-cooking."],
   ["09:15","Harissa carrots: mix 3 tsp cumin seeds, 3 tsp honey, 3 tbsp rose harissa (45 g), 30 g melted DAIRY-FREE butter, 1½ tbsp olive oil and 6 g salt; toss with the 1.2 kg carrots; spread over two lined trays.","","carrots"],
   ["09:30","Carrots in for 12–14 min, until browning but still with bite. Out to cool (fine for up to 6 hours).","hot","carrots"],
   ["09:45","Carrots out. Oven down to 220 °C fan. 1 tsp oil in each hole of the Yorkshire tin; tin in for 10 min until the oil is smoking hot. Batter out of the fridge, whisk again.","","yorkshires"],
-  ["09:55","Yorkshires: pour the batter into the hot oil (about ⅔ full) and straight back in. 20–25 min, DON'T open the door. Out when tall and deep golden, cool on a rack. Oven off.","hot","yorkshires"],
+  ["09:55","Yorkshires: pour the batter into the hot oil (about ⅔ full) and straight back in. 20–25 min, DON'T open the door. Out when tall and deep golden, cool on a rack. Keep the oven on for the sweet potatoes.","hot","yorkshires"],
   ["10:00","Slice the gravlax thinly, layer the slices between baking paper, wrap and fridge. After the walk it only needs plating.","","gravlax"],
   ["10:15","Carrot-top salsa verde: finely chop 30 g carrot leaves + 1 tbsp capers, stir in zest and juice of ½ lemon, 80 ml garlic oil, ½ tsp honey, 1 g salt. Cover, fridge.","","carrots"],
+  ["10:20","Yorkshires out. Oven down to 200 °C fan. Sweet potatoes: toss with 4 tbsp garlic oil and pepper in a disposable tray (single layer; two trays if needed) and in for 35–40 min, turning once.","hot","sweet-potatoes"],
   ["10:30","Tom: assemble the Wellington from the chilled seared fillet and mushroom layer, egg wash, then into the FRIDGE. It needs at least an hour to firm up, and the dog walk covers that."],
+  ["10:50","Sweet potatoes: sprinkle over the rosemary salt, toss, back in for the last 10 min.","hot","sweet-potatoes"],
+  ["11:00","Sweet potatoes out when soft with caramelised edges. Oven OFF. Cool, cover, fridge until 16:30.","","sweet-potatoes"],
   ["11:00","Fold both riskrems (whip cream, fold into chilled rice), hide THE almond, then chill.","","riskrem"],
   ["11:30","🥂 Guests arrive: welcome bubbles. The pét-nat comes straight from the fridge; open it slowly over the sink."],
   ["12:00","🐾 Dog walk. Everything that needs to chill is in the fridge."],
